@@ -239,7 +239,7 @@ test('dashboard: usa el usuario de AuthContext y carga membresías, clases y res
   if(call.table==='classes')return{data:[
    {id:'class-today',fecha:today,nombre:'Fuerza',capacidad:10,entrenador:'Staff',hora_inicio:'09:00',reservas_count:0},
   ],error:null}
-  if(call.table==='bookings')return{data:[{class_id:'class-today'},{class_id:'class-today'}],error:null}
+  if(call.rpc==='booking_counts_by_class')return{data:[{class_id:'class-today',confirmed_count:2}],error:null}
   return{data:[],error:null}
  }
  await h.invoke(v=>v.refresh())
@@ -268,7 +268,7 @@ test('dashboard: muestra clases reales aunque falle la consulta de reservas',asy
   if(call.table==='classes')return{data:[
    {id:'class-today',fecha:today,nombre:'Fuerza',capacidad:10,entrenador:'Staff',hora_inicio:'09:00',reservas_count:3},
   ],error:null}
-  if(call.table==='bookings')return{data:null,error:{message:'Consulta denegada'}}
+  if(call.rpc==='booking_counts_by_class')return{data:null,error:{message:'Consulta denegada'}}
   return{data:[],error:null}
  }
  await h.invoke(v=>v.refresh())

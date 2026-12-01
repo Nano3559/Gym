@@ -11,6 +11,7 @@
     "test:reports": "node scripts/admin-reports-logic.test.mjs && node scripts/admin-reports-render.test.mjs",
     "test:finance": "node scripts/admin-finance-logic.test.mjs && node scripts/admin-finance-render.test.mjs",
     "test:dashboard": "node scripts/admin-dashboard-finance-logic.test.mjs && node scripts/admin-dashboard-finance-render.test.mjs",
+    "test:settings": "node scripts/gym-settings.test.mjs",
     "test:tracking": "node scripts/tracking.test.mjs && node scripts/tracking-service.test.mjs && node scripts/tracking-render.test.mjs",
     "test:progress": "node scripts/progress.test.mjs && node scripts/progress-service.test.mjs",
     "dev": "vite",
@@ -39,7 +40,8 @@
     "test:projection": "node scripts/projection.test.mjs && node scripts/projection-service.test.mjs && node scripts/projection-render.test.mjs",
     "test:ci": "node scripts/ci/run.mjs",
     "coverage:ci": "node scripts/ci/coverage.mjs",
-    "test:ci:reporting": "node scripts/ci/verify-reporting.mjs"
+    "test:ci:reporting": "node scripts/ci/verify-reporting.mjs",
+    "setup:staff": "node --env-file=../supabase/.env.local ../supabase/scripts/initialize-staff.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.0.1",

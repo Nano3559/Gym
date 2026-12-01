@@ -9,6 +9,11 @@ dist-ssr/
 .env
 .env.local
 .env.*.local
+supabase/.env.local
+
+# Estado local de Supabase CLI (proyecto vinculado, versiones, pooler)
+# No versionar: cada compañero genera su propio estado al ejecutar `supabase link`.
+supabase/.temp/
 
 # Logs
 logs/

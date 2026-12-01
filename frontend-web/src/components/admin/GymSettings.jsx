@@ -44,8 +44,15 @@ export default function GymSettings({ onToast }) {
         const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
         if (sessionError) throw sessionError
         if (sessionData?.session) {
-          const { error } = await supabase.from('gym_settings').upsert({ id: true, ...settings })
+          const { data, error } = await supabase
+            .from('gym_settings')
+            .update({ ...settings, updated_at: new Date().toISOString() })
+            .eq('id', true)
+            .select('id')
           if (error) throw error
+          if (!data || data.length === 0) {
+            throw new Error('No se encontró la fila de configuración para actualizar.')
+          }
         } else {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
         }

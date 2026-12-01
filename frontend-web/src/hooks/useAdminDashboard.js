@@ -87,14 +87,11 @@ function summarizeMemberships(memberships) {
   return { sociosActivos, porVencer }
 }
 
-function summarizeClasses(classes, bookings, today) {
+function summarizeClasses(classes, bookingCounts, today) {
   const bookingsByClass = new Map()
-  for (const booking of bookings) {
-    if (!booking.class_id) continue
-    bookingsByClass.set(
-      booking.class_id,
-      (bookingsByClass.get(booking.class_id) || 0) + 1,
-    )
+  for (const row of bookingCounts) {
+    if (!row.class_id) continue
+    bookingsByClass.set(row.class_id, Number(row.confirmed_count) || 0)
   }
 
   const allClasses = classes.map((item) => ({
@@ -168,13 +165,13 @@ export default function useAdminDashboard({
           .eq('activo', true)
       ])
       const classIds = (classesResp.data || []).map((item) => item.id)
-      const bookingsResp = classesResp.error || classIds.length === 0
-        ? { data: [], error: null }
-        : await supabase
-          .from('bookings')
-          .select('class_id')
-          .eq('estado', 'confirmada')
-          .in('class_id', classIds)
+      let bookingsResp = { data: [], error: null }
+      if (!classesResp.error && classIds.length > 0) {
+        const { data, error } = await supabase.rpc('booking_counts_by_class', {
+          p_class_ids: classIds,
+        })
+        bookingsResp = { data: data || [], error }
+      }
 
       const nextMetrics = { ...EMPTY_METRICS }
       if (membershipsResp.error) {

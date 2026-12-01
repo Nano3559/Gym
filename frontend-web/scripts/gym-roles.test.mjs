@@ -104,14 +104,32 @@ test('un rol explícito distinto no otorga admin por coincidir con el correo de 
   assert.equal(receptionEmailWithMember.isReception, false)
 })
 
-test('el correo histórico solo se usa cuando no existe rol explícito', () => {
+test('sin gym_role explícito, el correo no otorga acceso de staff', () => {
   const adminByEmail = resolveAccess(sessionUser('admin@ironforge.com', null))
   const receptionByEmail = resolveAccess(sessionUser('recepcion@ironforge.com', null))
 
-  assert.equal(adminByEmail.isAdmin, true)
+  assert.equal(adminByEmail.isAdmin, false)
   assert.equal(adminByEmail.staffRole, 'member')
-  assert.equal(receptionByEmail.isReception, true)
+  assert.equal(receptionByEmail.isReception, false)
   assert.equal(receptionByEmail.staffRole, 'member')
+})
+
+test('app_metadata.role sin gym_role no concede privilegios de staff', () => {
+  const adminRoleOnly = resolveAccess({
+    id: 'user-1',
+    email: 'admin@ironforge.com',
+    role: 'authenticated',
+    app_metadata: { role: 'admin' },
+  })
+  const receptionRoleOnly = resolveAccess({
+    id: 'user-1',
+    email: 'recepcion@ironforge.com',
+    role: 'authenticated',
+    app_metadata: { role: 'reception' },
+  })
+
+  assert.equal(adminRoleOnly.isAdmin, false)
+  assert.equal(receptionRoleOnly.isReception, false)
 })
 
 test('el claim JWT por sí solo nunca concede acceso', () => {
