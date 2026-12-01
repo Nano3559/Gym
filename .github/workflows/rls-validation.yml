@@ -12,7 +12,7 @@ on:
         default: preflight
         required: true
   pull_request:
-    branches: [integracion-roles-panel-admin]
+    branches: [main]
     paths:
       - 'supabase/migrations/**'
       - 'supabase/tests/**'
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
-      ART: ${{ runner.temp }}/rls-artifacts
+      ART: /tmp/rls-artifacts
       MODE: ${{ inputs.mode || 'preflight' }}
     steps:
       - name: Checkout del repositorio
