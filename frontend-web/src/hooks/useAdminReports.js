@@ -5,7 +5,6 @@ import {
   METHOD_KEYS,
   METHOD_NAMES,
   STAFF_ROLES,
-  STAFF_FALLBACK_EMAILS,
   emptyReportValues,
   buildReportData,
   fmtInt,
@@ -149,9 +148,10 @@ export default function useAdminReports() {
         ),
       ])
 
-      // El personal se identifica con `staff_accounts` (recepción/entrenadores),
-      // más la cuenta actual si su gym_role es staff, más los correos que
-      // `current_gym_role()` clasifica como staff por compatibilidad.
+      // El personal se identifica con `staff_accounts` (recepción/entrenadores)
+      // más la cuenta actual si su gym_role es staff. Los IDs de staff se
+      // excluyen del total de clientes; nunca se usa el correo como criterio
+      // de exclusión.
       let staffAccounts = []
       let staffLookupFailed = false
       try {
@@ -179,7 +179,7 @@ export default function useAdminReports() {
         memberships,
         profiles,
         excludedUserIds,
-        excludedEmails: STAFF_FALLBACK_EMAILS,
+        excludedEmails: [],
       })
 
       setReports({

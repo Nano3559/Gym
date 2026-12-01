@@ -7,7 +7,7 @@
 //
 // Por eso el total de clientes se calcula como:
 //   perfiles únicos  -  personal conocido (staff_accounts + cuentas de staff
-//   actuales + correos de respaldo que `current_gym_role()` trata como staff).
+//   actuales identificados por user_id, no por correo).
 
 export const METHOD_KEYS = ['efectivo', 'qr', 'transferencia', 'tarjeta', 'yape_plin']
 
@@ -21,10 +21,6 @@ export const METHOD_NAMES = {
 
 // Roles que `public.current_gym_role()` puede devolver para personal.
 export const STAFF_ROLES = ['admin', 'reception', 'trainer']
-
-// Correos que la función SQL `current_gym_role()` clasifica como staff aunque
-// el usuario no tenga `app_metadata.gym_role` explícito.
-export const STAFF_FALLBACK_EMAILS = ['admin@ironforge.com', 'recepcion@ironforge.com']
 
 export const EMPTY_METHOD_VALUES = () =>
   Object.fromEntries(METHOD_KEYS.map((method) => [method, 0]))
@@ -149,7 +145,7 @@ export function buildReportData({
   memberships = [],
   profiles = [],
   excludedUserIds = [],
-  excludedEmails = STAFF_FALLBACK_EMAILS,
+  excludedEmails = [],
 } = {}) {
   return {
     ...aggregateIncomes(payments, posSales),

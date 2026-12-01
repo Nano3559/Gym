@@ -146,6 +146,13 @@ Tablas verificadas: `public.pos_products`, `public.pos_sales`, `public.pos_sale_
 - ✅ Pruebas SQL diseñadas.
 - ⏳ Pruebas SQL no ejecutadas (falta base de pruebas local).
 - ⏳ Migración no aplicada a ninguna base de datos (prohibido `supabase db push` y operaciones remotas).
+- ✅ Workflow RLS corregido en `.github/workflows/rls-validation.yml`: expresión `${{ runner.temp }}` remplacée por `/tmp/rls-artifacts` y filtro `pull_request.branches` orientado a `main`.
+- ✅ Workflow RLS: dos ejecuciones fallidas documentadas (runs 46652588308 y 46663713370, ambos con 0 jobs por el error de `runner.temp`).
+- ✅ manage-staff: eliminada autorización basada en `callerEmail` y correos reservados; ahora exige exclusivamente `app_metadata.gym_role === 'admin'`.
+- ⏳ manage-staff: CORS `*` y manejo de errores — fuera de alcance de este cierre, pendiente de validación posterior.
+- ⏳ Pruebas BEFORE/AFTER: no ejecutadas (requieren preflight previo satisfactorio).
+- ⏳ Migración 000030: no aplicada a base remota (prohibido `supabase db push`).
+- ⏳ JWT, RLS y aplicación remota: no validadas en entorno local.
 
 ---
 
@@ -295,3 +302,419 @@ Se conserva `supabase/tests/legacy_email_policies_security.sql` sin modificacion
 - JWT, RLS y la migración 000030 **no están validados**.
 - No se modificó la migración 000030, el SQL histórico ni `supabase/config.toml`.
 - No se realizaron operaciones remotas, commits ni push.
+
+---
+
+## Intervención: validación de correcciones CI/CD y manage-staff (1 de diciembre de 2026)
+
+**Fecha:** 1 de diciembre de 2026  
+**Rama:** `integracion-roles-panel-admin`  
+**HEAD:** `b57e85de476358813301ee47ea95fd03fb3353b6`  
+**Modalidad:** validación de solo lectura + pruebas directas con mocks. Sin Docker, sin Supabase CLI, sin credenciales remotas, sin commit, sin push.
+
+### Archivos modificados en esta intervención
+
+1. `.github/workflows/rls-validation.yml` — corregido `${{ runner.temp }}` → `/tmp/rls-artifacts` y `pull_request.branches` → `[main]`.
+2. `supabase/functions/manage-staff/index.ts` — eliminada autorización basada en `callerEmail` y correos reservados; ahora exige exclusivamente `app_metadata.gym_role === 'admin'`.
+3. `supabase/functions/manage-staff/authorization.test.mjs` — archivo nuevo con 13 pruebas directas de autorización.
+4. `docs/seguridad-ci-cd/BITACORA_SEGURIDAD.md` — este documento.
+5. `docs/PLAN_MEJORA_PANEL_ADMIN_RECEPCION.md` — actualizado con correcciones aplicadas.
+
+### Pruebas ejecutadas — manage-staff autorización
+
+**Comando:** `node supabase/functions/manage-staff/authorization.test.mjs`
+
+| # | Escenario | Resultado esperado | Resultado real | Estado |
+|---|-----------|-------------------|----------------|--------|
+| 1 | Admin legítimo (gym_role=admin) | 200 permitido | 200 permitido | ✅ Aprobado |
+| 2 | Member con correo admin@ironforge.com | 403 denegado | 403 denegado | ✅ Aprobado |
+| 3 | Disabled con correo reservado | 403 denegado | 403 denegado | ✅ Aprobado |
+| 4 | Reception (gym_role=reception) | 403 denegado | 403 denegado | ✅ Aprobado |
+| 5 | Trainer (gym_role=trainer) | 403 denegado | 403 denegado | ✅ Aprobado |
+| 6 | Usuario sin rol (app_metadata vacío) | 403 denegado | 403 denegado | ✅ Aprobado |
+| 7 | JWT ausente | 401 denegado | 401 denegado | ✅ Aprobado |
+| 8 | JWT inválido (sin Bearer) | 401 denegado | 401 denegado | ✅ Aprobado |
+| 9 | Sesión inválida (getUser error) | 401 denegado | 401 denegado | ✅ Aprobado |
+| 10 | user_metadata como fuente de rol | 403 denegado | 403 denegado | ✅ Aprobado |
+| 11 | email en user_metadata no sustituye gym_role | 403 denegado | 403 denegado | ✅ Aprobado |
+| 12 | service_role no se crea antes de autorizar (miembro) | No creado | No creado | ✅ Aprobado |
+| 13 | service_role se crea solo después de autorizar (admin) | Después | Después | ✅ Aprobado |
+
+**Resumen:** 13/13 pruebas aprobadas. El bypass por correo ha sido eliminado; la autorización se basa exclusivamente en `app_metadata.gym_role === 'admin'`.
+
+### Verificación estática — workflow RLS
+
+**Comando:** `node verify-workflow.mjs` (script de validación estática, archivo temporal)
+
+| Verificación | Resultado |
+|---|---|
+| `runner.temp` eliminado | ✅ Pasó |
+| `ART: /tmp/rls-artifacts` válido | ✅ Pasó |
+| `pull_request.branches: [main]` | ✅ Pasó |
+| `workflow_dispatch` con preflight/full | ✅ Pasó |
+| `MODE` default = preflight | ✅ Pasó |
+| Publicación de artefactos (upload-artifact@v4) | ✅ Pasó |
+| Bloqueo preflight→full (fallo impide full) | ✅ Pasó |
+| Limpieza con trap y original_rc | ✅ Pasó |
+| Referencias a `$ART` en pasos | 12 referencias, todas consistentes |
+| Supabase CLI v2.122.1 fijado | ✅ Pasó |
+| edge-runtime excluido | ✅ Pasó |
+
+**Resumen:** Todas las verificaciones estáticas pasaron. El YAML es sintácticamente válido y las expresiones de GitHub Actions son correctas.
+
+### Bloqueo de infraestructura — preflight RLS
+
+No se pudo ejecutar el preflight localmente porque:
+
+- **Docker no está disponible** en este entorno (requerido por `supabase start`).
+- **Supabase CLI no responde** (`supabase --version` agota el tiempo de espera).
+- **Deno no está disponible** (requerido para ejecutar la Edge Function directamente).
+
+Esto impide ejecutar:
+- `mode=preflight` (requiere Supabase local con Docker).
+- `mode=full` (requiere preflight previo satisfactorio).
+- Pruebas BEFORE/AFTER (requieren modo full).
+
+### Estado de validación
+
+- **manage-staff autorización:** Implementado y ejecutado (13/13 aprobado).
+- **manage-staff CORS:** Implementado y ejecutado (pruebas 14-19 aprobadas). Allowlist con `http://localhost:5173` como origen legítimo identificado con evidencia. Orígenes no permitidos no reciben `Access-Control-Allow-Origin`.
+- **manage-staff manejo de errores:** Implementado y ejecutado (pruebas 20-30 aprobadas). Clasificación de errores de Supabase (401/403/404/409/400/500), captura global de excepciones, respuestas públicas sin detalles internos.
+- **Workflow RLS (YAML estático):** Verificado estáticamente, no ejecutado en runner de GitHub Actions.
+- **Preflight RLS:** Pendiente (bloqueado por falta de Docker y Supabase CLI).
+- **BEFORE/AFTER:** Pendiente (requiere preflight previo).
+- **Migración 000030:** No aplicada a base remota (prohibido `supabase db push`).
+- **JWT, RLS, aplicación remota:** No validadas en entorno local.
+
+### Archivos modificados en esta fase
+
+1. `supabase/functions/manage-staff/index.ts` — CORS allowlist, manejo de errores clasificado, captura global de excepciones, logging interno sin secretos.
+2. `supabase/functions/manage-staff/authorization.test.mjs` — 17 pruebas nuevas (CORS: 14-19, manejo de errores: 20-30). Total: 30 pruebas, todas aprobadas.
+3. `docs/seguridad-ci-cd/BITACORA_SEGURIDAD.md` — este documento.
+4. `docs/PLAN_MEJORA_PANEL_ADMIN_RECEPCION.md` — actualizado con correcciones de CORS y errores.
+
+### Confirmación de restricciones
+
+- No se ejecutó `supabase db push`.
+- No se modificó Supabase remoto.
+- No se ejecutó SQL en el proyecto remoto.
+- No se usaron credenciales de producción.
+- No se expusieron JWT, secretos ni claves.
+- No se modificaron archivos `.temp`.
+- No se crearon commits ni se ejecutó `git push`.
+- No se eliminaron pruebas existentes.
+
+---
+
+## Intervención: ejecución y aprobación del preflight RLS (GitHub Actions)
+
+**Fecha:** 1 de diciembre de 2026  
+**Rama:** `integracion-roles-panel-admin`  
+**Commit publicado:** `b3d28d75423e7c805a27252998379e6b36ad9240`  
+**Push autorizado exclusivamente al workflow `.github/workflows/rls-validation.yml`.**  
+**Modalidad:** ejecución de `workflow_dispatch` con `mode=preflight` en GitHub Actions (Ubuntu 24.04). Sin operaciones remotas de Supabase, sin `db push`, sin `mode=full`.
+
+### Ejecución real en GitHub Actions
+
+| Campo | Valor |
+|---|---|
+| Evento | `workflow_dispatch` |
+| Rama ejecutada | `integracion-roles-panel-admin` |
+| Run ID | `46709265357` |
+| Modo | `preflight` |
+| Resultado general | **PREFLIGHT_PASSED** |
+| Código de salida | `0` |
+| Versión de Supabase CLI efectiva | `v2.122.1` |
+
+### Verificaciones realizadas en el preflight
+
+**1. RLS habilitado y GRANT de authenticated**
+Se verificó que RLS está habilitado en las tablas objetivo y que `authenticated` posee los GRANT necesarios (`SELECT`, `INSERT` según corresponda) sobre `public.pos_products`, `public.pos_sales`, `public.pos_sale_items` y `public.operating_expenses`.
+
+**2. Validación de las seis identidades JWT**
+Se emitieron y validaron JWT reales mediante GoTrue local para las siguientes identidades:
+
+| Identidad | Rol funcional `gym_role` | Resultado |
+|---|---|---|
+| `admin` | `admin` | ✅ `JWT_ASSERT_OK` |
+| `reception` | `reception` | ✅ `JWT_ASSERT_OK` |
+| `member_admin` (degradado) | `member` | ✅ `JWT_ASSERT_OK` |
+| `member_reception` (degradado) | `member` | ✅ `JWT_ASSERT_OK` |
+| `disabled` | `disabled` | ✅ `JWT_ASSERT_OK` |
+| `member_plain` | `member` | ✅ `JWT_ASSERT_OK` |
+
+**3. Validación de discrepancias de `gym_role`, `uid` y `email`**
+Se introdujeron discrepancias deliberadas entre el rol, el `sub`/`uid` y el `email` de cada identidad. Cada discrepancia fue detectada y produjo el código de error esperado sin ser interpretada como éxito.
+
+**4. Autocomprobaciones del preflight**
+- `JWT_ASSERT_OK` confirmado para las seis identidades.
+- `JWT_SELFTEST_OK` confirmado: las comprobaciones internas del preflight pasaron sin fallos.
+- Ninguna discrepancia pasó inadvertida; de haberlo ocurrido, el preflight habría abortado con `JWT_SELFTEST_FAILED`.
+
+**5. ROLLBACK de la transacción**
+Las operaciones de cada identidad se ejecutaron dentro de transaccciones con rollback, de modo que no quedaron cambios persistentes en el stack local desechable.
+
+**6. Limpieza de servicios temporales**
+El paso de limpieza (`trap cleanup EXIT`) ejecutó `supabase stop` sobre ambos entornos temporales y capturó `original_rc` y `stop_rc` por separado, conservando el código de salida original de la prueba.
+
+### BEFORE y AFTER
+
+| Variable | Valor | Significado |
+|---|---|---|
+| `before_rc` | `99` | BEFORE no ejecutado en modo preflight |
+| `after_rc` | `99` | AFTER no ejecutado en modo preflight |
+
+Un código `99` significa **no ejecutado**, no aprobado. En modo `preflight` no se ejecutan `legacy_email_policies_before.sql` ni `legacy_email_policies_after.sql`. La validación completa BEFORE/AFTER queda pendiente y requiere una ejecución posterior con `mode=full`.
+
+### Advertencia de Node.js
+
+Durante la ejecución se observó una advertencia de **Node.js 20 obsoleto en acciones** utilizadas por el runner. Esta advertencia no afectó al resultado del preflight y **no se presenta como fallo de la prueba**.
+
+### Estados diferenciados
+
+| Elemento | Estado | Observación |
+|---|---|---|
+| Migration `000030` creada y fusionada en el código | ✅ Hecha | Presente en `main` mediante PR #15; no aplicada a Supabase remoto |
+| Preflight RLS ejecutado y aprobado | ✅ Hecho | Run 46709265357, resultado PREFLIGHT_PASSED |
+| Pruebas BEFORE/AFTER | ⏳ Pendientes | Requieren `mode=full` y un preflight previo satisfactorio |
+| Aplicación de la migration en Supabase remoto | ⏳ No demostrada | Prohibido `supabase db push` y operaciones remotas |
+| Seguridad RLS completa aprobada | ⏳ No aprobada | El preflight valida JWT y estructura, no las seis políticas antiguas |
+
+### Limitación documentada
+
+Esta ejecución **no valida** que las seis políticas legacy por correo hayan sido eliminadas en la base real, ni que la seguridad RLS completa esté aprobada. Solo confirma que el mecanismo JWT funciona correctamente sobre el stack local desechable en modo `preflight`.
+
+---
+
+## Intervención: ejecución y aprobación de BEFORE/AFTER RLS (GitHub Actions)
+
+**Fecha:** 1 de diciembre de 2026  
+**Rama:** `integracion-roles-panel-admin`  
+**Commit ejecutado:** `b3d28d75423e7c805a27252998379e6b36ad9240`  
+**Push autorizado previamente exclusivamente al workflow `.github/workflows/rls-validation.yml`.**  
+**Modalidad:** ejecución de `workflow_dispatch` con `mode=full` en GitHub Actions (Ubuntu 24.04). Sin operaciones remotas de Supabase, sin `db push`.
+
+### Ejecución real en GitHub Actions
+
+| Campo | Valor |
+|---|---|
+| Workflow | `.github/workflows/rls-validation.yml` |
+| Run ID | `46719979453` |
+| Evento | `workflow_dispatch` |
+| Rama ejecutada | `integracion-roles-panel-admin` |
+| Commit | `b3d28d75423e7c805a27252998379e6b36ad9240` |
+| Modo | `full` |
+| Resultado general | **BEFORE_AFTER_PASSED** |
+| Versión de Supabase CLI efectiva | `2.122.1` |
+
+### Códigos de salida
+
+| Variable | Valor | Significado |
+|---|---|---|
+| `preflight_rc` | `99` | Fase independiente omitida en modo `full`; no es aprobación ni fallo |
+| `before_rc` | `0` | Entorno BEFORE ejecutado con éxito |
+| `after_rc` | `0` | Entorno AFTER ejecutado con éxito |
+| `stop_rc` | `0` (ambos entornos) | Limpieza correcta de servicios temporales |
+
+El código `99` significa **fase no ejecutada** en este modo; `0` significa éxito de ejecución.
+
+### Resultados de BEFORE (sin migración 000030)
+
+Migraciones aplicadas hasta `000029`.
+
+| Comprobación | Cantidad |
+|---|---|
+| `RLS_ASSERT_OK` | 31 |
+| `JWT_ASSERT_OK` | 6 |
+| `FIXTURES_OK` | 4 |
+| `POLICY_STATE_OK` | 2 |
+| `PREREQUISITES_OK` | 1 |
+
+**Estado de políticas en BEFORE:**
+- Seis políticas legacy por correo presentes.
+- Seis políticas por rol presentes.
+- Accesos residuales de cuentas degradadas a `member` con correos reservados (`admin@ironforge.com`, `recepcion@ironforge.com`) presentes, confirmando el riesgo corregido por la migración 000030.
+
+### Resultados de AFTER (con migración 000030)
+
+Migración `000030` aplicada.
+
+| Comprobación | Cantidad |
+|---|---|
+| `RLS_ASSERT_OK` | 38 |
+| `JWT_ASSERT_OK` | 6 |
+| `FIXTURES_OK` | 4 |
+| `POLICY_STATE_OK` | 2 |
+| `PREREQUISITES_OK` | 1 |
+
+**Estado de políticas en AFTER:**
+- Cero políticas legacy por correo presentes.
+- Seis políticas por rol conservadas.
+- Accesos residuales bloqueados.
+- Admin y recepción legítimos conservan los permisos probados.
+- Usuarios `disabled` y `member` sin correo reservado permanecen restringidos.
+
+### Transacciones y limpieza
+
+- Ambas transacciones (BEFORE y AFTER) terminaron con `ROLLBACK`; no quedaron cambios persistentes en los stack locales desechables.
+- `stop_rc=0` en ambos entornos; limpieza correcta mediante `trap cleanup EXIT`.
+- Artefacto publicado: `rls-validation-evidence`.
+
+### Advertencias informativas
+
+Durante la ejecución se observaron advertencias de actualización de Supabase CLI. Estas advertencias son informativas y **no se confunden con errores de la prueba**.
+
+### Entornos de ejecución
+
+La prueba se realizó en dos entornos locales temporales e independientes (BEFORE y AFTER) sobre Ubuntu 24.04. Esta ejecución **no demuestra** que la migración 000030 esté aplicada en Supabase remoto; la aplicación remota permanece prohibida (`supabase db push` y operaciones remotas no autorizadas).
+
+### Estados diferenciados
+
+| Elemento | Estado | Observación |
+|---|---|---|
+| Migración `000030` creada y fusionada en el código | ✅ Hecha | Presente en `main` mediante PR #15 |
+| Preflight RLS ejecutado y aprobado | ✅ Hecho | Run 46709265357, resultado PREFLIGHT_PASSED |
+| Pruebas BEFORE/AFTER RLS ejecutadas y aprobadas | ✅ Hecho | Run 46719979453, resultado BEFORE_AFTER_PASSED |
+| Aplicación de la migration en Supabase remoto | ⏳ No demostrada | Prohibido `supabase db push` y operaciones remotas |
+| Seguridad RLS completa aprobada | ⏳ No aprobada | La validación local desechable confirma estructura y comportamiento esperado, pero no valida la base real de producción |
+
+---
+
+## Intervención: eliminación de clasificación de personal basada en correos en métricas de reportes
+
+**Fecha:** 1 de diciembre de 2026  
+**Rama:** `integracion-roles-panel-admin`  
+**Modalidad:** corrección de código y pruebas locales. Sin commit, sin push, sin operaciones remotas.
+
+### Problema detectado
+
+El módulo de reportes (`frontend-web/src/lib/adminReportMetrics.js`) definía `STAFF_FALLBACK_EMAILS = ['admin@ironforge.com', 'recepcion@ironforge.com']` y lo usaba como valor predeterminado de `excludedEmails` en `buildReportData`. Esto excluía del total de clientes a cualquier perfil con esos correos, independientemente de su rol funcional en `app_metadata.gym_role`.
+
+El mecanismo era incompatible con el modelo de autorización por roles ya establecido:
+- `public.current_gym_role()` ya no usa fallback por correo (migración `000028`).
+- Las políticas RLS por correo fueron eliminadas (migración `000030`).
+- La autorización de `manage-staff` ya usa exclusivamente `app_metadata.gym_role === 'admin'`.
+
+El correo nunca debe usarse como fuente de autoridad para clasificar personal.
+
+### Corrección realizada
+
+Se eliminó el mecanismo de exclusión por correo reservado en las métricas de reportes. La identificación de personal ahora se basa exclusivamente en identificadores de usuario (`user_id`) obtenidos de `staff_accounts` y de la sesión actual (`currentUser.id` cuando su `gym_role` es `admin`).
+
+**Archivos modificados:**
+
+1. `frontend-web/src/lib/adminReportMetrics.js`
+   - Eliminada la constante `STAFF_FALLBACK_EMAILS`.
+   - Cambiado el valor predeterminado de `excludedEmails` en `buildReportData` de `STAFF_FALLBACK_EMAILS` a `[]`.
+   - Actualizados comentarios que referenciaban correos de respaldo.
+
+2. `frontend-web/src/hooks/useAdminReports.js`
+   - Eliminada la importación de `STAFF_FALLBACK_EMAILS`.
+   - Cambiado `excludedEmails: STAFF_FALLBACK_EMAILS` a `excludedEmails: []` en la llamada a `buildReportData`.
+   - Actualizado comentario que describía la identificación de personal.
+
+3. `frontend-web/scripts/admin-reports-logic.test.mjs`
+   - Test 7 adaptado: la exclusión de administrador, recepción y entrenador se hace ahora por `excludedUserIds` en lugar de `excludedEmails`.
+   - Test 11a adaptado: pasa explícitamente `excludedEmails: []`.
+   - Añadidas 7 pruebas de regresión (R1-R7): admin excluido por ID, recepción excluida por ID, miembro con correo admin cuenta como cliente, miembro con correo recepción cuenta como cliente, usuario sin registro de personal no excluido, usuario disabled con correo reservado no excluido, y `buildReportData` sin `excludedEmails` no excluye por correo.
+
+### Pruebas ejecutadas
+
+Comando: `node frontend-web/scripts/admin-reports-logic.test.mjs`
+
+| Prueba | Resultado |
+|---|---|
+| 1-16 (existentes) | ✅ Aprobadas |
+| R1. Admin excluido por ID | ✅ Aprobado |
+| R2. Recepción excluida por ID | ✅ Aprobado |
+| R3. Member con correo admin cuenta como cliente | ✅ Aprobado |
+| R4. Member con correo recepción cuenta como cliente | ✅ Aprobado |
+| R5. Usuario sin registro de personal no excluido | ✅ Aprobado |
+| R6. Usuario disabled con correo reservado no excluido | ✅ Aprobado |
+| R7. `buildReportData` sin `excludedEmails` no excluye por correo | ✅ Aprobado |
+
+**Total: 23/23 aprobadas.**
+
+Suites relacionadas también verificadas:
+- `admin-panel-sections.test.mjs`: 6/6 aprobadas
+- `gym-roles.test.mjs`: 11/11 aprobadas
+- `gym-settings.test.mjs`: 3/3 aprobadas
+
+### Limitaciones que permanecen
+
+- El administrador inicial se crea en Auth **sin fila en `staff_accounts`** (el CHECK constraint de `staff_accounts.rol` solo permite `'reception'` y `'trainer'`). Por tanto, si el administrador no es el `currentUser` en sesión, no puede excluirse del total de clientes mediante `excludedUserIds` sin modificar el esquema. Esta es una limitación arquitectónica preexistente, no introducida por este cambio.
+- No se modificó el CHECK constraint de `staff_accounts`.
+- No se agregó al administrador a `staff_accounts`.
+- No se modificaron políticas RLS ni migraciones.
+- No se ejecutaron migraciones ni SQL contra Supabase remoto.
+- No se hicieron commits ni push.
+
+### Estados diferenciados
+
+| Elemento | Estado | Observación |
+|---|---|---|
+| `STAFF_FALLBACK_EMAILS` eliminado | ✅ Hecho | Ya no se usa como mecanismo de clasificación en reportes |
+| Exclusión de personal por `user_id` | ✅ Hecho | Usa `staff_accounts` + `currentUser.id` |
+| Pruebas de regresión R1-R7 | ✅ Hecho | 7/7 aprobadas, 23/23 totales |
+| Aplicación en Supabase remoto | ⏳ No demostrada | Prohibido `supabase db push` y operaciones remotas |
+| Exclusión de admin no-currentUser | ⚠️ Limitación | El admin no tiene fila en `staff_accounts` por el CHECK constraint de rol |
+
+---
+
+## Intervención: implementación del CI general con GitHub Actions (1 de diciembre de 2026)
+
+**Fecha:** 1 de diciembre de 2026  
+**Rama:** `integracion-roles-panel-admin`  
+**Modalidad:** creación de archivo de workflow y documentación. Sin operaciones remotas de Supabase, sin commits, sin push.
+
+### Archivo creado
+
+1. `.github/workflows/ci-web.yml` — Workflow de integración continua para el frontend web.
+
+### Etapas automatizadas
+
+1. **Instalación de dependencias:** `npm ci --engine-strict --no-audit --no-fund` (dentro de `frontend-web`)
+2. **Análisis estático:** `npm run lint` (oxlint)
+3. **Verificación del ejecutor de pruebas:** `npm run test:ci:reporting` (suite deliberada del mecanismo)
+4. **Suite automatizada de pruebas:** `npm run test:ci` (52 archivos `.test.mjs`, ejecutor Node con doble de Supabase, red bloqueada)
+5. **Generación de cobertura:** `npm run coverage:ci` (c8 con reporte HTML, LCOV y JSON)
+6. **Compilación de producción:** `npm run build` (Vite)
+
+### Reportes y artefactos publicados (`if: always()`, retención 14 días)
+
+| Artefacto | Ruta | Nombre en GitHub Actions |
+|-----------|------|--------------------------|
+| Evidencias de pruebas | `frontend-web/reports/**` | `reports-web` |
+| Compilación de producción | `frontend-web/dist/**` | `dist-web` |
+
+### Triggers
+
+- Push a `main`
+- Push a `integracion-roles-panel-admin`
+- Pull request dirigido a `main`
+- Ejecución manual mediante `workflow_dispatch`
+
+### Configuración
+
+- Runner: `ubuntu-24.04`
+- Node.js: versión 24.x (mediante `actions/setup-node@v4`)
+- Variables de entorno: `CI=true`, `TZ=UTC`
+- Permisos: `contents: read`
+- Timeout: 45 minutos
+- Concurrencia: `ci-web-${{ github.ref }}` para evitar ejecuciones redundantes de la misma referencia
+
+### Restricciones respetadas
+
+- No se modificó `Jenkinsfile`.
+- No se modificó `.github/workflows/rls-validation.yml`.
+- No se instaló ni configuró Playwright.
+- No se modificaron `package.json`, scripts de pruebas ni configuración de cobertura.
+- No se estableció umbral de cobertura del 70%.
+- No se modificaron migraciones ni se ejecutaron comandos contra Supabase remoto.
+- No se desplegaron servicios.
+- No se crearon commits ni se ejecutó `git push`.
+
+### Diferenciación con el workflow RLS
+
+El workflow `.github/workflows/ci-web.yml` es independiente de `.github/workflows/rls-validation.yml`. Cada uno tiene su propio `concurrency.group`, sus propios `paths` de activación y sus propios artefactos. El CI web no ejecuta SQL, no usa Docker, no valida políticas RLS y no ejecuta BEFORE/AFTER.
+

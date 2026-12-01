@@ -1,0 +1,88 @@
+name: CI web — frontend
+
+on:
+  push:
+    branches: [main, integracion-roles-panel-admin]
+    paths:
+      - 'frontend-web/**'
+      - '.github/workflows/ci-web.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend-web/**'
+      - '.github/workflows/ci-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci-web:
+    name: CI frontend-web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CI: 'true'
+      TZ: 'UTC'
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 24.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: frontend-web/package-lock.json
+
+      - name: Instalación de dependencias
+        run: |
+          cd frontend-web
+          npm ci --engine-strict --no-audit --no-fund
+
+      - name: Análisis estático (lint)
+        run: |
+          cd frontend-web
+          npm run lint
+
+      - name: Verificación del ejecutor de pruebas
+        run: |
+          cd frontend-web
+          npm run test:ci:reporting
+
+      - name: Suite automatizada de pruebas
+        run: |
+          cd frontend-web
+          npm run test:ci
+
+      - name: Generación de cobertura
+        run: |
+          cd frontend-web
+          npm run coverage:ci
+
+      - name: Compilación de producción
+        run: |
+          cd frontend-web
+          npm run build
+
+      - name: Publicar evidencias de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-web
+          path: frontend-web/reports/**
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publicar compilación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-web
+          path: frontend-web/dist/**
+          if-no-files-found: warn
+          retention-days: 14

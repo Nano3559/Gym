@@ -557,9 +557,49 @@ Realizar un reconocimiento técnico y funcional del proyecto IronForge Gym para 
 - Sin validación funcional contra Supabase/RLS en este cierre de Lote.
 - Sin modificaciones al código fuente, pruebas, configuración, migraciones ni Supabase; sin cambios de rama, commits, merges ni push; se preservaron todos los cambios locales anteriores.
 
+**Correcciones CI/CD y seguridad aplicadas (fuera de este cierre de Lote):**
+
+- Workflow `.github/workflows/rls-validation.yml`: corregido `${{ runner.temp }}` inválido por `/tmp/rls-artifacts` y filtro `pull_request.branches` orientado a `main` (antes apuntaba a `integracion-roles-panel-admin`).
+- manage-staff: eliminada autorización basada en `callerEmail` y correos reservados (`STAFF_FALLBACK_EMAILS`); ahora exige exclusivamente `app_metadata.gym_role === 'admin'`, eliminando el bypass por correo `admin@ironforge.com`.
+- manage-staff CORS: política `Access-Control-Allow-Origin: *` reemplazada por allowlist configurable. Origen legítimo identificado con evidencia: `http://localhost:5173` (supabase/config.toml: `site_url` + `additional_redirect_urls`). Orígenes adicionales vía variable de entorno `ALLOWED_ORIGINS`. OPTIONS gestionado correctamente. No se refleja automáticamente cualquier Origin recibido.
+- manage-staff manejo de errores: tratamiento consistente con clasificación de errores de Supabase (401/403/404/409/400/500), captura global de excepciones, respuestas públicas sin detalles internos ni claves, logging interno sin secretos.
+- Seguridad documentada: el correo `admin@ironforge.com` ya no concede autorización especial si `gym_role` no es `admin`; el flujo de autorización se basa únicamente en el rol funcional del JWT.
+- Documentación actualizada: `docs/seguridad-ci-cd/BITACORA_SEGURIDAD.md` registra las correcciones y sus limitaciones.
+
 **Historial:** El Lote 5A se suma al historial de cierres de fases (Fase 1 Reportes cerrado, Fase 3 Finanzas cerrado, Fase 4 Dashboard financiero cerrado). Documento maestro actualizado con el cierre de Lote 5A, archivos, evidencia y limitaciones.
 
-**Restricciones cumplidas en esta actualización:** Solo se modificó el documento `docs/PLAN_MEJORA_PANEL_ADMIN_RECEPCION.md`. No se modificó código fuente, pruebas, configuración, migraciones ni Supabase; no se cambiaron ramas ni se ejecutaron reset, clean, commit, merge o push; se preservaron todos los cambios locales anteriores.
+**Validación ejecutada (1 de diciembre de 2026):**
+
+- manage-staff autorización: 13/13 pruebas aprobadas mediante `node supabase/functions/manage-staff/authorization.test.mjs` (mocks de Deno y Supabase, sin credenciales remotas).
+- manage-staff CORS: 6/6 pruebas aprobadas (origen permitido, origen rechazado, OPTIONS permitido, OPTIONS no permitido, cabeceras CORS en éxito y error).
+- manage-staff manejo de errores: 11/11 pruebas aprobadas (errores de Auth 401, autorización 403, no encontrado 404, conflicto 409, validación 400, desconocido 500, JSON inválido, acción inválida, excepción inesperada sin filtrar internos).
+- Workflow RLS: verificación estática aprobada (11/11 comprobaciones de YAML, expresiones GitHub Actions, filtro PR, publicación de artefactos, bloqueo preflight→full, limpieza con trap).
+- Preflight RLS: no ejecutado (bloqueado: Docker no disponible, Supabase CLI no responde, Deno no disponible).
+- BEFORE/AFTER: no ejecutados (requieren preflight previo satisfactorio).
+
+**Implementación del CI general con GitHub Actions (1 de diciembre de 2026):**
+
+Se creó el archivo `.github/workflows/ci-web.yml` para ejecutar la integración continua del frontend web en GitHub Actions, aprovechando los scripts y scripts de CI existentes del proyecto sin modificarlos.
+
+**Etapas del workflow:**
+1. Instalación de dependencias: `npm ci --engine-strict --no-audit --no-fund`
+2. Análisis estático: `npm run lint` (oxlint)
+3. Verificación del ejecutor de pruebas: `npm run test:ci:reporting`
+4. Suite automatizada de pruebas: `npm run test:ci`
+5. Generación de cobertura: `npm run coverage:ci` (c8)
+6. Compilación de producción: `npm run build` (Vite)
+
+**Reportes y artefactos publicados (con `if: always()`, retención 14 días):**
+- `reports-web`: `frontend-web/reports/**` (incluye reportes JUnit, cobertura HTML, LCOV y JSON)
+- `dist-web`: `frontend-web/dist/**`
+
+**Triggers:** push a `main`, push a `integracion-roles-panel-admin`, pull_request dirigido a `main`, y ejecución manual mediante `workflow_dispatch`.
+
+**Configuración:** runner `ubuntu-24.04`, Node.js 24.x, `CI=true`, `TZ=UTC`, `contents: read`, `timeout-minutes: 45`, concurrencia por rama para evitar ejecuciones redundantes.
+
+**Restricciones respetadas:** No se modificó `Jenkinsfile`, no se modificó `.github/workflows/rls-validation.yml`, no se instaló ni configuró Playwright, no se modificaron scripts de pruebas ni configuración de cobertura, no se estableció umbral de cobertura del 70%, no se modificaron migraciones ni se ejecutaron comandos contra Supabase remoto.
+
+**Restricciones cumplidas en esta actualización:** Se creó el archivo `.github/workflows/ci-web.yml`; se modificaron los documentos `docs/PLAN_MEJORA_PANEL_ADMIN_RECEPCION.md` y `docs/seguridad-ci-cd/BITACORA_SEGURIDAD.md`; no se modificó Supabase remoto, no se ejecutaron migraciones remotas, no se usaron credenciales de producción, no se crearon commits ni se ejecutó `git push`.
 
 ---
 

@@ -79,8 +79,8 @@ test('7. administrador, recepción y entrenador no cuentan como clientes', () =>
       profile('legacy-reception', 'recepcion@ironforge.com'),
     ],
     memberships: [membership('cliente-1', 'activa')],
-    excludedUserIds: ['staff-reception', 'staff-trainer'],
-    excludedEmails: ['admin@ironforge.com', 'recepcion@ironforge.com'],
+    excludedUserIds: ['staff-reception', 'staff-trainer', 'admin-1', 'legacy-reception'],
+    excludedEmails: [],
   })
   assert.deepEqual(result, { totalClientes: 1, activas: 1, vencidas: 0 })
 })
@@ -152,6 +152,7 @@ test('11a. CSV incluye período, ingresos, métodos y estado de clientes', () =>
       membership('u2', 'por_vencer'),
       membership('u3', 'vencida'),
     ],
+    excludedEmails: [],
   })
   const rows = buildReportCsvRows(report, {
     periodLabel: '2026-11-01 a 2026-11-16',
@@ -218,6 +219,79 @@ test('11d. el HTML escapa contenido introducido por el usuario', () => {
   )
   assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/)
   assert.match(html, /&lt;script&gt;/)
+})
+
+// --- Pruebas de regresión R1-R7: sin clasificación por correo ---
+
+test('R1. Administrador actual excluido por ID (no por correo)', () => {
+  const result = indicators({
+    profiles: [profile('u-admin', 'admin@ironforge.com'), profile('c1', 'c1@cliente.test')],
+    memberships: [membership('c1', 'activa')],
+    excludedUserIds: ['u-admin'],
+    excludedEmails: [],
+  })
+  assert.deepEqual(result, { totalClientes: 1, activas: 1, vencidas: 0 })
+})
+
+test('R2. Recepción excluida por ID (no por correo)', () => {
+  const result = indicators({
+    profiles: [profile('u-rec', 'recepcion@ironforge.com'), profile('c1', 'c1@cliente.test')],
+    memberships: [membership('c1', 'activa')],
+    excludedUserIds: ['u-rec'],
+    excludedEmails: [],
+  })
+  assert.deepEqual(result, { totalClientes: 1, activas: 1, vencidas: 0 })
+})
+
+test('R3. Miembro con correo admin@ironforge.com cuenta como cliente', () => {
+  const result = indicators({
+    profiles: [profile('u-member', 'admin@ironforge.com')],
+    memberships: [membership('u-member', 'activa')],
+    excludedUserIds: [],
+    excludedEmails: [],
+  })
+  assert.deepEqual(result, { totalClientes: 1, activas: 1, vencidas: 0 })
+})
+
+test('R4. Miembro con correo recepcion@ironforge.com cuenta como cliente', () => {
+  const result = indicators({
+    profiles: [profile('u-member', 'recepcion@ironforge.com')],
+    memberships: [membership('u-member', 'activa')],
+    excludedUserIds: [],
+    excludedEmails: [],
+  })
+  assert.deepEqual(result, { totalClientes: 1, activas: 1, vencidas: 0 })
+})
+
+test('R5. Usuario sin registro de personal no excluido por correo', () => {
+  const result = indicators({
+    profiles: [profile('u-c1', 'c1@cliente.test'), profile('u-c2', 'c2@cliente.test')],
+    memberships: [membership('u-c1', 'activa')],
+    excludedUserIds: [],
+    excludedEmails: [],
+  })
+  assert.deepEqual(result, { totalClientes: 2, activas: 1, vencidas: 0 })
+})
+
+test('R6. Usuario disabled con correo reservado no excluido por correo', () => {
+  const result = indicators({
+    profiles: [profile('u-disabled', 'admin@ironforge.com')],
+    memberships: [membership('u-disabled', 'activa')],
+    excludedUserIds: [],
+    excludedEmails: [],
+  })
+  assert.deepEqual(result, { totalClientes: 1, activas: 1, vencidas: 0 })
+})
+
+test('R7. buildReportData sin excludedEmails no excluye por correo', () => {
+  const report = buildReportData({
+    payments: [],
+    posSales: [],
+    profiles: [profile('u-member', 'admin@ironforge.com')],
+    memberships: [membership('u-member', 'activa')],
+    excludedUserIds: [],
+  })
+  assert.deepEqual(report, { ...aggregateIncomes([], []), totalClientes: 1, activas: 1, vencidas: 0 })
 })
 
 console.log('OK: admin report metrics and export logic')
