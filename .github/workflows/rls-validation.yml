@@ -1,0 +1,421 @@
+name: Validación RLS — políticas legacy por correo
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preflight: solo JWT; full: preflight + BEFORE + AFTER'
+        type: choice
+        options:
+          - preflight
+          - full
+        default: preflight
+        required: true
+  pull_request:
+    branches: [integracion-roles-panel-admin]
+    paths:
+      - 'supabase/migrations/**'
+      - 'supabase/tests/**'
+      - '.github/workflows/rls-validation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rls-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rls:
+    name: BEFORE/AFTER sobre Supabase local
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      ART: ${{ runner.temp }}/rls-artifacts
+      MODE: ${{ inputs.mode || 'preflight' }}
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Comprobar Docker y ausencia de credenciales remotas
+        run: |
+          set -euo pipefail
+          docker info >/dev/null
+          for v in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_REF; do
+            if [ -n "${!v:-}" ]; then
+              echo "::error::Credencial remota no permitida en este workflow: $v"
+              exit 1
+            fi
+          done
+
+      - name: Instalar cliente PostgreSQL y utilidades
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client jq curl
+
+      - name: Instalar Supabase CLI v2.122.1
+        uses: supabase/setup-cli@v3
+        with:
+          version: v2.122.1
+
+      - name: Preparar proyectos temporales aislados
+        run: |
+          set -euo pipefail
+          mkdir -p "$ART/before" "$ART/after"
+          supabase --version | tee "$ART/supabase-cli-version.txt"
+          for name in before after; do
+            dir="$RUNNER_TEMP/rls-$name"
+            mkdir -p "$dir/supabase/migrations" "$dir/supabase/tests"
+            cp supabase/config.toml "$dir/supabase/"
+            cp supabase/migrations/*.sql "$dir/supabase/migrations/"
+            cp supabase/tests/rls_jwt_helpers.sql "$dir/supabase/tests/"
+            cp supabase/tests/jwt_preflight.sql "$dir/supabase/tests/"
+            cp "supabase/tests/legacy_email_policies_$name.sql" "$dir/supabase/tests/"
+          done
+
+          # Solo se editan las copias: project_id y puertos distintos impiden
+          # reutilizar contenedores, volúmenes o datos entre los dos entornos.
+          before_config="$RUNNER_TEMP/rls-before/supabase/config.toml"
+          after_config="$RUNNER_TEMP/rls-after/supabase/config.toml"
+          sed -i 's/^project_id = "ironforge-gym"$/project_id = "ironforge-gym-rls-before"/' "$before_config"
+          sed -i \
+            -e 's/^project_id = "ironforge-gym"$/project_id = "ironforge-gym-rls-after"/' \
+            -e 's/^port = 54321$/port = 54421/' \
+            -e 's/^port = 54322$/port = 54422/' \
+            -e 's/^shadow_port = 54320$/shadow_port = 54420/' \
+            -e 's/^port = 54323$/port = 54423/' \
+            -e 's/^port = 54327$/port = 54427/' \
+            "$after_config"
+
+          # BEFORE difiere de AFTER exclusivamente en la ausencia de 000030.
+          migration_000030='20261201000030_drop_legacy_email_policies.sql'
+          rm -f "$RUNNER_TEMP/rls-before/supabase/migrations/$migration_000030"
+          test ! -f "$RUNNER_TEMP/rls-before/supabase/migrations/$migration_000030"
+          test -f "$RUNNER_TEMP/rls-after/supabase/migrations/$migration_000030"
+
+          # 000008 no existe intencionadamente en esta rama y no se restaura.
+          if compgen -G "$RUNNER_TEMP/rls-*/supabase/migrations/*000008*.sql" >/dev/null; then
+            echo "::error::La migración 000008 no debe estar presente"
+            exit 1
+          fi
+
+          # Comparación inequívoca por nombres, no solo por cantidad. BEFORE debe
+          # ser exactamente el origen menos 000030; AFTER, exactamente el origen.
+          migration_work="$RUNNER_TEMP/rls-migration-check"
+          mkdir -p "$migration_work"
+          find supabase/migrations -maxdepth 1 -type f -name '*.sql' -printf '%f\n' | sort \
+            > "$migration_work/source.txt"
+          grep -vxF "$migration_000030" "$migration_work/source.txt" \
+            > "$migration_work/expected_before.txt"
+          find "$RUNNER_TEMP/rls-before/supabase/migrations" -maxdepth 1 -type f -name '*.sql' -printf '%f\n' | sort \
+            > "$migration_work/before.txt"
+          find "$RUNNER_TEMP/rls-after/supabase/migrations" -maxdepth 1 -type f -name '*.sql' -printf '%f\n' | sort \
+            > "$migration_work/after.txt"
+
+          if ! cmp -s "$migration_work/expected_before.txt" "$migration_work/before.txt"; then
+            echo "::error::BEFORE no contiene exactamente las migraciones esperadas sin 000030"
+            exit 1
+          fi
+          if ! cmp -s "$migration_work/source.txt" "$migration_work/after.txt"; then
+            echo "::error::AFTER no contiene exactamente las migraciones del origen"
+            exit 1
+          fi
+
+          comm -23 "$migration_work/before.txt" "$migration_work/after.txt" \
+            > "$migration_work/only_before.txt"
+          comm -13 "$migration_work/before.txt" "$migration_work/after.txt" \
+            > "$migration_work/only_after.txt"
+          test ! -s "$migration_work/only_before.txt"
+          if [ "$(cat "$migration_work/only_after.txt")" != "$migration_000030" ]; then
+            echo "::error::La única diferencia BEFORE/AFTER debe ser 000030"
+            exit 1
+          fi
+
+          before_count=$(wc -l < "$migration_work/before.txt")
+          after_count=$(wc -l < "$migration_work/after.txt")
+          echo "BEFORE=$before_count migraciones; AFTER=$after_count migraciones"
+          test "$after_count" -eq "$((before_count + 1))"
+          cp "$migration_work/before.txt" "$ART/migrations_before.txt"
+          cp "$migration_work/after.txt" "$ART/migrations_after.txt"
+
+      - name: Ejecutar modo preflight o full
+        run: |
+          # El paso gestiona los códigos de salida para conservar evidencias.
+          # Cada entorno vuelve a activar -e dentro de su propio subshell.
+          set +e
+          set -uo pipefail
+          case "$MODE" in
+            preflight|full) ;;
+            *)
+              echo "::error::MODE debe ser preflight o full; valor recibido: $MODE"
+              exit 1
+              ;;
+          esac
+
+          # Los artefactos no deben contener JWT ni claves del stack local.
+          redact() {
+            sed -E 's/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/[jwt]/g; s/(sb_secret_|sb_publishable_)[A-Za-z0-9_-]+/[key]/g'
+          }
+
+          # Extrae únicamente los claims necesarios del JWT real. El token no se
+          # escribe en logs ni se copia a los artefactos.
+          payload() {
+            local token="$1"
+            local segment padded
+            segment=$(printf '%s' "$token" | cut -d. -f2)
+            if [ -z "$segment" ] || [ "$segment" = "$token" ]; then
+              echo "JWT inválido: falta el segmento payload" >&2
+              return 1
+            fi
+            segment=$(printf '%s' "$segment" | tr '_-' '/+')
+            case "$((${#segment} % 4))" in
+              0) padded="$segment" ;;
+              2) padded="${segment}==" ;;
+              3) padded="${segment}=" ;;
+              *)
+                echo "JWT inválido: longitud base64url incorrecta" >&2
+                return 1
+                ;;
+            esac
+            printf '%s' "$padded" | base64 -d | jq -c '{sub, email, role, app_metadata: {gym_role: .app_metadata.gym_role}}'
+          }
+
+          issue_token() {
+            local token
+            token=$(curl -fsS -X POST "$API_URL/auth/v1/token?grant_type=password" \
+              -H "apikey: $ANON_KEY" \
+              -H 'Content-Type: application/json' \
+              -d "{\"email\":\"$1\",\"password\":\"$2\"}" | jq -er .access_token)
+            if [ -z "$token" ] || [ "$token" = "null" ]; then
+              echo "GoTrue no devolvió un access_token" >&2
+              return 1
+            fi
+            payload "$token"
+          }
+
+          create_user() {
+            curl -fsS -X POST "$API_URL/auth/v1/admin/users" \
+              -H "apikey: $SERVICE_ROLE_KEY" \
+              -H "Authorization: Bearer $SERVICE_ROLE_KEY" \
+              -H 'Content-Type: application/json' \
+              -d "{\"email\":\"$1\",\"password\":\"$3\",\"email_confirm\":true,\"app_metadata\":{\"gym_role\":\"$2\"}}" \
+              | jq -er .id
+          }
+
+          set_role() {
+            curl -fsS -X PUT "$API_URL/auth/v1/admin/users/$1" \
+              -H "apikey: $SERVICE_ROLE_KEY" \
+              -H "Authorization: Bearer $SERVICE_ROLE_KEY" \
+              -H 'Content-Type: application/json' \
+              -d "{\"app_metadata\":{\"gym_role\":\"$2\"}}" >/dev/null
+          }
+
+          run_env() {
+            local name="$1"
+            local dir="$RUNNER_TEMP/rls-$name"
+            local art="$ART/$name"
+            (
+              set -euo pipefail
+              cd "$dir"
+
+              cleanup() {
+                # Captura primero el resultado de start/preflight/pruebas. Nada
+                # de la limpieza puede sustituir un fallo original.
+                original_rc=$?
+                set +e
+                supabase stop >> "$dir/stop.log" 2>&1
+                stop_rc=$?
+                echo "stop_rc=$stop_rc" >> "$dir/stop.log"
+                for log_name in start reset stop; do
+                  if [ -f "$dir/$log_name.log" ]; then
+                    redact < "$dir/$log_name.log" > "$art/$log_name.log"
+                  fi
+                done
+                {
+                  echo "original_rc=$original_rc"
+                  echo "stop_rc=$stop_rc"
+                } > "$art/cleanup_exit_codes.env"
+
+                # Si start o una prueba falló, conserva exactamente ese código,
+                # incluso si stop también falla. Si todo pasó pero stop falló,
+                # el entorno queda marcado como fallido por limpieza incompleta.
+                if [ "$original_rc" -ne 0 ]; then
+                  exit "$original_rc"
+                fi
+                if [ "$stop_rc" -ne 0 ]; then
+                  exit "$stop_rc"
+                fi
+                exit 0
+              }
+              trap cleanup EXIT
+
+              supabase start --exclude realtime,storage-api,imgproxy,studio,edge-runtime,logflare,vector,mailpit \
+                > "$dir/start.log" 2>&1
+              supabase db reset > "$dir/reset.log" 2>&1
+
+              # Este archivo contiene claves locales y permanece fuera de ART.
+              supabase status --output env > "$dir/status.env"
+              set -a
+              . "$dir/status.env"
+              set +a
+              SERVICE_ROLE_KEY="${SERVICE_ROLE_KEY:-${SECRET_KEY:-}}"
+              ANON_KEY="${ANON_KEY:-${PUBLISHABLE_KEY:-}}"
+              : "${API_URL:?supabase status no devolvió API_URL}"
+              : "${DB_URL:?supabase status no devolvió DB_URL}"
+              : "${SERVICE_ROLE_KEY:?supabase status no devolvió una clave administrativa local}"
+              : "${ANON_KEY:?supabase status no devolvió una clave anon/publishable local}"
+
+              mkdir -p claims
+              pw_a=$(openssl rand -base64 24)
+              pw_r=$(openssl rand -base64 24)
+              pw_d=$(openssl rand -base64 24)
+              pw_m=$(openssl rand -base64 24)
+
+              # Los correos reservados solo pueden pertenecer a una cuenta. Para
+              # probar rol degradado se emiten dos JWT de la misma identidad:
+              # uno antes y otro después de cambiar app_metadata.gym_role.
+              id_a=$(create_user admin@ironforge.com admin "$pw_a")
+              id_r=$(create_user recepcion@ironforge.com reception "$pw_r")
+              create_user disabled-test@example.invalid disabled "$pw_d" >/dev/null
+              create_user member-test@example.invalid member "$pw_m" >/dev/null
+
+              issue_token admin@ironforge.com "$pw_a" > claims/admin.json
+              issue_token recepcion@ironforge.com "$pw_r" > claims/reception.json
+              issue_token disabled-test@example.invalid "$pw_d" > claims/disabled.json
+              issue_token member-test@example.invalid "$pw_m" > claims/member_plain.json
+
+              set_role "$id_a" member
+              set_role "$id_r" member
+              issue_token admin@ironforge.com "$pw_a" > claims/member_admin.json
+              issue_token recepcion@ironforge.com "$pw_r" > claims/member_reception.json
+
+              args=()
+              for key in admin reception member_admin member_reception disabled member_plain; do
+                claims_file="claims/$key.json"
+                if [ ! -f "$claims_file" ]; then
+                  echo "::error::CLAIMS_FILE_MISSING: falta el archivo de claims para $key" \
+                    | tee -a "$art/claims_validation.log" >&2
+                  exit 1
+                fi
+                if [ ! -s "$claims_file" ]; then
+                  echo "::error::CLAIMS_FILE_EMPTY: el archivo de claims para $key está vacío" \
+                    | tee -a "$art/claims_validation.log" >&2
+                  exit 1
+                fi
+                if ! jq -e '
+                  type == "object"
+                  and (.sub | type == "string" and length > 0)
+                  and (.email | type == "string" and length > 0)
+                  and (.app_metadata.gym_role | type == "string" and length > 0)
+                ' "$claims_file" >/dev/null 2>&1; then
+                  echo "::error::CLAIMS_FILE_INVALID: $key no contiene JSON válido con sub, email y app_metadata.gym_role" \
+                    | tee -a "$art/claims_validation.log" >&2
+                  exit 1
+                fi
+                args+=(-v "claims_$key=$(cat "$claims_file")")
+              done
+
+              psql "$DB_URL" -v ON_ERROR_STOP=1 "${args[@]}" \
+                -f supabase/tests/jwt_preflight.sql 2>&1 | tee "$art/jwt_preflight.log"
+
+              if [ "$MODE" = "full" ]; then
+                psql "$DB_URL" -v ON_ERROR_STOP=1 "${args[@]}" \
+                  -f "supabase/tests/legacy_email_policies_$name.sql" 2>&1 | tee "$art/$name.log"
+              else
+                echo "MODE=preflight: no se ejecutan legacy_email_policies_before.sql ni legacy_email_policies_after.sql" \
+                  | tee "$art/preflight_only.txt"
+              fi
+            )
+          }
+
+          preflight_rc=99
+          before_rc=99
+          after_rc=99
+          validation_status=NOT_RUN
+
+          if [ "$MODE" = "preflight" ]; then
+            # Experimento aislado: usa el proyecto BEFORE solo como entorno
+            # desechable, pero nunca ejecuta el escenario RLS BEFORE ni AFTER.
+            run_env before
+            preflight_rc=$?
+            if [ "$preflight_rc" -eq 0 ]; then
+              validation_status=PREFLIGHT_PASSED
+            else
+              validation_status=PREFLIGHT_FAILED
+              echo "::error::El preflight JWT falló (rc=$preflight_rc). BEFORE y AFTER no se ejecutaron."
+            fi
+          else
+            before_rc=0
+            validation_status=INCONCLUSIVE_BEFORE_FAILED_AFTER_NOT_RUN
+
+            # No se invoca run_env como condición de un if: Bash podría ignorar
+            # el errexit del subshell y ocultar fallos intermedios.
+            run_env before
+            before_rc=$?
+            if [ "$before_rc" -eq 0 ]; then
+              run_env after
+              after_rc=$?
+              if [ "$after_rc" -eq 0 ]; then
+                validation_status=BEFORE_AFTER_PASSED
+              else
+                validation_status=AFTER_FAILED
+              fi
+            else
+              echo "::error::BEFORE falló (rc=$before_rc). AFTER no se ejecutó; la validación completa no es concluyente."
+            fi
+          fi
+
+          {
+            echo "mode=$MODE"
+            echo "preflight_rc=$preflight_rc"
+            echo "before_rc=$before_rc"
+            echo "after_rc=$after_rc"
+          } | tee "$ART/exit_codes.env"
+          echo "$validation_status" | tee "$ART/validation_status.txt"
+
+          if [ "$MODE" = "preflight" ]; then
+            if [ "$preflight_rc" -ne 0 ]; then
+              exit 1
+            fi
+          elif [ "$before_rc" -ne 0 ] || [ "$after_rc" -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Generar resumen clasificado
+        if: always()
+        run: |
+          set +e
+          {
+            echo "## Validación RLS — preflight / BEFORE / AFTER"
+            echo
+            echo "Estado: $(cat "$ART/validation_status.txt" 2>/dev/null)"
+            echo
+            echo '```text'
+            cat "$ART/exit_codes.env" 2>/dev/null
+            echo '```'
+            echo "Un código 99 significa **no ejecutado**, no aprobado. En modo preflight no se ejecutan BEFORE ni AFTER."
+            echo
+            for file in "$ART"/before/*.log "$ART"/after/*.log; do
+              [ -f "$file" ] || continue
+              echo "### $(basename "$file")"
+              echo "Comprobaciones satisfactorias:"
+              grep -Eo 'JWT_ASSERT_OK|JWT_SELFTEST_OK|PREREQUISITES_OK|FIXTURES_OK|POLICY_STATE_OK|RLS_ASSERT_OK' "$file" | sort | uniq -c
+              echo "Diagnósticos de fallo:"
+              grep -Eo 'JWT_CLAIMS_NOT_READ|JWT_UID_MISMATCH|JWT_EMAIL_MISMATCH|JWT_APP_METADATA_ROLE_MISMATCH|JWT_CURRENT_ROLE_MISMATCH|JWT_FUNCTION_MISSING|EXECUTE_MISSING|JWT_SETUP_FAILED|JWT_SELFTEST_FAILED|CLAIMS_FILE_[A-Z]+|GRANT_MISSING|FIXTURE_MISSING|RLS_DISABLED|POLICY_STATE_UNEXPECTED|RLS_ASSERT_FAILED' "$file" | sort | uniq -c
+              if [ "$MODE" = "preflight" ]; then
+                echo "Detalle de identidades y controles:"
+                grep -E 'JWT_ASSERT_OK:|JWT_SELFTEST_OK:|JWT_CLAIMS_NOT_READ:|JWT_[A-Z_]+MISMATCH:|EXECUTE_MISSING:|JWT_SELFTEST_FAILED:' "$file"
+              fi
+              echo
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar evidencias BEFORE/AFTER
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rls-validation-evidence
+          path: ${{ env.ART }}
+          if-no-files-found: warn
+          retention-days: 14
