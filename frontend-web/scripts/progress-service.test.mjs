@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { pathToFileURL } from 'node:url'
 
 const calls = []
 let response = null
@@ -18,7 +17,10 @@ globalThis.__progressTestSupabase = {
 }
 let source = await readFile(new URL('../src/services/progressService.js', import.meta.url), 'utf8')
 source = source.replace("import { supabase } from '../lib/supabase.js'", 'const supabase = globalThis.__progressTestSupabase')
-source = source.replace("'../lib/progressData.js'", JSON.stringify(pathToFileURL(new URL('../src/lib/progressData.js', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')).href))
+// La URL devuelta por new URL(..., import.meta.url) ya es una file: URL válida.
+// No convertirla a pathname y pasarla por pathToFileURL: eso codifica dos veces
+// el espacio de rutas como "GYM GRUPO" (%20 -> %2520) y rompe la importación.
+source = source.replace("'../lib/progressData.js'", JSON.stringify(new URL('../src/lib/progressData.js', import.meta.url).href))
 const service = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`)
 response = call => ({ data: call.table === 'weight_logs'
   ? (call.methods.find(m => m[0] === 'range')[1] === 0 ? Array.from({ length: 500 }, (_, i) => ({ id: i })) : [{ id: 500 }])

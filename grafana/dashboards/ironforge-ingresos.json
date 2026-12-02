@@ -1,0 +1,36 @@
+{
+  "uid": "ironforge-ingresos",
+  "title": "IronForge · Ingresos",
+  "description": "Cobros completados por mes. No incluye pagos pendientes ni fallidos.",
+  "tags": ["ironforge", "ingresos"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Ingresos por mes (pagos completados)",
+      "description": "Suma de payments con estado_pago = 'completado'.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 13, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyBs",
+          "custom": { "drawStyle": "bars", "fillOpacity": 45 }
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('month', created_at) AS time, SUM(monto)::double precision AS \"Ingresos\" FROM public.payments WHERE estado_pago = 'completado' AND $__timeFilter(created_at) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    }
+  ]
+}

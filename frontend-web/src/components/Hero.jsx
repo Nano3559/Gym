@@ -1,4 +1,4 @@
-import { Activity, ArrowRight, Camera, Play, Star, Users, CalendarCheck } from 'lucide-react'
+import { Activity, ArrowRight, Camera, Play, Star, Users, CalendarCheck, Target } from 'lucide-react'
 import { brand, heroImage } from '../data/gymData'
 
 export default function Hero({ onInscribirme, onVerPlanes, onOpenVision, onOpenTrainer, isAuthenticated }) {
@@ -50,6 +50,13 @@ export default function Hero({ onInscribirme, onVerPlanes, onOpenVision, onOpenT
               <Activity className="h-4 w-4 text-accent" />
               Entrenar con cámara
             </button>
+            <a
+              href="/?demo=predictivo"
+              className="inline-flex items-center gap-2 rounded-xl border border-volt/40 bg-volt/5 px-6 py-4 text-sm font-bold uppercase tracking-wide text-volt transition hover:bg-volt/15"
+            >
+              <Target className="h-4 w-4" />
+              Calcular mi meta
+            </a>
             {!isAuthenticated && (
               <>
                 <button

@@ -473,7 +473,7 @@ function AppContent() {
       {trainingPanel === 'clients' && <TrainerClients onClose={() => setTrainingPanel(null)} onNotify={showToast} />}
       {trainingPanel === 'nutrition' && <NutritionalScanner open onClose={() => setTrainingPanel(null)} onNotify={showToast} />}
       {trainingPanel === 'diary' && currentUser && <TrackingDiary key={currentUser.id} onClose={() => setTrainingPanel(null)} onProfile={()=>setTrainingPanel('progress')} />}
-      {trainingPanel === 'progress' && currentUser && <ProgressPanel key={currentUser.id} onClose={() => setTrainingPanel(null)} onDiary={()=>setTrainingPanel('diary')} />}
+      {trainingPanel === 'progress' && currentUser && <ProgressPanel key={currentUser.id} onClose={() => setTrainingPanel(null)} onDiary={()=>setTrainingPanel('diary')} onLogout={handleLogout} />}
       </Suspense>
       <InstallPrompt onNotify={showToast} />
 

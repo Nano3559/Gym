@@ -69,6 +69,15 @@ export const PANEL_SECTIONS = {
     receptionOnly: false,
     trainerOnly: false,
   },
+  metrics: {
+    key: 'metrics',
+    label: 'Métricas (Grafana)',
+    icon: 'FileBarChart',
+    // Solo admin: el dashboard se conecta a datos agregados de todo el gimnasio.
+    adminOnly: true,
+    receptionOnly: false,
+    trainerOnly: false,
+  },
   plans: {
     key: 'plans',
     label: 'Gestión de Planes',
@@ -113,6 +122,7 @@ export function buildPanelSections({ isAdmin, isTrainer }) {
     PANEL_SECTIONS.products,
     PANEL_SECTIONS.reports,
     PANEL_SECTIONS.finance,
+    PANEL_SECTIONS.metrics,
     PANEL_SECTIONS.plans,
     PANEL_SECTIONS.staff,
     // settings NO se incluye en la navegación principal (D-03)
@@ -139,6 +149,9 @@ export function buildPanelSections({ isAdmin, isTrainer }) {
 
     // finance: admin solo
     if (section.key === 'finance') return isAdmin
+
+    // metrics: admin solo (dashboard agregado de Grafana)
+    if (section.key === 'metrics') return isAdmin
 
     // plans: admin solo
     if (section.key === 'plans') return isAdmin

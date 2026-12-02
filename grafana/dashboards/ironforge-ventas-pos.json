@@ -1,0 +1,36 @@
+{
+  "uid": "ironforge-ventas-pos",
+  "title": "IronForge · Ventas POS",
+  "description": "Ventas diarias registradas desde la recepción.",
+  "tags": ["ironforge", "ventas", "pos"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Ventas POS por día",
+      "description": "Total de pos_sales por día.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 13, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyBs",
+          "custom": { "drawStyle": "line", "fillOpacity": 20, "pointSize": 5 }
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('day', created_at) AS time, SUM(total)::double precision AS \"Ventas\" FROM public.pos_sales WHERE $__timeFilter(created_at) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    }
+  ]
+}

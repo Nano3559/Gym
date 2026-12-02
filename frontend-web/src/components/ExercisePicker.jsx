@@ -33,7 +33,7 @@ const DIFFICULTY_LABELS = {
   avanzado: 'Avanzado',
 }
 
-export function ExercisePicker({ onSelect }) {
+export function ExercisePicker({ onSelect, selectedId = null }) {
   const [selectedCategory, setSelectedCategory] = useState('A')
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedMuscle, setSelectedMuscle] = useState('')
@@ -169,7 +169,12 @@ export function ExercisePicker({ onSelect }) {
           <button
             key={exercise.id}
             onClick={() => handleSelect(exercise)}
-            className="min-w-0 bg-gray-800 border border-gray-700 rounded-lg p-4 text-left hover:border-orange-500 hover:bg-gray-750 transition-colors active:bg-gray-700"
+            aria-pressed={selectedId === exercise.id}
+            className={`min-w-0 rounded-lg border p-4 text-left transition-colors active:bg-gray-700 ${
+              selectedId === exercise.id
+                ? 'border-orange-500 bg-gray-750'
+                : 'border-gray-700 bg-gray-800 hover:border-orange-500 hover:bg-gray-750'
+            }`}
             style={{ minHeight: '80px' }}
           >
             <div className="break-words font-medium text-white text-sm mb-1">

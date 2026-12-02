@@ -1,8 +1,12 @@
 import { Suspense, lazy } from 'react'
 const App=lazy(()=>import('./App.jsx'))
 const Demo=import.meta.env.DEV?lazy(()=>import('./demo/DemoProgressApp.jsx')):null
+const PredictiveDemo=lazy(()=>import('./demo/RoutinePredictiveDemo.jsx'))
 
 export default function ApplicationEntry(){
-  const showDemo=import.meta.env.DEV&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('demo')==='hito4'
-  return <Suspense fallback={<p role="status">Cargando aplicación...</p>}>{showDemo?<Demo/>:<App/>}</Suspense>
+  const demo=typeof window!=='undefined'?new URLSearchParams(window.location.search).get('demo'):null
+  const showPredictive=demo==='predictivo'
+  const showDemo=import.meta.env.DEV&&demo==='hito4'
+  const View=showPredictive?PredictiveDemo:showDemo?Demo:App
+  return <Suspense fallback={<p role="status">Cargando aplicación...</p>}><View/></Suspense>
 }

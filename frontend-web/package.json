@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test:panel": "node scripts/admin-panel-sections.test.mjs",
+    "test:grafana": "node scripts/grafana-config.test.mjs && node scripts/grafana-section-map.test.mjs",
     "test:balance": "node scripts/balance.test.mjs && node scripts/balance-service.test.mjs && node scripts/balance-render.test.mjs",
     "test:energy": "node scripts/energy.test.mjs && node scripts/energy-service.test.mjs",
     "test:modal": "node scripts/modal-dismissal.test.mjs",
@@ -15,6 +16,9 @@
     "test:progress": "node scripts/progress.test.mjs && node scripts/progress-service.test.mjs",
     "dev": "vite",
     "demo": "vite --host 127.0.0.1 --open /?demo=hito4",
+    "demo:modelo": "vite --host 127.0.0.1 --open /?demo=predictivo",
+    "test:modelo": "node scripts/client-predictive-model.test.mjs && node scripts/routine-predictive-render.test.mjs && node scripts/body-composition-model.test.mjs",
+    "test:modelo:app": "node scripts/client-predictive-model.test.mjs && node scripts/routine-predictive-render.test.mjs && node scripts/personal-predictive.test.mjs",
     "test:demo": "node scripts/progress-demo.test.mjs && node scripts/progress-demo-render.test.mjs",
     "build": "vite build",
     "lint": "oxlint",

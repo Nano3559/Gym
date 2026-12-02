@@ -1,0 +1,30 @@
+{
+  "uid": "ironforge-membresias",
+  "title": "IronForge · Membresías",
+  "description": "Estado actual de las membresías de los socios.",
+  "tags": ["ironforge", "membresias"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "barchart",
+      "title": "Membresías por estado",
+      "description": "Activas, por_vencer, vencidas y canceladas.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 13, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT estado AS \"Estado\", COUNT(*)::bigint AS \"Socios\" FROM public.memberships GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ]
+    }
+  ]
+}
