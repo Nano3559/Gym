@@ -17,8 +17,6 @@ pipeline {
         TZ = 'UTC'
         VITE_SUPABASE_URL = ''
         VITE_SUPABASE_PUBLISHABLE_KEY = ''
-        VITE_GEMINI_API_KEY = ''
-        VITE_OPENAI_API_KEY = ''
     }
     stages {
         stage('Descarga desde GitHub') {

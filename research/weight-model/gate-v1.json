@@ -1,0 +1,29 @@
+{
+  "version": "gate-v1",
+  "frozen_before_dietfits_result": true,
+  "note": "Reglas fijadas antes de ejecutar el backtest de DIETFITS. Cambiarlas después invalida la compuerta. La tolerancia de no-empeoramiento (0,2 kg) es una propuesta pendiente de confirmación por la persona responsable.",
+  "default_candidate": "fusión + contracción 0,03",
+  "incumbent": "observed-weekly-v2",
+  "simulator": {
+    "primary_scenario": "base",
+    "robustness_scenarios": ["baja", "alta", "aguaBaja", "aguaAlta", "registroExacto"],
+    "horizon_days": 7,
+    "reference_set": "origins where observed-weekly-v2 and constant-anchor emit and the outcome is observable (best of the two = reference)",
+    "criteria_source": "AGENTE-HITO4.md §4",
+    "primary_requires": {
+      "mae_gain_kg_min": 0.2, "mae_gain_rel_min": 0.05, "bootstrap_lower_95_positive": true,
+      "abs_bias_kg_max": 0.5, "coverage_90_min": 0.85, "width_90_kg_max": 4
+    },
+    "robustness_requires": "new-model MAE <= reference MAE in every robustness scenario"
+  },
+  "dietfits": {
+    "evidence_type": "exploratory_reused_test",
+    "non_worsening_tolerance_kg": 0.2,
+    "rule": "lower 95% bound of (MAE of best of Ridge/boosting/train-mean minus MAE of new model) >= -tolerance",
+    "missing_evidence": "gate stays closed"
+  },
+  "decision": {
+    "make_default": "simulator.primary AND simulator.robustness AND dietfits.non_worsening",
+    "otherwise": "new model stays as scenario tool; observed-weekly-v2 remains default"
+  }
+}

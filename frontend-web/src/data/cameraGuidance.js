@@ -1,5 +1,5 @@
-// Capture guidance for the 14 reviewed exercises. It does not alter detection
-// thresholds or certify exercise technique; validate the framing with real video.
+
+
 export const CAMERA_GUIDES = {
   pushup_wide: {
     view: 'oblicua',

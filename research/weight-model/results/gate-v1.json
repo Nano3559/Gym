@@ -1,0 +1,286 @@
+{
+ "version": "gate-eval-v1",
+ "gateVersion": "gate-v1",
+ "seed": 20261126,
+ "users": 1000,
+ "horizonDays": 7,
+ "scenarios": {
+  "base": {
+   "scenario": "base",
+   "commonN": 231,
+   "users": 89,
+   "reference": "ca",
+   "referenceMae": 0.45519480519480504,
+   "newMae": 0.47543071730327563,
+   "constantMae": 0.45519480519480504,
+   "v2Mae": 0.515235064935064,
+   "oracleMae": 0.3573400299223651,
+   "requiredMae": 0.25519480519480503,
+   "requiredGainKg": 0.2,
+   "floorReachable": false,
+   "newMinusReference": {
+    "n": 231,
+    "users": 89,
+    "mean": 0.02023591210847062,
+    "lo": 0.006599386998883408,
+    "hi": 0.03254019304770966
+   },
+   "biasKg": 0.03721055118224106,
+   "coverage90": 0.8809523809523809,
+   "width90Kg": 1.9658065790067794,
+   "wide": {
+    "n": 5766,
+    "newMae": 0.5433402630130766,
+    "constantMae": 0.5138744363510245,
+    "newMinusConstant": {
+     "n": 5766,
+     "users": 762,
+     "mean": 0.02946582666205247,
+     "lo": 0.026259731173734348,
+     "hi": 0.03251979770420858
+    }
+   },
+   "checks": {
+    "maeGain": false,
+    "boundPositive": false,
+    "bias": true,
+    "coverage": true,
+    "width": true,
+    "notWorseThanReference": false
+   }
+  },
+  "baja": {
+   "scenario": "baja",
+   "commonN": 103,
+   "users": 36,
+   "reference": "ca",
+   "referenceMae": 0.4407766990291262,
+   "newMae": 0.4511881699582497,
+   "constantMae": 0.4407766990291262,
+   "v2Mae": 0.48640873786407807,
+   "oracleMae": 0.30902701116628173,
+   "requiredMae": 0.24077669902912618,
+   "requiredGainKg": 0.2,
+   "floorReachable": false,
+   "newMinusReference": {
+    "n": 103,
+    "users": 36,
+    "mean": 0.010411470929123465,
+    "lo": -0.009911936095419748,
+    "hi": 0.03106946525559424
+   },
+   "biasKg": 0.03418041763905574,
+   "coverage90": 0.9223300970873787,
+   "width90Kg": 2.0556749969745285,
+   "wide": {
+    "n": 3661,
+    "newMae": 0.5441975986385796,
+    "constantMae": 0.5146817809341717,
+    "newMinusConstant": {
+     "n": 3661,
+     "users": 653,
+     "mean": 0.029515817704408878,
+     "lo": 0.02518675433783637,
+     "hi": 0.03362146672335226
+    }
+   },
+   "checks": {
+    "maeGain": false,
+    "boundPositive": false,
+    "bias": true,
+    "coverage": true,
+    "width": true,
+    "notWorseThanReference": false
+   }
+  },
+  "alta": {
+   "scenario": "alta",
+   "commonN": 476,
+   "users": 177,
+   "reference": "ca",
+   "referenceMae": 0.4471638655462185,
+   "newMae": 0.4666896139758982,
+   "constantMae": 0.4471638655462185,
+   "v2Mae": 0.5009046218487395,
+   "oracleMae": 0.3348760850197351,
+   "requiredMae": 0.2471638655462185,
+   "requiredGainKg": 0.2,
+   "floorReachable": false,
+   "newMinusReference": {
+    "n": 476,
+    "users": 177,
+    "mean": 0.01952574842968006,
+    "lo": 0.00913206725758127,
+    "hi": 0.03061136031345224
+   },
+   "biasKg": -0.007319496195227318,
+   "coverage90": 0.9159663865546218,
+   "width90Kg": 2.026405644257853,
+   "wide": {
+    "n": 8622,
+    "newMae": 0.540740831819891,
+    "constantMae": 0.5111169102296435,
+    "newMinusConstant": {
+     "n": 8622,
+     "users": 852,
+     "mean": 0.02962392159024549,
+     "lo": 0.02688337436031037,
+     "hi": 0.03237753277662351
+    }
+   },
+   "checks": {
+    "maeGain": false,
+    "boundPositive": false,
+    "bias": true,
+    "coverage": true,
+    "width": true,
+    "notWorseThanReference": false
+   }
+  },
+  "aguaBaja": {
+   "scenario": "aguaBaja",
+   "commonN": 551,
+   "users": 163,
+   "reference": "ca",
+   "referenceMae": 0.2681488203266788,
+   "newMae": 0.2923436961137788,
+   "constantMae": 0.2681488203266788,
+   "v2Mae": 0.3035137931034482,
+   "oracleMae": 0.18886479641382892,
+   "requiredMae": 0.0681488203266788,
+   "requiredGainKg": 0.2,
+   "floorReachable": false,
+   "newMinusReference": {
+    "n": 551,
+    "users": 163,
+    "mean": 0.02419487578710019,
+    "lo": 0.0133171376972299,
+    "hi": 0.03531968338538643
+   },
+   "biasKg": -0.006830703924004405,
+   "coverage90": 0.9455535390199638,
+   "width90Kg": 1.507087909398495,
+   "wide": {
+    "n": 6537,
+    "newMae": 0.30208859891191436,
+    "constantMae": 0.28467951659781976,
+    "newMinusConstant": {
+     "n": 6537,
+     "users": 778,
+     "mean": 0.017409082314087273,
+     "lo": 0.014163897956872036,
+     "hi": 0.020622772582152626
+    }
+   },
+   "checks": {
+    "maeGain": false,
+    "boundPositive": false,
+    "bias": true,
+    "coverage": true,
+    "width": true,
+    "notWorseThanReference": false
+   }
+  },
+  "aguaAlta": {
+   "scenario": "aguaAlta",
+   "commonN": 112,
+   "users": 54,
+   "reference": "ca",
+   "referenceMae": 0.5642857142857146,
+   "newMae": 0.5776163777487034,
+   "constantMae": 0.5642857142857146,
+   "v2Mae": 0.6198392857142859,
+   "oracleMae": 0.43770921892737513,
+   "requiredMae": 0.3642857142857146,
+   "requiredGainKg": 0.2,
+   "floorReachable": false,
+   "newMinusReference": {
+    "n": 112,
+    "users": 54,
+    "mean": 0.013330663462988834,
+    "lo": -0.009117076225332548,
+    "hi": 0.03734749805178395
+   },
+   "biasKg": -0.00844018152294249,
+   "coverage90": 0.9375,
+   "width90Kg": 2.604216373030153,
+   "wide": {
+    "n": 5622,
+    "newMae": 0.7975027616950937,
+    "constantMae": 0.7660263251511912,
+    "newMinusConstant": {
+     "n": 5622,
+     "users": 745,
+     "mean": 0.031476436543904494,
+     "lo": 0.02813657694789055,
+     "hi": 0.0349074217330355
+    }
+   },
+   "checks": {
+    "maeGain": false,
+    "boundPositive": false,
+    "bias": true,
+    "coverage": true,
+    "width": true,
+    "notWorseThanReference": false
+   }
+  },
+  "registroExacto": {
+   "scenario": "registroExacto",
+   "commonN": 354,
+   "users": 129,
+   "reference": "ca",
+   "referenceMae": 0.4355932203389835,
+   "newMae": 0.4615260800408201,
+   "constantMae": 0.4355932203389835,
+   "v2Mae": 0.49628050847457605,
+   "oracleMae": 0.3338873277530562,
+   "requiredMae": 0.2355932203389835,
+   "requiredGainKg": 0.2,
+   "floorReachable": false,
+   "newMinusReference": {
+    "n": 354,
+    "users": 129,
+    "mean": 0.02593285970183657,
+    "lo": 0.01627621141902381,
+    "hi": 0.03591347409373224
+   },
+   "biasKg": 0.0190155146952653,
+   "coverage90": 0.8898305084745762,
+   "width90Kg": 1.9310458577575629,
+   "wide": {
+    "n": 6182,
+    "newMae": 0.5315812382761453,
+    "constantMae": 0.5027013911355512,
+    "newMinusConstant": {
+     "n": 6182,
+     "users": 771,
+     "mean": 0.02887984714059017,
+     "lo": 0.026037340744193747,
+     "hi": 0.03160441557828088
+    }
+   },
+   "checks": {
+    "maeGain": false,
+    "boundPositive": false,
+    "bias": true,
+    "coverage": true,
+    "width": true,
+    "notWorseThanReference": false
+   }
+  }
+ },
+ "dietfits": null,
+ "decision": {
+  "simulatorPrimary": false,
+  "simulatorRobustness": false,
+  "dietfitsNonWorsening": null,
+  "makeDefault": false,
+  "outcome": "scenario-tool-only-keep-observed-weekly-v2",
+  "reasons": [
+   "No cumple todos los criterios de AGENTE-HITO4.md §4 en el simulador base: maeGain, boundPositive",
+   "Es peor que la referencia en algún escenario de robustez.",
+   "Falta el backtest de DIETFITS: la compuerta queda cerrada."
+  ]
+ }
+}

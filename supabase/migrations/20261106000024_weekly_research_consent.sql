@@ -1,4 +1,4 @@
--- Optional, prospective research. No training, activation or access to other users.
+
 begin;
 create table public.weekly_research_consents (
   id uuid primary key default gen_random_uuid(),
@@ -32,7 +32,7 @@ create policy weekly_entries_owner on public.weekly_research_entries for select 
 revoke all on public.weekly_research_consents, public.weekly_research_participants, public.weekly_research_entries from anon, authenticated;
 grant select on public.weekly_research_consents, public.weekly_research_participants, public.weekly_research_entries to authenticated;
 
--- Operator-only append registry. A registry entry does not activate inference.
+
 create table public.weekly_research_versions (
   version text primary key,
   predecessor text references public.weekly_research_versions(version),
@@ -61,7 +61,7 @@ begin
   if p_purpose is null or p_purpose not in ('training','evaluation') or p_granted is null or p_policy is distinct from 'weekly-consent-v1' then raise exception 'Consentimiento no válido'; end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(owner_id::text,407));
   insert into public.weekly_research_consents(user_id,purpose,granted,policy_version) values(owner_id,p_purpose,p_granted,p_policy) returning id into receipt;
-  -- Withdrawal removes prospective research copies, never original gym records.
+  
   if not p_granted then delete from public.weekly_research_entries where user_id=owner_id; end if;
   return receipt;
 end $$;
@@ -78,14 +78,14 @@ begin
   select * into row_data from public.progress_projections where id=p_projection and user_id=owner_id;
   if not found then raise exception 'Emisión propia no encontrada'; end if;
   if row_data.created_at < clock_timestamp()-interval '1 hour' or row_data.created_at>clock_timestamp() or row_data.method_version<>'observed-weekly-v2' or row_data.snapshot->>'ready' is distinct from 'true' then raise exception 'Emite una proyección vigente antes de participar'; end if;
-  -- Consent must predate the frozen issue, not retrospectively authorize extraction.
+  
   if t is not null and exists(select 1 from public.weekly_research_consents where id=t and at>row_data.created_at) then t:=null; end if;
   if e is not null and exists(select 1 from public.weekly_research_consents where id=e and at>row_data.created_at) then e:=null; end if;
   if t is null and e is null then raise exception 'Autoriza y después emite una nueva proyección'; end if;
   select * into profile from public.progress_profiles where user_id=owner_id;
   select extract(year from age((row_data.created_at at time zone profile.timezone)::date,fecha_nacimiento))::int into age_years from public.profiles where id=owner_id;
   if age_years is null or age_years not between 19 and 59 or profile.estimates_paused is distinct from false or profile.updated_at>row_data.created_at then raise exception 'Fuera del alcance del piloto'; end if;
-  -- Allowlist: the original snapshot can contain goal.user_id; never export it.
+  
   frozen:=jsonb_build_object('version',row_data.snapshot->'version','ready',row_data.snapshot->'ready','asOf',row_data.snapshot->'asOf','timezone',row_data.snapshot->'timezone','slope',row_data.snapshot->'slope',
     'inputs',jsonb_build_object('calculatedAt',row_data.snapshot#>'{inputs,calculatedAt}',
       'weights',(select coalesce(jsonb_agg(jsonb_build_object('weight_kg',w->'weight_kg','measured_at',w->'measured_at')),'[]'::jsonb) from jsonb_array_elements(row_data.snapshot#>'{inputs,weights}') w),
@@ -111,7 +111,7 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object('id',id,'issued_at',issued_at,'scope',scope,'frozen_inputs',frozen_inputs,
     'consent_id',receipt,'canonical_inputs_text',frozen_inputs::text,'inputs_sha256',encode(sha256(convert_to(frozen_inputs::text,'UTF8')),'hex')) order by issued_at),'[]'::jsonb),min(issued_at)
   into entries,first_issue from public.weekly_research_entries where user_id=owner_id and case when p_purpose='training' then training_consent else evaluation_consent end=receipt;
-  -- Only outcome records inside the prospectively authorized observation windows.
+  
   select coalesce(jsonb_agg(jsonb_build_object('id',w.id,'weight_kg',w.weight_kg,'measured_at',w.measured_at,'created_at',w.created_at,'updated_at',w.updated_at)),'[]'::jsonb)
   into weights from public.weight_logs w where w.user_id=owner_id and first_issue is not null and exists(
     select 1 from public.weekly_research_entries r where r.user_id=owner_id

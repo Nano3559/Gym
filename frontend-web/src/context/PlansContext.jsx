@@ -5,7 +5,7 @@ import { plans as seedPlans } from '../data/gymData'
 const PlansContext = createContext(null)
 const LOCAL_PLANS_KEY = 'gym_admin_plans'
 
-// Normaliza un plan de cualquier fuente a la forma canónica de la UI.
+
 function normalize(p) {
   return {
     id: p.id,
@@ -58,8 +58,8 @@ export function PlansProvider({ children }) {
   }, [])
 
   useEffect(() => {
-    // Carga inicial de planes desde Supabase (sincronización con sistema externo).
-    // oxlint-disable-next-line react/set-state-in-effect
+    
+    
     loadRemote()
   }, [loadRemote])
 
@@ -140,7 +140,7 @@ export function PlansProvider({ children }) {
   return <PlansContext.Provider value={value}>{children}</PlansContext.Provider>
 }
 
-// oxlint-disable-next-line react/only-export-components -- hook del contexto de planes
+
 export function usePlans() {
   const ctx = useContext(PlansContext)
   if (!ctx) throw new Error('usePlans debe usarse dentro de <PlansProvider>')

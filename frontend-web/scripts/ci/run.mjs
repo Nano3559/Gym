@@ -12,7 +12,7 @@ writeFileSync(new URL('selection.json', reports), JSON.stringify({ runner: 'node
 const args = ['--import', './scripts/ci/offline.mjs', '--import', './scripts/ci/register.mjs', '--test', '--test-concurrency=1', '--test-timeout=90000', '--test-reporter=spec', '--test-reporter-destination=stdout', '--test-reporter=junit', '--test-reporter-destination=reports/junit.xml', ...files]
 console.log(`CI: ${files.length} archivos; pruebas sin navegador ni servicios reales.`)
 const result = spawnSync(process.execPath, args, {
-  stdio: 'inherit', env: { ...process.env, CI: 'true', TZ: 'UTC', VITE_SUPABASE_URL: '', VITE_SUPABASE_PUBLISHABLE_KEY: '', VITE_GEMINI_API_KEY: '', VITE_OPENAI_API_KEY: '', NODE_V8_COVERAGE: fileURLToPath(new URL('v8/', reports)) },
+  stdio: 'inherit', env: { ...process.env, CI: 'true', TZ: 'UTC', VITE_SUPABASE_URL: '', VITE_SUPABASE_PUBLISHABLE_KEY: '', VITE_OPENAI_API_KEY: '', NODE_V8_COVERAGE: fileURLToPath(new URL('v8/', reports)) },
 })
 if (result.error) console.error(result.error)
 process.exitCode = result.status === 0 && existsSync(new URL('junit.xml', reports)) ? 0 : 1

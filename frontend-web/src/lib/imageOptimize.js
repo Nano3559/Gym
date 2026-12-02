@@ -1,6 +1,6 @@
-// Utilidades de imagen compartidas por el escáner nutricional y cualquier
-// futuro análisis por cámara. El objetivo es reducir resolución y peso antes
-// de enviar el archivo a la API de visión para reducir el tiempo de espera.
+
+
+
 
 export const MAX_ANALYSIS_EDGE = 1024
 export const JPEG_QUALITY = 0.8
@@ -35,8 +35,8 @@ function getSupportedMimeType() {
   return 'image/jpeg'
 }
 
-// Redimensiona manteniendo proporción hasta el lado mayor indicado.
-// Comprime a JPEG/WebP con calidad 0.8 y asegura un tamaño < 300 KB.
+
+
 export async function downscaleToBlob(source, { maxEdge = MAX_ANALYSIS_EDGE, quality = JPEG_QUALITY, maxSizeKB = MAX_FILE_SIZE_KB } = {}) {
   const width = source.videoWidth || source.naturalWidth || source.width
   const height = source.videoHeight || source.naturalHeight || source.height
@@ -64,7 +64,7 @@ export async function downscaleToBlob(source, { maxEdge = MAX_ANALYSIS_EDGE, qua
   return blob
 }
 
-// Acepta File/Blob o un <video> y devuelve un Blob optimizado.
+
 export async function optimizeImageSource(source, options) {
   if (source instanceof HTMLVideoElement) {
     const blob = await downscaleToBlob(source, options)

@@ -104,7 +104,7 @@ def benchmark(frame, review, source_hash):
         raise ValueError(f'Participantes insuficientes: {counts}')
     if primary.study_id.duplicated().any():
         raise ValueError('Se requiere un par principal por participante.')
-    # Limits are numerical runtime settings, not additional training inputs.
+    
     with threadpool_limits(limits=1):
         selected, selection, families = fit_candidates(splits['train'], splits['validation'])
         _, name, model, _ = selected

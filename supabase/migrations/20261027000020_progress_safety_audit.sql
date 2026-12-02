@@ -1,8 +1,8 @@
--- Sprint 1 del agente nuevo. Aplicar después de 15–19.
+
 begin;
 alter table public.progress_profiles add column estimates_paused boolean not null default false;
 
--- Un token de revisión estrictamente creciente evita colisiones dentro de una transacción.
+
 create or replace function public.validate_progress_record() returns trigger
 language plpgsql set search_path = '' as $$
 begin
@@ -44,8 +44,8 @@ revoke all on sequence public.weight_log_revisions_id_seq from public, anon, aut
 create function public.audit_weight_log_change() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  -- AFTER trigger: only changes that succeed are recorded, atomically.
-  -- Account deletion cascades must not recreate retained personal data.
+  
+  
   if not exists(select 1 from auth.users where id=old.user_id) then return null; end if;
   insert into public.weight_log_revisions(user_id,log_id,action,before_record,after_record)
   values(old.user_id,old.id,tg_op,to_jsonb(old),case when tg_op='UPDATE' then to_jsonb(new) else null end);
@@ -56,7 +56,7 @@ revoke all on function public.audit_weight_log_change() from public, anon, authe
 create trigger weight_log_audit after update or delete on public.weight_logs
 for each row execute function public.audit_weight_log_change();
 
--- Serializa la emisión con cambios de perfil: un cliente antiguo no puede ignorar la pausa.
+
 create function public.check_projection_pause() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare v_paused boolean;

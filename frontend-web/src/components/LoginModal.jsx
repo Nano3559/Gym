@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { Lock, Mail, LogIn, UserPlus } from 'lucide-react'
 import Modal from './ui/Modal'
 import { useAuth } from '../context/AuthContext'
+import { getDemoCredentials } from '../lib/demoCredentials'
+
+
+const DEMO_ACCOUNTS = getDemoCredentials()
 
 export default function LoginModal({ open, onClose, onGoRegister, onSuccess }) {
   const { signIn } = useAuth()
@@ -113,6 +117,33 @@ export default function LoginModal({ open, onClose, onGoRegister, onSuccess }) {
             Regístrate aquí
           </button>
         </p>
+
+        {DEMO_ACCOUNTS.length > 0 && (
+          <div className="rounded-xl border border-volt/30 bg-volt/5 px-4 py-3 text-sm" data-testid="demo-credentials">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-volt">Cuentas de demostración</p>
+            <ul className="space-y-2">
+              {DEMO_ACCOUNTS.map((account) => (
+                <li key={account.id} className="flex items-center justify-between gap-3">
+                  <span className="min-w-0 text-muted">
+                    <span className="block font-semibold text-white">{account.rol}</span>
+                    <span className="block break-all">{account.correo}</span>
+                    <span className="block break-all">Contraseña: {account.password}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setForm({ correo: account.correo, password: account.password })
+                      setErrors({})
+                    }}
+                    className="shrink-0 rounded-lg border border-volt/40 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-volt transition hover:bg-volt/10"
+                  >
+                    Usar
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <p className="text-sm text-muted">Usa una cuenta registrada con tu correo. El seguimiento guarda tus datos en Supabase y requiere una sesión real.</p>
       </form>

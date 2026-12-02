@@ -49,7 +49,7 @@ export default function AdminFinanceReports({ onToast, financeSource = defaultFi
       return
     }
 
-    // Sin Supabase configurado: modo local explícito, sin mezclar con datos reales.
+    
     if (!configured) {
       setMode('local')
       setRows(readLocalFinanceData(storage))
@@ -89,7 +89,7 @@ export default function AdminFinanceReports({ onToast, financeSource = defaultFi
   }, [client, configured, onToast, storage])
 
   useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- La carga inicial y por rango es asíncrona.
+    
     load({ from, to })
   }, [load, from, to])
 
@@ -140,7 +140,7 @@ export default function AdminFinanceReports({ onToast, financeSource = defaultFi
     downloadCsv(`finanzas-${from}_${to}.csv`, buildFinanceCsvRows(movements))
   }
 
-  // Al cambiar el período se invalida de inmediato lo mostrado/exportable.
+  
   const changeRange = (setter) => (value) => {
     setter(value)
     setStatus('loading')

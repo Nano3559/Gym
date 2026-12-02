@@ -18,13 +18,13 @@ import { blobToFile, optimizeImageSource } from '../lib/imageOptimize'
 import { analyzeFoodNutrition, isNutritionServiceConfigured } from '../services/nutritionService'
 import MealEntry from './MealEntry.jsx'
 
-// Escáner nutricional: foto con cámara o desde la galería, y una tarjeta con las
-// calorías y los macros devueltos por la IA, con aviso si la imagen no es comida.
+
+
 
 const PREVIEW_MAX_EDGE = 640
 const CAPTURE_MAX_EDGE = 1024
 
-// Referencia visual de la barra de calorías (una comida habitual).
+
 const KCAL_REFERENCE = 700
 const KCAL_PER_GRAM = { proteinas_g: 4, carbohidratos_g: 4, grasas_g: 9 }
 
@@ -45,7 +45,7 @@ export default function NutritionalScanner({ open, onClose }) {
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  // 'idle' | 'saving' | 'saved' | 'failed' | 'sin_sesion'
+  
   const [configured] = useState(() => isNutritionServiceConfigured())
 
   const { videoRef, status: cameraStatus, error: cameraError, setError: setCameraError, stop } = useCamera({
@@ -58,7 +58,7 @@ export default function NutritionalScanner({ open, onClose }) {
     return () => URL.revokeObjectURL(preview)
   }, [preview])
 
-  // Libera cámara y peticiones en vuelo al desmontar el modal.
+  
   useEffect(
     () => () => {
       abortRef.current?.abort()
@@ -103,8 +103,8 @@ export default function NutritionalScanner({ open, onClose }) {
     setCameraActive(false)
   }
 
-  // Cambiar de cámara exige liberar el stream: getUserMedia no puede reencuadrar
-  // un video ya abierto, así que se detiene y useCamera lo vuelve a pedir.
+  
+  
   const toggleFacingMode = () => {
     stop()
     setFacingMode((prev) => (prev === 'user' ? 'environment' : 'user'))
@@ -136,7 +136,7 @@ export default function NutritionalScanner({ open, onClose }) {
     [],
   )
 
-  // Captura UNA sola imagen y la optimiza antes de cualquier análisis.
+  
   const capturePhoto = async () => {
     const video = videoRef.current
     if (!video?.videoWidth || !video.videoHeight) {
@@ -161,7 +161,7 @@ export default function NutritionalScanner({ open, onClose }) {
     setError('')
     closeCamera()
 
-    // El análisis arranca solo con la foto ya capturada, nunca por frame.
+    
     void handleAnalyzeFile(analysisFile)
     } catch (captureError) { setError(captureError.message || 'No se pudo capturar la foto.') }
   }
@@ -179,8 +179,8 @@ export default function NutritionalScanner({ open, onClose }) {
   const showCamera = cameraActive && (cameraStatus === 'starting' || cameraStatus === 'ready')
   const showCameraToggle = facingMode === 'user'
 
-  // Cada barra de macro usa su aporte calórico sobre el total de macros, que es
-  // la comparación que significa algo; los gramos van en la etiqueta.
+  
+  
   const macroKcalTotal = result
     ? MACROS.reduce((sum, macro) => sum + result[macro.field] * KCAL_PER_GRAM[macro.field], 0)
     : 0

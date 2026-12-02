@@ -1,4 +1,4 @@
--- Base de pruebas con migraciones hasta 22. Todo se revierte.
+
 begin;
 set local time zone 'UTC';
 insert into auth.users(id,email) values

@@ -1,10 +1,10 @@
-/// Representa una fila de la tabla `clases` en Supabase.
+
 class GymClass {
   final String id;
   final String nombre;
   final String? descripcion;
   final DateTime fecha;
-  final String horaInicio; // formato "HH:mm"
+  final String horaInicio; 
   final String? horaFin;
   final int capacidad;
   final String entrenador;
@@ -41,7 +41,7 @@ class GymClass {
   }
 
   static String _formatHora(String raw) {
-    // Supabase suele devolver "HH:mm:ss", nos quedamos solo con "HH:mm"
+    
     return raw.length >= 5 ? raw.substring(0, 5) : raw;
   }
 
@@ -49,7 +49,7 @@ class GymClass {
   bool get estaLlena => cuposDisponibles <= 0;
 }
 
-/// Datos de ejemplo para diseñar/probar la pantalla sin depender de la BD.
+
 final List<GymClass> mockClases = [
   GymClass(
     id: '1',

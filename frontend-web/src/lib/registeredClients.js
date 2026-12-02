@@ -18,7 +18,7 @@ function persist(list) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list))
   } catch {
-    // Almacenamiento no disponible; el registro solo queda en memoria.
+    
   }
 }
 

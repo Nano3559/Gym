@@ -1,4 +1,4 @@
--- Ejecutar en una base de pruebas con migraciones 1–17. No modifica datos reales.
+
 begin;
 insert into auth.users(id,email) values('12000000-0000-4000-8000-000000000001','energy-a@example.invalid'),('12000000-0000-4000-8000-000000000002','energy-b@example.invalid');
 set local role authenticated;

@@ -27,7 +27,7 @@ export default function StaffManagement({ onToast }) {
   }, [])
 
   useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- Load staff from the configured data source.
+    
     load().catch((error) => onToast(`No se pudo cargar el staff: ${error.message}`, 'error'))
   }, [load, onToast])
 
@@ -54,6 +54,7 @@ export default function StaffManagement({ onToast }) {
       return
     }
     setSaving(true)
+    let savedOnlyLocally = false
     try {
       const { data: sessionData, error: sessionError } =
         isSupabaseConfigured && supabase
@@ -74,6 +75,7 @@ export default function StaffManagement({ onToast }) {
         if (error) throw error
         if (data?.error) throw new Error(data.error)
       } else {
+        savedOnlyLocally = true
         const list = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]')
         const row = {
           ...editing,
@@ -89,7 +91,11 @@ export default function StaffManagement({ onToast }) {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
       }
       await load()
-      onToast(editing ? 'Cuenta de staff actualizada.' : 'Cuenta creada. Comparte la contraseña inicial de forma segura.')
+      if (savedOnlyLocally) {
+        onToast('Modo demo: el empleado se guardó solo en este navegador y no tiene acceso real al sistema.', 'error')
+      } else {
+        onToast(editing ? 'Cuenta de staff actualizada.' : 'Cuenta creada. Comparte la contraseña inicial de forma segura.')
+      }
       setOpen(false)
     } catch (error) {
       onToast(`No se pudo guardar el empleado: ${error.message}`, 'error')

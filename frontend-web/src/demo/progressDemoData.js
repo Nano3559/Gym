@@ -1,4 +1,4 @@
-// Synthetic presentation data only. No authentication, storage or network access.
+
 import { localDay, validateWeight } from '../lib/progressData.js'
 import { mealPayload } from '../lib/trackingData.js'
 import { estimateEnergy } from '../lib/energyData.js'

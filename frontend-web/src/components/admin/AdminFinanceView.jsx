@@ -1,10 +1,10 @@
-// Vista presentacional de Finanzas.
-//
-// No realiza consultas ni escribe datos: recibe estado y callbacks para que
-// pueda probarse en estados de carga, error, vacío y datos sin red.
-//
-// Estados de `status`: 'loading' | 'ready' | 'error' | 'auth-required'.
-// Modos de `mode`: 'remote' | 'local' | 'auth-required'.
+
+
+
+
+
+
+
 
 import { AlertTriangle, Download, LogIn, RefreshCw, Wallet } from 'lucide-react'
 import {

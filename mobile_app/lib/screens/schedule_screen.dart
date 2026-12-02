@@ -37,7 +37,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   }
 
   Future<void> _handleReservar(GymClass clase) async {
-    // 1. Verificar si está autenticado
+    
     if (!AuthService.isAuthenticated) {
       final loggedIn = await Navigator.of(context).push<bool>(
         MaterialPageRoute(builder: (_) => const LoginScreen()),
@@ -47,7 +47,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
     if (!mounted) return;
 
-    // 2. Diálogo de confirmación
+    
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -151,7 +151,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Selector de días de la semana
+              
               SizedBox(
                 height: 72,
                 child: ListView.separated(
@@ -201,7 +201,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Lista de clases del día
+              
               Expanded(
                 child: FutureBuilder<List<GymClass>>(
                   future: _clasesFuture,

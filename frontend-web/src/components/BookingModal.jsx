@@ -12,7 +12,7 @@ function formatDate(dateStr) {
   return date.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
 }
 
-// Módulo 2: lista de sesiones reales disponibles para esta clase (una por fecha).
+
 function formatSessionLabel(session) {
   const remaining = session.capacity - session.booked
   return `${formatDate(session.date)} · ${session.time} hs · ${

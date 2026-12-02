@@ -7,10 +7,10 @@ function fmtHora(d = new Date()) {
   return d.toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' })
 }
 
-/**
- * Datos del Módulo 6 (recepción / administración): clientes y asistencias del día.
- * Si Supabase está configurado, los errores de lectura se propagan a la UI.
- */
+
+
+
+
 export default function useAdminClients({ authUser = null, isAdmin = false } = {}) {
   const authUserId = authUser?.id || null
   const [clients, setClients] = useState(isSupabaseConfigured ? [] : seedClients)
@@ -38,9 +38,9 @@ export default function useAdminClients({ authUser = null, isAdmin = false } = {
     try {
       if (isSupabaseConfigured && supabase) {
         if (authUserId) {
-          // Obtener IDs de personal para excluirlos de la lista de clientes.
-          // Las cuentas de administrador, recepción y entrenador se registran en
-          // staff_accounts y no deben aparecer como socios.
+          
+          
+          
           const staffUserIds = new Set([authUserId])
           if (isAdmin) {
             const { data: staffData, error: staffError } = await supabase
@@ -54,7 +54,7 @@ export default function useAdminClients({ authUser = null, isAdmin = false } = {
             }
           }
 
-          // Perfiles, planes y membresías para el panel de recepción.
+          
           const [perfilesRes, planesRes, membresiasRes, paymentsRes, attendanceRes] = await Promise.all([
             supabase
               .from('profiles')
@@ -74,7 +74,7 @@ export default function useAdminClients({ authUser = null, isAdmin = false } = {
           if (paymentsRes.error) throw paymentsRes.error
           if (attendanceRes.error) throw attendanceRes.error
 
-          // Excluir perfiles de personal de la lista de clientes.
+          
           const perfilesFiltrados = (perfilesRes.data || []).filter(
             (p) => !staffUserIds.has(p.id)
           )
@@ -166,7 +166,7 @@ export default function useAdminClients({ authUser = null, isAdmin = false } = {
           }
           return
         } else {
-          // Supabase configurado pero sin sesión válida: no mostrar datos semilla como reales
+          
           if (requestId === requestRef.current && mounted.current) {
             setClients([])
             setAttendance([])
@@ -177,7 +177,7 @@ export default function useAdminClients({ authUser = null, isAdmin = false } = {
         }
       }
 
-      // Modo local: Supabase no configurado
+      
       const locales = getRegisteredClients().map(toClientShape)
       const unificados = [...locales, ...seedClients]
       const vistos = new Set()

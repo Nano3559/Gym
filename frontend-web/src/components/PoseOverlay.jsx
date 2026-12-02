@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 
-// Dibuja el esqueleto de la pose sobre el video y resalta las articulaciones
-// usadas por el analizador del ejercicio seleccionado (por defecto sentadilla:
-// cadera, rodilla, tobillo).
+
+
+
 
 const CONNECTIONS = [
   [11, 12],
@@ -26,9 +26,9 @@ const CONNECTIONS = [
 const DEFAULT_HIGHLIGHT = [23, 24, 25, 26, 27, 28]
 const MIN_VISIBILITY = 0.5
 
-// `mirrored` debe coincidir con la transformación aplicada al <video>: el esqueleto
-// se dibuja en coordenadas del video, así que si uno se refleja y el otro no,
-// las articulaciones dejan de coincidir con la imagen.
+
+
+
 export default function PoseOverlay({
   canvasRef,
   videoRef,

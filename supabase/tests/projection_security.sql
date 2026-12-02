@@ -1,10 +1,10 @@
--- Requiere migraciones 1–19. Base de pruebas únicamente; todo se revierte.
+
 begin;
 set local time zone 'UTC';
 insert into auth.users(id,email) values('14000000-0000-4000-8000-000000000001','projection-a@example.invalid'),('14000000-0000-4000-8000-000000000002','projection-b@example.invalid');
 insert into public.progress_profiles(user_id,height_cm,activity_level,formula_sex,timezone)
 select id,180,'light','male','UTC' from auth.users where id in ('14000000-0000-4000-8000-000000000001','14000000-0000-4000-8000-000000000002');
--- A previous immutable emission, seeded only by the test administrator.
+
 insert into public.progress_projections(id,user_id,as_of,timezone,method_version,operation_id,snapshot)
 values('14000000-0000-4000-8000-000000000010','14000000-0000-4000-8000-000000000001',current_date-8,'UTC','observed-weekly-v1','14000000-0000-4000-8000-000000000011','{"version":"observed-weekly-v1","slope":0,"correction":0}');
 set local role authenticated;

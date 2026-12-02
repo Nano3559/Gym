@@ -133,7 +133,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 32),
 
-                // Campo Correo Electrónico
+                
                 const Text(
                   'Correo Electrónico',
                   style: TextStyle(
@@ -178,7 +178,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                // Campo Contraseña
+                
                 const Text(
                   'Contraseña',
                   style: TextStyle(
@@ -232,7 +232,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 32),
 
-                // Botón Iniciar Sesión
+                
                 ElevatedButton(
                   onPressed: _isLoading ? null : _handleLogin,
                   style: ElevatedButton.styleFrom(
@@ -262,7 +262,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 24),
 
-                // Ir a Registro
+                
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

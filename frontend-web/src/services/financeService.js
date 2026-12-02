@@ -1,11 +1,11 @@
-// Acceso a datos del módulo de Finanzas.
-//
-// - Lee `payments`, `pos_sales` y `operating_expenses` con paginación explícita
-//   y rango de fechas aplicado en el servidor.
-// - Cualquier error de página invalida la consulta completa: nunca devuelve
-//   totales parciales.
-// - El modo local (sin Supabase configurado) queda aislado en funciones
-//   propias y solo se usa cuando no existe backend.
+
+
+
+
+
+
+
+
 
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 import { fetchAllRows } from '../lib/financePagination'
@@ -30,8 +30,8 @@ export async function hasFinanceSession(client) {
   return Boolean(data?.session)
 }
 
-// Consulta paginada de las tres fuentes, independientes entre sí.
-// Si una falla, Promise.all rechaza y no se entrega ningún subconjunto.
+
+
 export async function fetchFinanceRows({ from, to, client = supabase } = {}) {
   if (!client) throw new Error('Supabase no está configurado para leer finanzas.')
   const bounds = periodQueryBounds(from, to)
@@ -88,8 +88,8 @@ function readLocalArray(storage, key) {
   }
 }
 
-// Modo local legítimo: solo se usa cuando no hay Supabase configurado.
-// Normaliza las claves locales a los nombres reales de la base.
+
+
 export function readLocalFinanceData(storage = globalThis.window?.localStorage) {
   const sales = readLocalArray(storage, LOCAL_SALES_KEY).map((sale) => ({
     id: sale.id,

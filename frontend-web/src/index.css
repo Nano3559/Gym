@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta premium dark mode para gimnasio */
+  
   --color-ink: #08080a;
   --color-surface: #0e0e11;
   --color-card: #151519;
@@ -12,11 +12,11 @@
   --color-volt: #d8f34e;
   --color-muted: #9b9ba3;
 
-  /* Tipografía */
+  
   --font-display: "Oswald", "Archivo", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 
-  /* Animaciones personalizadas */
+  
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.9s ease both;
   --animate-marquee: marquee 28s linear infinite;
@@ -64,7 +64,7 @@ body {
   @apply bg-accent text-white;
 }
 
-/* Barra de scroll personalizada */
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -80,7 +80,7 @@ body {
   background: var(--color-accent);
 }
 
-/* Utilidad: texto con degradado */
+
 .text-gradient {
   background: linear-gradient(135deg, var(--color-accent) 0%, #ffb26b 100%);
   -webkit-background-clip: text;
@@ -95,7 +95,7 @@ body {
   color: transparent;
 }
 
-/* Utilidad: overlay oscuro para imágenes */
+
 .overlay-dark {
   background: linear-gradient(
     to top,
@@ -105,12 +105,12 @@ body {
   );
 }
 
-/* Título de sección con rayas decorativas */
+
 .section-label {
   @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent;
 }
 
-/* Efecto de relleno en botones al hacer hover */
+
 .btn-sheen {
   position: relative;
   overflow: hidden;
@@ -132,7 +132,7 @@ body {
   transform: translateX(120%);
 }
 
-/* Cuadrícula decorativa de fondo */
+
 .bg-grid {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
@@ -140,7 +140,7 @@ body {
   background-size: 44px 44px;
 }
 
-/* Estilos de campo de formulario */
+
 .field {
   @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-sm text-white placeholder-muted outline-none transition;
 }
@@ -151,7 +151,7 @@ body {
   @apply border-red-500 ring-2 ring-red-500/20;
 }
 
-/* Toggle oculto */
+
 input[type="checkbox"].toggle {
   display: none;
 }

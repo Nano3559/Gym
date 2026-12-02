@@ -29,10 +29,10 @@ export default function RegisterModal({ open, onClose, defaultPlan, onSuccess })
   const [needsConfirmation, setNeedsConfirmation] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
-  // Fecha máxima permitida: 14 años atrás (exige mayoría de 14 años).
+  
   const maxBirthDate = useMemo(() => {
     const pad = (n) => String(n).padStart(2, '0')
-    // oxlint-disable-next-line react/purity -- calculado una sola vez al montar
+    
     const d = new Date()
     d.setFullYear(d.getFullYear() - 14)
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -63,7 +63,7 @@ export default function RegisterModal({ open, onClose, defaultPlan, onSuccess })
     if (!form.nacimiento) {
       errs.nacimiento = 'Selecciona tu fecha de nacimiento'
     } else {
-      // oxlint-disable-next-line react/purity -- cálculo de edad al validar
+      
       const now = new Date()
       const birth = new Date(`${form.nacimiento}T00:00:00`)
       let age = now.getFullYear() - birth.getFullYear()

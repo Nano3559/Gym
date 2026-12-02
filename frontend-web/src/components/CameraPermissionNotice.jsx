@@ -1,7 +1,7 @@
 import { CameraOff, Lock, RefreshCw, ShieldAlert } from 'lucide-react'
 
-// Aviso cuando el navegador no deja usar la cámara. Distingue el permiso
-// denegado (que el usuario puede conceder y reintentar) de otros fallos.
+
+
 
 const INSTRUCTIONS = {
   NotAllowedError: 'Permite el acceso a la cámara desde el candado o el icono de permisos que aparece junto a la barra de direcciones.',

@@ -1,4 +1,4 @@
--- Base de pruebas con migraciones hasta 21. No ejecutar en producción.
+
 begin;
 insert into auth.users(id,email) values
 ('12000000-0000-4000-8000-000000000001','tracking-v2-a@example.invalid'),

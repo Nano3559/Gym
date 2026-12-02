@@ -2,7 +2,7 @@ import { dayRange } from './trackingData.js'
 import { assessDailyActivity } from './dailyActivityData.js'
 export const ENERGY_VERSION = 'mifflin-met-replacement-v1'
 export const BACKGROUND_FACTORS = { '1.4': 'Poco movimiento cotidiano', '1.6': 'Movimiento cotidiano moderado', '1.8': 'Trabajo cotidiano activo' }
-// Selección explícita, no inferida por nombre ni por número de repeticiones.
+
 export const MET_ACTIVITIES = {
   '17190': { met: 3.8, label: 'Caminar a 4,5–5,5 km/h en llano', source: 'https://pacompendium.com/walking/' },
   '02054': { met: 3.5, label: 'Pesas: varios ejercicios, 8–15 repeticiones', source: 'https://pacompendium.com/conditioning-exercise/' },

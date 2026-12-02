@@ -1,30 +1,41 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+
+function corsHeadersFor(request: Request) {
+  const allowed = (Deno.env.get('APP_ORIGINS') || '').split(',').map((o) => o.trim()).filter(Boolean)
+  const origin = request.headers.get('Origin') || ''
+  const headers: Record<string, string> = {
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    Vary: 'Origin',
+  }
+  if (origin && allowed.includes(origin)) headers['Access-Control-Allow-Origin'] = origin
+  return headers
 }
 
-function json(status: number, body: Record<string, unknown>) {
+function json(request: Request, status: number, body: Record<string, unknown>) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    headers: { ...corsHeadersFor(request), 'Content-Type': 'application/json' },
   })
 }
 
+
+
+const BAN_FOREVER = '876000h'
+
 Deno.serve(async (request: Request) => {
-  if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
-  if (request.method !== 'POST') return json(405, { error: 'Method not allowed' })
+  if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeadersFor(request) })
+  if (request.method !== 'POST') return json(request, 405, { error: 'Method not allowed' })
 
   const authorization = request.headers.get('Authorization')
-  if (!authorization?.startsWith('Bearer ')) return json(401, { error: 'Unauthorized' })
+  if (!authorization?.startsWith('Bearer ')) return json(request, 401, { error: 'Unauthorized' })
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
   const anonKey = Deno.env.get('SUPABASE_ANON_KEY')
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
   if (!supabaseUrl || !anonKey || !serviceRoleKey) {
-    return json(500, { error: 'Missing Supabase function configuration' })
+    return json(request, 500, { error: 'Missing Supabase function configuration' })
   }
 
   const callerClient = createClient(supabaseUrl, anonKey, {
@@ -32,11 +43,11 @@ Deno.serve(async (request: Request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   })
   const { data: callerData, error: callerError } = await callerClient.auth.getUser()
-  if (callerError || !callerData.user) return json(401, { error: 'Invalid session' })
-  const callerEmail = String(callerData.user.email || '').toLowerCase()
+  if (callerError || !callerData.user) return json(request, 401, { error: 'Invalid session' })
+  
   const callerRole = callerData.user.app_metadata?.gym_role
-  if (callerEmail !== 'admin@ironforge.com' && callerRole !== 'admin') {
-    return json(403, { error: 'Only administrators can manage staff' })
+  if (callerRole !== 'admin') {
+    return json(request, 403, { error: 'Only administrators can manage staff' })
   }
 
   let body: {
@@ -51,28 +62,39 @@ Deno.serve(async (request: Request) => {
   try {
     body = await request.json()
   } catch {
-    return json(400, { error: 'Invalid JSON body' })
+    return json(request, 400, { error: 'Invalid JSON body' })
   }
 
   if (!['create', 'update', 'deactivate'].includes(body.action || '')) {
-    return json(400, { error: 'Invalid action' })
+    return json(request, 400, { error: 'Invalid action' })
   }
   if (body.action !== 'deactivate' &&
     (!body.email?.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/) ||
       !body.nombre?.trim() ||
       !['reception', 'trainer'].includes(body.rol || ''))) {
-    return json(400, { error: 'A valid name, email and staff role are required' })
+    return json(request, 400, { error: 'A valid name, email and staff role are required' })
   }
   if (body.action === 'create' && (body.password || '').length < 8) {
-    return json(400, { error: 'Password must contain at least 8 characters' })
+    return json(request, 400, { error: 'Password must contain at least 8 characters' })
   }
   if (body.action !== 'create' && !body.userId) {
-    return json(400, { error: 'A staff user id is required' })
+    return json(request, 400, { error: 'A staff user id is required' })
+  }
+  if (body.action !== 'create' && body.userId === callerData.user.id) {
+    return json(request, 400, { error: 'Un administrador no puede modificar su propia cuenta desde aquí' })
   }
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   })
+
+  
+  if (body.action !== 'create') {
+    const target = await adminClient.from('staff_accounts').select('user_id').eq('user_id', body.userId!).maybeSingle()
+    if (target.error) return json(request, 500, { error: target.error.message })
+    if (!target.data) return json(request, 404, { error: 'La cuenta no es de personal' })
+  }
+
   let userId = body.userId
   let error: { message: string } | null = null
 
@@ -86,27 +108,29 @@ Deno.serve(async (request: Request) => {
     })
     userId = created.data.user?.id
     error = created.error
+  } else if (body.action === 'deactivate') {
+    const updated = await adminClient.auth.admin.updateUserById(body.userId!, {
+      app_metadata: { gym_role: 'disabled' },
+      ban_duration: BAN_FOREVER,
+    })
+    error = updated.error
   } else {
     const updated = await adminClient.auth.admin.updateUserById(body.userId!, {
-      app_metadata: { gym_role: body.action === 'deactivate' ? 'disabled' : body.rol },
-      ...(body.action === 'update'
-        ? {
-            email: body.email!.trim().toLowerCase(),
-            user_metadata: { nombre: body.nombre!.trim() },
-          }
-        : {}),
+      app_metadata: { gym_role: body.rol },
+      email: body.email!.trim().toLowerCase(),
+      user_metadata: { nombre: body.nombre!.trim() },
     })
     error = updated.error
   }
-  if (error || !userId) return json(400, { error: error?.message || 'Could not update staff account' })
+  if (error || !userId) return json(request, 400, { error: error?.message || 'Could not update staff account' })
 
   if (body.action === 'deactivate') {
     const result = await adminClient
       .from('staff_accounts')
       .update({ activo: false })
       .eq('user_id', userId)
-    if (result.error) return json(500, { error: result.error.message })
-    return json(200, { userId, activo: false })
+    if (result.error) return json(request, 500, { error: result.error.message })
+    return json(request, 200, { userId, activo: false })
   }
 
   const staff = await adminClient.from('staff_accounts').upsert(
@@ -119,6 +143,10 @@ Deno.serve(async (request: Request) => {
     },
     { onConflict: 'user_id' },
   ).select().single()
-  if (staff.error) return json(500, { error: staff.error.message })
-  return json(200, { staff: staff.data })
+  if (staff.error) {
+    
+    if (body.action === 'create') await adminClient.auth.admin.deleteUser(userId)
+    return json(request, 500, { error: staff.error.message })
+  }
+  return json(request, 200, { staff: staff.data })
 })

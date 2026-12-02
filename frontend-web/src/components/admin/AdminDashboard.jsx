@@ -180,7 +180,7 @@ export default function AdminDashboard({
     return () => { mounted = false }
   }, [refresh, refreshFinance, isAdmin, onToast])
 
-  // Bandera para modo demo y errores (para cumplir reglas de hooks)
+  
   const showDemoMode = demoMode
   const showSociosError = sociosError
   const showClasesError = clasesError
@@ -196,9 +196,9 @@ export default function AdminDashboard({
     }))
   const alerts = [...birthdayAlerts, ...accessAlerts].slice(0, 8)
   const financeReady = financeAvailable && !financeLoading
-  // peopleReady independiente de financeLoading (C-04):
-  // Los indicadores de personas deben depender de sus propias consultas,
-  // no ser bloqueados por la carga financiera.
+  
+  
+  
   const peopleReady = peopleAvailable
 
   const retryFinance = () => {
@@ -208,7 +208,7 @@ export default function AdminDashboard({
 
   return (
     <div className="space-y-6">
-      {/* Mostrar modo de demostración */}
+      {}
       {showDemoMode && (
         <div className="alert alert-warning mt-4">
           <span className="fw-bold">Modo de demostración</span>
@@ -216,7 +216,7 @@ export default function AdminDashboard({
         </div>
       )}
 
-      {/* Mostrar errores de socios */}
+      {}
       {showSociosError && (
         <div className="alert alert-error mt-4">
           <span className="fw-bold">Error al cargar socios</span>
@@ -224,7 +224,7 @@ export default function AdminDashboard({
         </div>
       )}
 
-      {/* Mostrar errores de clases */}
+      {}
       {showClasesError && (
         <div className="alert alert-error mt-4">
           <span className="fw-bold">Error al cargar clases</span>
@@ -331,7 +331,7 @@ export default function AdminDashboard({
       </section>
       )}
 
-      {/* Tarjetas KPI principales */}
+      {}
       <div className={`grid gap-4 sm:grid-cols-2 ${isAdmin ? 'xl:grid-cols-3' : 'xl:grid-cols-4'}`}>
         <KpiCard
           icon={Users}
@@ -513,7 +513,7 @@ export default function AdminDashboard({
       </section>
 
       <div className="grid gap-6 lg:grid-cols-5">
-        {/* Clases más concurridas */}
+        {}
         <div className="rounded-2xl border border-line bg-surface p-6 lg:col-span-3">
           <h3 className="flex items-center gap-2 font-display text-base font-semibold uppercase tracking-wide text-white">
             <Activity className="h-4 w-4 text-accent" />
@@ -536,7 +536,7 @@ export default function AdminDashboard({
           </ul>
         </div>
 
-        {/* Clases y reservas del día */}
+        {}
         <div className="rounded-2xl border border-line bg-surface p-6 lg:col-span-2">
           <h3 className="flex items-center gap-2 font-display text-base font-semibold uppercase tracking-wide text-white">
             <CalendarCheck className="h-4 w-4 text-accent" />

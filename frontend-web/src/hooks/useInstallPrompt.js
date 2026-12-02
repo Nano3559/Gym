@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 
-// Expone el evento beforeinstallprompt para poder ofrecer el botón
-// "Añadir a pantalla de inicio". Ese evento solo existe en Chromium; en iOS
-// Safari no hay API, así que se indica el compartir -> "Añadir a pantalla de
-// inicio", que es el camino que iOS sí soporta.
+
+
+
+
 
 const isIos = () =>
   typeof navigator !== 'undefined' &&
@@ -21,8 +21,8 @@ export default function useInstallPrompt() {
 
   useEffect(() => {
     const onBeforeInstallPrompt = (event) => {
-      // Sin preventDefault el navegador muestra su propio mini-infobar y este
-      // evento se consume sin dejar controllable la instalación.
+      
+      
       event.preventDefault()
       setDeferredPrompt(event)
     }
@@ -43,13 +43,13 @@ export default function useInstallPrompt() {
     if (!deferredPrompt) return 'unsupported'
     deferredPrompt.prompt()
     const { outcome } = await deferredPrompt.userChoice
-    // El evento solo sirve una vez.
+    
     setDeferredPrompt(null)
     return outcome
   }, [deferredPrompt])
 
   const canInstall = Boolean(deferredPrompt)
-  // En iOS nunca hay beforeinstallprompt, pero el usuario sí puede instalarla.
+  
   const needsIosHint = !canInstall && isIos() && !installed
 
   return { canInstall, needsIosHint, installed, promptInstall, isIos: isIos() }

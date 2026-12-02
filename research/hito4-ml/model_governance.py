@@ -31,7 +31,7 @@ def release_review(candidate):
             reasons.append(name)
     if candidate.get('horizon_days') != candidate.get('validated_horizon_days') or not candidate.get('horizon_days'):
         reasons.append('horizon')
-    # Initial engineering thresholds, not clinically validated limits.
+    
     limits = {'train_people': 200, 'validation_people': 50,
               'calibration_people': 50, 'test_people': 100}
     for name, minimum in limits.items():

@@ -1,4 +1,4 @@
--- Sprint 4: lectura coherente, acotada y por propietario. No modifica datos.
+
 begin;
 create function public.get_balance_data(p_start date,p_end date,p_timezone text)
 returns jsonb language plpgsql stable security invoker set search_path='' as $$
@@ -8,8 +8,8 @@ begin
   if p_start is null or p_end is null or p_end<p_start or p_end-p_start>30 then raise exception 'Selecciona un periodo de 1 a 31 días'; end if;
   if not exists(select 1 from pg_catalog.pg_timezone_names where name=p_timezone) then raise exception 'Zona horaria no válida'; end if;
   if p_end>(now() at time zone p_timezone)::date then raise exception 'El periodo no puede estar en el futuro'; end if;
-  -- Margen de un día para cambios de zona a medianoche. El cliente delimita
-  -- cada día con sus fronteras IANA exactas; no se asume que dure 24 horas.
+  
+  
   v_lower:=((p_start-1)::timestamp at time zone p_timezone);
   v_upper:=((p_end+2)::timestamp at time zone p_timezone);
   select jsonb_build_object(

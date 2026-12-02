@@ -80,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
 
-    // Modal de opciones de cuenta
+    
     if (!mounted) return;
     showModalBottomSheet(
       context: context,
@@ -216,7 +216,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Encabezado
+              
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -260,7 +260,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 24),
 
-              // Tarjeta de estado de membresía
+              
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -368,7 +368,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       label: _isAdmin ? 'Escanear QR' : 'Mi pase QR',
                       onTap: () {
                         if (_isAdmin) {
-                          // Admin → abre el escáner
+                          
                           if (widget.onVerScanner != null) {
                             widget.onVerScanner!();
                           } else {
@@ -378,7 +378,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             );
                           }
                         } else {
-                          // Socio → abre su pase QR
+                          
                           if (widget.onVerPaseQR != null) {
                             widget.onVerPaseQR!();
                           } else {

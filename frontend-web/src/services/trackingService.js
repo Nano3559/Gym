@@ -35,7 +35,7 @@ export async function saveConsumedMeal(input, { id, operationId, updatedAt, sour
   if (!Number.isFinite(instant.getTime()) || instant.getTime() > Date.now()) throw new Error('La fecha de consumo no es válida.')
   const payload = { ...mealPayload(input), consumed_at: instant.toISOString(), timezone: input.timezone, local_date: localDay(instant, input.timezone), source }
   if (id) {
-    // La edición no cambia cómo se originó el registro (escáner, manual o antiguo).
+    
     delete payload.source
     const row = check(await supabase.from('meal_logs').update(payload).eq('id', id).eq('user_id', userId).eq('updated_at', updatedAt).select().maybeSingle())
     if (!row) throw new Error('La comida cambió en otra sesión. Recarga el diario.')

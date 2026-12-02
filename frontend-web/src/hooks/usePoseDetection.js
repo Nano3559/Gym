@@ -32,9 +32,9 @@ async function loadVisionModule() {
   return visionModulePromise
 }
 
-// Dibuja el frame del video en un canvas más pequeño para que MediaPipe
-// inferya sobre menos píxeles. Es la vía para bajar la resolución sin tocar el
-// stream de la cámara, que reiniciarlo a mitad de serie se nota.
+
+
+
 function prepareInferenceSource(video, scale, canvasRef) {
   if (scale >= 1) return video
   const width = Math.max(1, Math.round(video.videoWidth * scale))
@@ -54,9 +54,9 @@ function prepareInferenceSource(video, scale, canvasRef) {
   return canvas
 }
 
-// `perfConfig` debe ser una referencia estable (el valor por defecto lo es):
-// forma parte de las dependencias del efecto que carga el modelo, así que un
-// objeto literal en cada render recargaría MediaPipe continuamente.
+
+
+
 export default function usePoseDetection({
   enabled = true,
   videoRef,
@@ -81,8 +81,8 @@ export default function usePoseDetection({
 
   const [modelStatus, setModelStatus] = useState('idle')
   const [poseState, setPoseState] = useState(IDLE_STATE)
-  // No se llama "performance" a propósito: esa variable taparía el global
-  // window.performance, que es justo el reloj que usa el bucle.
+  
+  
   const [detectionPerformance, setDetectionPerformance] = useState(null)
 
   const poseStateRef = useRef(IDLE_STATE)
@@ -162,9 +162,9 @@ export default function usePoseDetection({
         return
       }
 
-      // El coste de esta inferencia, no solo su resultado, es lo que revela si
-      // el móvil tiene margen: el FPS alcançado está topado por la frecuencia
-      // que pide el nivel actual.
+      
+      
+      
       if (adaptiveQuality) {
         const state = monitorRef.current.tick(now, performance.now() - detectStart)
         if (state.changed || now - lastPerfPushRef.current >= PERF_PUSH_INTERVAL_MS) {
@@ -211,8 +211,8 @@ export default function usePoseDetection({
       smootherRef.current?.reset()
       landmarksRef.current = null
       inferenceCanvasRef.current = null
-      // Cada sesión arranca en calidad alta: el equipo puede haber rendido mal
-      // en la rutina anterior por calor o por poca batería.
+      
+      
       monitorRef.current?.reset()
       lastPerfPushRef.current = 0
       poseStateRef.current = IDLE_STATE

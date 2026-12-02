@@ -124,7 +124,7 @@ export default function Schedules({
   const [activeDay, setActiveDay] = useState('lun')
   const isStaff = isAdminUser(user) || isReceptionUser(user)
 
-  // Fechas exactas de la semana actual (Lunes a Domingo) calculadas automáticamente.
+  
   const week = useMemo(() => {
     const now = new Date()
     const diffToMonday = (now.getDay() + 6) % 7
@@ -141,10 +141,10 @@ export default function Schedules({
         month: MONTH_ABBR[date.getMonth()],
       }
     })
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [])
 
-  // Horarios únicos ordenados para las filas de la matriz.
+  
   const allTimes = useMemo(() => {
     const set = new Set()
     for (const list of Object.values(classesByDay || {})) {
@@ -202,7 +202,7 @@ export default function Schedules({
           </span>
         </div>
 
-        {/* ------- Vista escritorio: matriz semanal de 7 columnas ------- */}
+        {}
         <div className="mt-10 hidden overflow-hidden rounded-2xl border border-line bg-card lg:block">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left">
@@ -263,7 +263,7 @@ export default function Schedules({
           </div>
         </div>
 
-        {/* ------- Vista móvil: pestañas diarias con fecha destacada ------- */}
+        {}
         <div className="mt-10 lg:hidden">
           <div className="flex gap-2 overflow-x-auto pb-2">
             {week.map((day) => (

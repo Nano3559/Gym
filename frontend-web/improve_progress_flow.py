@@ -7,5 +7,5 @@ for line in lines:
         moved.append(line)
     else: kept.append(line)
 assert len(moved)==4
-# Reorder: data entry first, then completeness, expenditure, balance and projection.
+
 s='\n'.join(kept)+'\n'; end=s.index('      </>}\n    </div>}'); ordered=[next(line for line in moved if 'Completitud del día' in line),next(line for line in moved if '<EnergyEstimate ' in line),next(line for line in moved if '<BalancePanel ' in line),next(line for line in moved if '<ProjectionPanel ' in line)]; s=s[:end]+'\n'.join(ordered)+'\n'+s[end:]; s=s.replace('El gasto se estima en el panel superior','El gasto se estima después de registrar y revisar tu día'); s=s.replace('<Modal open onClose={busy ? () => {} : onClose} title="Mi diario" maxWidth="max-w-3xl">','<Modal open onClose={busy ? () => {} : onClose} title="Mi diario" maxWidth="max-w-3xl">\n    <div className="mb-4 space-y-3 rounded-xl border border-accent/40 p-4"><h3 className="text-lg font-bold">Tu día, paso a paso</h3><p>Primero registra comidas y actividad. Después confirma que el día esté completo, revisa tu actividad cotidiana y guarda el gasto. Al final encontrarás el balance, la tendencia y la proyección.</p>{onProfile&&<button type="button" disabled={busy} className={button} onClick={onProfile}>Completar o corregir mis datos en Mi progreso</button>}</div>'); p.write_text(s,encoding='utf-8')

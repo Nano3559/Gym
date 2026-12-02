@@ -1,7 +1,7 @@
 import { AngleRepAnalyzer } from './AngleRepAnalyzer.js'
 
 export const PUNCH_CROSS_CONFIG = {
-  // Guardia con el codo flexionado → extensión → regreso a la guardia.
+  
   upThreshold: 90,
   downThreshold: 160,
   hysteresis: 5,

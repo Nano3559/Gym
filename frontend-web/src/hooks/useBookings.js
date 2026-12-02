@@ -19,10 +19,10 @@ function mapBooking(row) {
   }
 }
 
-/**
- * Reservas reales del usuario autenticado (tabla bookings).
- * Solo debe usarse con sesión iniciada; si no hay usuario devuelve lista vacía.
- */
+
+
+
+
 export default function useBookings(userId) {
   const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(false)
@@ -49,15 +49,15 @@ export default function useBookings(userId) {
   }, [userId])
 
   useEffect(() => {
-    // Carga inicial de reservas del usuario (sincronización con sistema externo).
-    // oxlint-disable-next-line react/set-state-in-effect
+    
+    
     fetchBookings()
   }, [fetchBookings])
 
-  /**
-   * Crea la reserva vía RPC `reservar_clase` (valida cupos y duplicados en la
-   * base de datos). Devuelve { ok, message }.
-   */
+  
+
+
+
   const createBooking = useCallback(
     async (classId) => {
       if (!isSupabaseConfigured || !supabase || !userId) {
@@ -74,7 +74,7 @@ export default function useBookings(userId) {
     [userId, fetchBookings]
   )
 
-  /** Cancela la reserva (UPDATE con RLS: solo las propias y activas). */
+  
   const cancelBooking = useCallback(
     async (bookingId) => {
       if (!isSupabaseConfigured || !supabase || !userId) {

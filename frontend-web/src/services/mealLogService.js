@@ -1,15 +1,15 @@
 import { supabase } from '../lib/supabase.js'
 
-// Diario de comidas del socio activo. Cada análisis del escáner se guarda
-// aquí; el usuario_id lo pone Supabase a través de la policy RLS.
+
+
 
 export async function saveMealLog(analysis, { imagenUrl = null } = {}) {
   const {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // Sin sesión no hay diario al que escribir: el análisis sigue siendo válido,
-  // así que el llamador decide si avisa o guarda el resultado en memoria.
+  
+  
   if (!user) return { saved: false, reason: 'sin_sesion' }
 
   const { data, error } = await supabase

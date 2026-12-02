@@ -1,6 +1,6 @@
-// Datos locales del Módulo 6 (panel de recepción / administración).
-// Se usan como fallback cuando Supabase no está configurado o la consulta falla,
-// conservando la estética de datos del Módulo 1.
+
+
+
 
 export const PLAN_NAMES = {
   basico: 'Plan Básico',
@@ -29,14 +29,14 @@ function fmt(d) {
   return `${y}-${m}-${day}`
 }
 
-// Fecha local formateada (YYYY-MM-DD) desplazada N días desde hoy.
+
 export function shiftDate(days, from = new Date()) {
   const d = new Date(from)
   d.setDate(d.getDate() + days)
   return fmt(d)
 }
 
-// Fecha de hoy formateada (YYYY-MM-DD).
+
 export function todayISO() {
   return fmt(new Date())
 }

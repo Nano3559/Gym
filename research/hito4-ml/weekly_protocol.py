@@ -39,7 +39,7 @@ def grant_at(events, purpose, at):
         return None
     stamp = max(instant(e['at']) for e in eligible)
     latest = [e for e in eligible if instant(e['at']) == stamp]
-    # Ambiguous simultaneous events fail closed instead of depending on UUID order.
+    
     return latest[0]['id'] if len(latest) == 1 and latest[0]['granted'] is True and latest[0]['policy_version'] == POLICY else None
 
 
@@ -241,7 +241,7 @@ def train(rows, manifest, output):
         (_, name, model), candidates = fit_candidates(groups)
         calibration, test = groups['calibration'], groups['test']
         radius = conformal(abs(model.predict([r['features'] for r in calibration])-[r['delta_kg'] for r in calibration]))
-        # Marker is persisted BEFORE opening the reserved test, including failed runs.
+        
         (output/'test-opened.lock').write_text(manifest['data_sha256'], encoding='utf-8')
         predicted = model.predict([r['features'] for r in test])+[r['features'][0] for r in test]
     actual = np.asarray([r['actual_kg'] for r in test])

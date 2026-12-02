@@ -67,8 +67,8 @@ export default function RoutineRunner({ onClose }) {
 
   const isTimeBased = exerciseMeta?.tipo === 'tiempo'
   const cameraActive = status === 'PREPARING' || status === 'EXERCISING' || status === 'RESTING'
-  // Solo la cámara frontal se muestra en espejo (efecto "selfie"); con la
-  // trasera el reflejo sería engañoso.
+  
+  
   const isFrontCamera = facingMode === 'user'
 
   const { videoRef, status: cameraStatus, error: cameraError, errorCode, start: startCamera, stop: stopCamera } = useCamera({
@@ -85,8 +85,8 @@ export default function RoutineRunner({ onClose }) {
 
   const { voiceEnabled, toggleVoice } = useVoiceFeedback({ ...poseState, repCount })
 
-  // Girar el teléfono no reinicia la cámara: solo cambia la proporción del
-  // encuadre, de modo que el cuerpo entra completo en vertical y en horizontal.
+  
+  
   const { isPortrait } = useOrientation()
 
   const previousFrameRef = useRef(null)
@@ -104,7 +104,7 @@ export default function RoutineRunner({ onClose }) {
     previousRepRef.current = rawReps
     if (repDelta) setRepCount(value => value + repDelta)
     const count = repCount
-    // Integrate only the analyzer's valid hold deltas; invalid posture and pause add zero.
+    
     const nowHold = poseState.holdSeconds ?? 0
     const previous = previousFrameRef.current
     const delta = previous !== null && poseState.isTimerRunning ? Math.max(0, nowHold - previous) : 0
@@ -144,8 +144,8 @@ export default function RoutineRunner({ onClose }) {
   })
 
   const toggleCamera = useCallback(() => {
-    // getUserMedia no reencuadra un video ya abierto: hay que liberar el stream
-    // para que useCamera vuelva a pedirlo con la otra cámara.
+    
+    
     stopCamera()
     setFacingMode((prev) => (prev === 'user' ? 'environment' : 'user'))
   }, [stopCamera])
@@ -190,7 +190,7 @@ export default function RoutineRunner({ onClose }) {
       </div>
 
       <div className="flex-1 overflow-y-auto">
-        {/* pb-32 deja libre la barra fija de controles de móvil al final del scroll. */}
+        {}
         <div className="mx-auto max-w-5xl p-4 pb-32 md:p-6">
           <CameraGuidance exercise={exerciseMeta} />
           <div className="mb-4">
@@ -230,9 +230,9 @@ export default function RoutineRunner({ onClose }) {
                 />
               )}
 
-              {/* Los avisos van en una banda superior y el centro del encuadre
-                  queda libre: en pantallas pequeñas un overlay centrado tapaba
-                  justo la zona del cuerpo que el usuario debe corregir. */}
+              {
+
+}
               {(status === 'PREPARING' || status === 'RESTING' || (isPaused && status !== 'COMPLETED')) && (
                 <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-3 bg-gradient-to-b from-black/85 to-transparent px-3 py-2 sm:px-4 sm:py-3">
                   <div className="min-w-0">
@@ -260,8 +260,8 @@ export default function RoutineRunner({ onClose }) {
                 </div>
               )}
 
-              {/* Al terminar la sesión ya no importa ver el cuerpo, así que el
-                  aviso de completion sí puede ocupar el centro. */}
+              {
+}
               {status === 'COMPLETED' && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 px-4 text-center">
                   <CheckCircle2 className="mb-3 h-12 w-12 text-volt sm:mb-4 sm:h-16 sm:w-16" />

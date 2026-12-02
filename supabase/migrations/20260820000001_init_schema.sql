@@ -1,12 +1,12 @@
--- ============================================================================
--- Módulo 2 — Portal del Cliente y Reservas
--- Esquema de base de datos: profiles, plans, classes, bookings
--- Ejecutar en el SQL Editor de Supabase (orden 0001 → 0004).
--- ============================================================================
 
--- ---------------------------------------------------------------------------
--- plans: catálogo de membresías (los precios/planes del Módulo 1, persistidos)
--- ---------------------------------------------------------------------------
+
+
+
+
+
+
+
+
 create table if not exists public.plans (
   id uuid primary key default gen_random_uuid(),
   codigo text unique,
@@ -18,10 +18,10 @@ create table if not exists public.plans (
   created_at timestamptz not null default now()
 );
 
--- ---------------------------------------------------------------------------
--- profiles: perfil del cliente. El id está relacionado 1 a 1 con el usuario
--- de Supabase Auth (auth.users).
--- ---------------------------------------------------------------------------
+
+
+
+
 create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   nombre text not null,
@@ -38,11 +38,11 @@ create table if not exists public.profiles (
 
 create index if not exists idx_profiles_email on public.profiles (email);
 
--- ---------------------------------------------------------------------------
--- classes: sesiones concretas de clase (una fila por fecha y horario).
--- reservas_count mantiene el número de reservas confirmadas (cupos en vivo);
--- lo actualizan los triggers definidos en 0003.
--- ---------------------------------------------------------------------------
+
+
+
+
+
 create table if not exists public.classes (
   id uuid primary key default gen_random_uuid(),
   nombre text not null,
@@ -61,9 +61,9 @@ create table if not exists public.classes (
 create index if not exists idx_classes_fecha on public.classes (fecha);
 create index if not exists idx_classes_activo_fecha on public.classes (fecha) where activo;
 
--- ---------------------------------------------------------------------------
--- bookings: reservas de los usuarios.
--- ---------------------------------------------------------------------------
+
+
+
 create table if not exists public.bookings (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
@@ -73,7 +73,7 @@ create table if not exists public.bookings (
   cancelled_at timestamptz
 );
 
--- Un usuario no puede tener dos reservas activas para la misma clase.
+
 create unique index if not exists uq_bookings_activa_por_clase
   on public.bookings (user_id, class_id)
   where estado = 'confirmada';
@@ -81,10 +81,10 @@ create unique index if not exists uq_bookings_activa_por_clase
 create index if not exists idx_bookings_user on public.bookings (user_id);
 create index if not exists idx_bookings_class_estado on public.bookings (class_id) where estado = 'confirmada';
 
--- ---------------------------------------------------------------------------
--- Trigger: crea automáticamente el perfil base cuando un usuario se registra
--- en Supabase Auth (los datos vienen de user_metadata enviados por el form).
--- ---------------------------------------------------------------------------
+
+
+
+
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql

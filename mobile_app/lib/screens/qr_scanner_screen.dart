@@ -4,9 +4,9 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../services/supabase_service.dart';
 import '../theme/app_theme.dart';
 
-/// Pantalla exclusiva del administrador para escanear y validar
-/// el pase QR de un socio. Verifica membresía activa en Supabase
-/// y valida que el QR no tenga más de 5 minutos de antigüedad.
+
+
+
 class QrScannerScreen extends StatefulWidget {
   const QrScannerScreen({super.key});
 
@@ -38,7 +38,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
       _lastResult = null;
     });
 
-    // Detener la cámara temporalmente mientras procesamos
+    
     await _cameraController.stop();
 
     final result = await _validateQrPayload(rawValue);
@@ -51,11 +51,11 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
     }
   }
 
-  /// Decodifica el JSON del QR y valida contra Supabase.
+  
   Future<_ScanResult> _validateQrPayload(String raw) async {
     Map<String, dynamic> payload;
 
-    // 1. Parsear JSON
+    
     try {
       payload = jsonDecode(raw) as Map<String, dynamic>;
     } catch (_) {
@@ -65,7 +65,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
       );
     }
 
-    // 2. Verificar campos mínimos
+    
     final uid = payload['uid'] as String?;
     final nombre = payload['nombre'] as String? ?? 'Socio';
     final plan = payload['plan'] as String? ?? '—';
@@ -79,7 +79,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
       );
     }
 
-    // 3. Verificar antigüedad del QR (máximo 5 minutos = 300 segundos)
+    
     if (ts != null) {
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
       final diff = now - ts;
@@ -93,7 +93,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
       }
     }
 
-    // 4. Validar en Supabase
+    
     final validation = await SupabaseService.validarQr(uid);
     final ok = validation['ok'] == true;
     final dbNombre = validation['nombre'] as String? ?? nombre;
@@ -152,13 +152,13 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
       ),
       body: Stack(
         children: [
-          // ── Cámara ──
+          
           MobileScanner(
             controller: _cameraController,
             onDetect: _handleDetection,
           ),
 
-          // ── Marco de escaneo ──
+          
           if (_lastResult == null && !_isProcessing)
             Center(
               child: Column(
@@ -185,7 +185,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
               ),
             ),
 
-          // ── Procesando ──
+          
           if (_isProcessing)
             Container(
               color: Colors.black54,
@@ -208,7 +208,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
               ),
             ),
 
-          // ── Resultado ──
+          
           if (_lastResult != null)
             _buildResultOverlay(_lastResult!),
         ],
@@ -227,7 +227,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
       height: size,
       child: Stack(
         children: [
-          // Fondo semitransparente interior
+          
           Center(
             child: Container(
               width: size,
@@ -240,7 +240,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
               ),
             ),
           ),
-          // Esquinas
+          
           _Corner(top: 0, left: 0, color: color, size: cornerSize, thickness: cornerThickness),
           _Corner(top: 0, right: 0, color: color, size: cornerSize, thickness: cornerThickness),
           _Corner(bottom: 0, left: 0, color: color, size: cornerSize, thickness: cornerThickness),
@@ -283,7 +283,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Ícono grande
+                
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
@@ -302,7 +302,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                // Veredicto
+                
                 Text(
                   isAllowed ? 'ACCESO PERMITIDO' : 'ACCESO DENEGADO',
                   style: TextStyle(
@@ -314,7 +314,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Datos del socio
+                
                 Text(
                   result.nombre,
                   style: const TextStyle(
@@ -344,7 +344,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
                   ),
                 ],
 
-                // Motivo de denegación
+                
                 if (!isAllowed && result.motivo != null) ...[
                   const SizedBox(height: 16),
                   Container(
@@ -377,7 +377,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
 
                 const SizedBox(height: 24),
 
-                // Botón escanear de nuevo
+                
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
@@ -406,7 +406,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
   }
 }
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+
 
 class _ScanResult {
   final bool allowed;
@@ -444,7 +444,7 @@ class _ScanResult {
           motivo: motivo);
 }
 
-/// Widget de esquina del marco de escaneo.
+
 class _Corner extends StatelessWidget {
   final double? top, bottom, left, right;
   final Color color;

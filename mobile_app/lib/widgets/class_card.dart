@@ -22,7 +22,7 @@ class ClassCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Bloque de hora
+          
           Container(
             width: 56,
             padding: const EdgeInsets.symmetric(vertical: 10),
@@ -44,7 +44,7 @@ class ClassCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 14),
-          // Info de la clase
+          
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +69,7 @@ class ClassCard extends StatelessWidget {
               ],
             ),
           ),
-          // Botón reservar
+          
           ElevatedButton(
             onPressed: llena ? null : onReservar,
             style: ElevatedButton.styleFrom(

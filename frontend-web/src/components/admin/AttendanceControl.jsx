@@ -142,7 +142,7 @@ export default function AttendanceControl({
 
   return (
     <div className="grid gap-6 lg:grid-cols-5">
-      {/* Columna izquierda: búsqueda */}
+      {}
       <div className="lg:col-span-2">
         <div className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="font-display text-lg font-semibold uppercase tracking-wide text-white">
@@ -204,7 +204,7 @@ export default function AttendanceControl({
         </div>
       </div>
 
-      {/* Columna derecha: ficha del socio */}
+      {}
       <div className="lg:col-span-3">
         {!selected ? (
           <div className="flex h-full min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-surface/50 p-8 text-center">
@@ -329,7 +329,7 @@ export default function AttendanceControl({
         )}
       </div>
 
-      {/* Asistencias del día */}
+      {}
       <div className="lg:col-span-5">
         <div className="rounded-2xl border border-line bg-surface p-6">
           <div className="flex items-center justify-between">

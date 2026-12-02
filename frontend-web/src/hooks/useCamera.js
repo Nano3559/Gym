@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-// Hook responsable de todo el ciclo de vida de la cámara del navegador.
-// Se reutiliza tanto en el escáner nutricional como en el entrenador de
-// ejercicios, de modo que la lógica de getUserMedia queda en un solo lugar.
+
+
+
 
 const CAMERA_ERRORS = {
   NotAllowedError: 'Permiso de cámara denegado. Habilítalo en el candado de la barra de direcciones y reintenta.',
@@ -24,9 +24,9 @@ const DESKTOP_CONSTRAINTS = {
   frameRate: FRAME_RATE,
 }
 
-// En móviles el detector baja a 640×480 (30 FPS) y la resolución se invierte
-// con la orientación: pedir siempre 1280×720 en vertical hace que el navegador
-// entregue un frame apaisado que luego el contenedor recorta.
+
+
+
 const MOBILE_PORTRAIT_CONSTRAINTS = {
   width: { ideal: 480 },
   height: { ideal: 640 },
@@ -39,8 +39,8 @@ const MOBILE_LANDSCAPE_CONSTRAINTS = {
   frameRate: FRAME_RATE,
 }
 
-// Se resuelve al abrir la cámara, no en cada render: si dependiera del estado
-// de orientación, girar el teléfono reiniciaría el stream a mitad de serie.
+
+
 export function resolveConstraints() {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
     return DESKTOP_CONSTRAINTS
@@ -51,8 +51,8 @@ export function resolveConstraints() {
     : MOBILE_LANDSCAPE_CONSTRAINTS
 }
 
-// Códigos con los que la interfaz distingue "no diste permiso" (que se puede
-// reintentar con instrucciones) de otros fallos.
+
+
 export const PERMISSION_ERRORS = ['NotAllowedError', 'PermissionDeniedError', 'SecurityError']
 
 export default function useCamera({ facingMode = 'user', active = false, constraints } = {}) {
@@ -160,12 +160,12 @@ export default function useCamera({ facingMode = 'user', active = false, constra
         streamRef.current = null
       }
     }
-    // Solo se actualiza el estado si había un stream activo.
+    
     stop()
   }, [active, start, stop])
 
-  // The stream can resolve before React mounts a conditional video element.
-  // Attach it after commit as well as in start(), so the preview cannot stay black.
+  
+  
   useEffect(() => {
     const video = videoRef.current
     const stream = streamRef.current
@@ -179,7 +179,7 @@ export default function useCamera({ facingMode = 'user', active = false, constra
     })
   }, [status])
 
-  // Libera la cámara si la pestaña queda en segundo plano.
+  
   useEffect(() => {
     if (!active) return undefined
     const onVisibility = () => {
@@ -190,8 +190,8 @@ export default function useCamera({ facingMode = 'user', active = false, constra
     return () => document.removeEventListener('visibilitychange', onVisibility)
   }, [active, start, stop])
 
-  // `setError('')` desde fuera (SquatCoachModal lo usa al abrir la cámara)
-  // también debe limpiar el código para no dejar un aviso de permiso obsoleto.
+  
+  
   const clearError = useCallback(() => {
     setError('')
     setErrorCode('')

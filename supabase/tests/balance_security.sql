@@ -1,4 +1,4 @@
--- Requiere migraciones 1–18. Usar en una base de pruebas; todo se revierte.
+
 begin;
 insert into auth.users(id,email) values('13000000-0000-4000-8000-000000000001','balance-a@example.invalid'),('13000000-0000-4000-8000-000000000002','balance-b@example.invalid');
 set local role authenticated;

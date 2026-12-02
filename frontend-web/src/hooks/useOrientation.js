@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from 'react'
 
-// Detecta la orientación de la pantalla para adaptar el encuadre de la cámara.
-// Se usa matchMedia y no screen.orientation porque en iOS Safari latter no
-// dispara cambios de forma fiable.
-//
-// La orientación es un estado externo (el del navegador), así que se lee con
-// useSyncExternalStore en vez de setState dentro de un efecto: no provoca un
-// render en cascada al montar.
+
+
+
+
+
+
+
 
 const PORTRAIT_QUERY = '(orientation: portrait)'
 

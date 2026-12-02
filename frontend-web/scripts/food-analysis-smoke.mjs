@@ -2,8 +2,8 @@
 // sube una foto de comida por el input de archivos y espera el resultado.
 //   node scripts/food-analysis-smoke.mjs <imagen> [url]
 //
-// Requiere VITE_GEMINI_API_KEY configurada en frontend-web/.env.local y el
-// servidor de desarrollo corriendo.
+// Requiere la Edge Function gemini-analyze desplegada con GEMINI_API_KEY, una
+// sesión iniciada en el navegador y el servidor de desarrollo corriendo.
 
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'

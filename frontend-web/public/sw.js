@@ -1,14 +1,14 @@
-// Service worker mínimo de la PWA.
-//
-// Estrategia:
-//   * navegaciones -> red primero, con el index cacheado como respaldo, para
-//     que una app instalada abra aunque el móvil esté sin datos;
-//   * recursos con hash de /assets -> caché primero (son inmutables);
-//   * /mediapipe/ y las peticiones a Supabase NUNCA se cachean: son binarios
-//     grandes y datos que deben llegar frescos.
-//
-// El archivo se versiona a mano en CACHE_VERSION para invalidar todo al
-// desplegar una versión nueva.
+
+
+
+
+
+
+
+
+
+
+
 
 const CACHE_VERSION = 'ironforge-v2'
 const STATIC_CACHE = `${CACHE_VERSION}-static`
@@ -20,8 +20,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(STATIC_CACHE)
-      // addAll es atómico: si un recurso falla no se instala nada, y es lo
-      // correcto para no dejar una app medio cacheada.
+      
+      
       .then((cache) => cache.addAll(PRECACHE))
       .then(() => self.skipWaiting()),
   )
@@ -38,7 +38,7 @@ self.addEventListener('activate', (event) => {
   )
 })
 
-// Permite que la página pida activar la versión nueva sin recargar.
+
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting()
 })
@@ -46,9 +46,9 @@ self.addEventListener('message', (event) => {
 function shouldBypass(request) {
   if (request.method !== 'GET') return true
   const url = new URL(request.url)
-  if (url.origin !== self.location.origin) return true // fuentes de Google, Supabase, etc.
+  if (url.origin !== self.location.origin) return true 
   if (url.pathname.startsWith('/mediapipe/')) return true
-  if (url.pathname.startsWith('/@vite/')) return true // solo en desarrollo
+  if (url.pathname.startsWith('/@vite/')) return true 
   return false
 }
 
@@ -73,8 +73,8 @@ async function cacheFirst(request) {
   const cached = await cache.match(request)
   if (cached) return cached
   const response = await fetch(request)
-  // Solo se guardan respuestas completas ySuccessful: un 206 o una respuesta
-  // opaca no sirve para servir más tarde.
+  
+  
   if (response.ok && response.status === 200) cache.put(request, response.clone())
   return response
 }

@@ -1,4 +1,4 @@
--- Sprint 2 nuevo. Requiere 16 y 20. Conserva originales previos desde su aplicación.
+
 begin;
 create table public.tracking_revisions (
   id bigint generated always as identity primary key,
@@ -34,7 +34,7 @@ begin
   return new;
 end;
 $$;
--- Ejecuta después de los validadores existentes para mantener token creciente.
+
 create trigger zz_meal_origin before insert or update on public.meal_logs for each row execute function public.preserve_tracking_origin();
 create trigger zz_session_origin before insert or update on public.routine_sessions for each row execute function public.preserve_tracking_origin();
 revoke all on function public.preserve_tracking_origin() from public,anon,authenticated;
@@ -53,8 +53,8 @@ revoke all on function public.audit_tracking_change() from public,anon,authentic
 create trigger meal_audit after update or delete on public.meal_logs for each row execute function public.audit_tracking_change();
 create trigger session_audit after update or delete on public.routine_sessions for each row execute function public.audit_tracking_change();
 
--- Invalidar según la zona de cada confirmación, no solo la zona del registro.
--- Incluye eliminación y ambos días de una corrección que cambie la fecha.
+
+
 create or replace function public.invalidate_tracking_completeness() returns trigger
 language plpgsql security definer set search_path='' as $$
 declare v_owner uuid; v_old timestamptz; v_new timestamptz;

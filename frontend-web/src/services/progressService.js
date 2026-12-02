@@ -16,7 +16,7 @@ export async function getProgress() {
     supabase.from('weight_goals').select('*').eq('user_id', userId).order('started_at', { ascending: false }),
     supabase.from('profiles').select('fecha_nacimiento').eq('id',userId).maybeSingle(),
   ])
-  // Paginar pesajes para no truncar silenciosamente el historial a 50 o 1000 filas.
+  
   const logs = []
   for (let offset = 0; ; offset += 500) {
     const rows = check(await supabase.from('weight_logs').select('*').eq('user_id', userId)

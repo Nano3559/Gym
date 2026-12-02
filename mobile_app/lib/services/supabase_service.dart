@@ -6,7 +6,7 @@ import '../models/booking.dart';
 class SupabaseService {
   static final SupabaseClient _client = Supabase.instance.client;
 
-  /// Trae todos los planes activos, ordenados de más barato a más caro.
+  
   static Future<List<Plan>> getPlanes() async {
     final data = await _client
         .from('plans')
@@ -19,7 +19,7 @@ class SupabaseService {
         .toList();
   }
 
-  /// Trae las clases activas de un día específico, ordenadas por hora.
+  
   static Future<List<GymClass>> getClasesPorFecha(DateTime fecha) async {
     final fechaStr = _formatFecha(fecha);
 
@@ -35,7 +35,7 @@ class SupabaseService {
         .toList();
   }
 
-  /// Realiza la reserva de una clase invocando la función RPC `reservar_clase`
+  
   static Future<Map<String, dynamic>> reservarClase(String classId) async {
     try {
       final res = await _client.rpc(
@@ -50,7 +50,7 @@ class SupabaseService {
     }
   }
 
-  /// Trae las reservas del usuario actual junto con los datos de cada clase
+  
   static Future<List<Booking>> getMisReservas() async {
     final user = _client.auth.currentUser;
     if (user == null) return [];
@@ -78,7 +78,7 @@ class SupabaseService {
     }
   }
 
-  /// Cancela una reserva existente
+  
   static Future<Map<String, dynamic>> cancelarReserva(String bookingId) async {
     try {
       await _client
@@ -93,8 +93,8 @@ class SupabaseService {
     }
   }
 
-  /// Suscribe o renueva el plan del usuario actual invocando la función RPC `procesar_pago_exitoso`.
-  /// En caso de contingencia, actualiza directamente el plan en el perfil.
+  
+  
   static Future<Map<String, dynamic>> suscribirPlan({
     required Plan plan,
     String metodoPago = 'qr',
@@ -121,7 +121,7 @@ class SupabaseService {
         'message': '¡Membresía ${plan.nombre} activada exitosamente!',
       };
     } on PostgrestException catch (e) {
-      // Fallback a actualización directa del perfil si la RPC tuviera restricción
+      
       try {
         await _client
             .from('profiles')
@@ -139,8 +139,8 @@ class SupabaseService {
     }
   }
 
-  /// Verifica si el usuario actual tiene rol de administrador.
-  /// Consulta el campo `rol` en la tabla `profiles`.
+  
+  
   static Future<bool> esAdmin() async {
     final user = _client.auth.currentUser;
     if (user == null) return false;
@@ -156,15 +156,15 @@ class SupabaseService {
     }
   }
 
-  /// Valida si un socio tiene membresía activa. Usado por el escáner del admin.
-  /// Recibe el [uid] (UUID del usuario en Supabase Auth) leído del QR.
-  /// Retorna:
-  ///   - ok: true si el acceso está permitido
-  ///   - nombre, plan, vence: datos del socio para mostrar en pantalla
-  ///   - message: descripción del resultado o motivo de denegación
+  
+  
+  
+  
+  
+  
   static Future<Map<String, dynamic>> validarQr(String uid) async {
     try {
-      // 1. Obtener datos del perfil
+      
       final profileData = await _client
           .from('profiles')
           .select('nombre, apellido')
@@ -182,7 +182,7 @@ class SupabaseService {
       final nombre =
           '${profileData['nombre'] ?? ''} ${profileData['apellido'] ?? ''}'.trim();
 
-      // 2. Verificar membresía activa
+      
       final memData = await _client
           .from('memberships')
           .select('estado, fecha_vencimiento, plans(nombre)')

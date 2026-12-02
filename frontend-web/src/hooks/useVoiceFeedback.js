@@ -26,7 +26,7 @@ export function useVoiceFeedback(poseState = { repCount: 0 }) {
       utterance.pitch = 1
       window.speechSynthesis.speak(utterance)
     } catch {
-      // Voz no disponible
+      
     }
   }, [voiceEnabled, supported])
 

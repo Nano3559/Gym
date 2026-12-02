@@ -1,13 +1,13 @@
-// Reglas de acceso a clases grupales según el plan activo.
-// day: 0 = Domingo, 1 = Lunes, ... 6 = Sábado (getDay de JS).
-// horas en formato decimal (08:00 -> 8, 17:00 -> 17).
+
+
+
 export const PLAN_ACCESS = {
   basico: { minDay: 1, maxDay: 5, startHour: 8, endHour: 17 },
   completo: { minDay: 1, maxDay: 6, startHour: 5.5, endHour: 22 },
   premium: { minDay: 0, maxDay: 6, startHour: 5.5, endHour: 22 },
 }
 
-// Mapeo del id de día de la UI (lun..dom) al número de día de JS.
+
 export const DAY_NUMBER = {
   lun: 1,
   mar: 2,
@@ -24,7 +24,7 @@ function toHourFloat(time) {
   return h + (Number.isNaN(m) ? 0 : m / 60)
 }
 
-// Devuelve true si la clase (día + hora) está dentro de los límites del plan.
+
 export function isClassIncluded(planCode, dayId, time) {
   const access = PLAN_ACCESS[planCode]
   if (!access) return true

@@ -27,7 +27,7 @@ function featuresFromText(text) {
 
 export default function PlanManagement({ onToast }) {
   const { plans, savePlan, togglePlan, loadError } = usePlans()
-  const [editing, setEditing] = useState(null) // null | 'new' | plan object
+  const [editing, setEditing] = useState(null) 
   const [form, setForm] = useState(EMPTY_FORM)
   const [errors, setErrors] = useState({})
 
@@ -225,7 +225,7 @@ export default function PlanManagement({ onToast }) {
         ))}
       </div>
 
-      {/* Modal de creación / edición */}
+      {}
       <Modal
         open={Boolean(editing)}
         onClose={close}

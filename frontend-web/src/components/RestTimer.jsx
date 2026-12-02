@@ -48,7 +48,7 @@ export default function RestTimer() {
       oscillator.start(ctx.currentTime)
       oscillator.stop(ctx.currentTime + 0.3)
     } catch {
-      // Audio no disponible
+      
     }
   }, [soundEnabled])
 

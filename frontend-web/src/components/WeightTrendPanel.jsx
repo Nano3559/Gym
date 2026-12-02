@@ -5,7 +5,7 @@ export default function WeightTrendPanel({comparison,timezone='UTC'}){
   const values=[...observed.map(p=>p.kg),...trend.filter(p=>p.kg!=null).map(p=>p.kg)]
   const min=values.length?values.reduce((a,b)=>Math.min(a,b),Infinity)-0.3:0,max=values.length?values.reduce((a,b)=>Math.max(a,b),-Infinity)+0.3:1
   let from=observed[0]?.time??0,to=observed.at(-1)?.time??from+1
-  try { from=Date.parse(dayRange(comparison.start,timezone)[0]);to=Date.parse(dayRange(comparison.end,timezone)[1]) } catch { /* Un día local inexistente no tiene frontera representable. */ }
+  try { from=Date.parse(dayRange(comparison.start,timezone)[0]);to=Date.parse(dayRange(comparison.end,timezone)[1]) } catch {  }
   const x=time=>50+(time-from)/Math.max(1,to-from)*500,y=kg=>160-(kg-min)/(max-min)*130
   return <section className="space-y-3 rounded-xl border border-line p-3">
     <h5 className="text-lg font-bold">Peso observado y tendencia</h5>

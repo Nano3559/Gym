@@ -16,7 +16,7 @@ export { METHOD_KEYS, METHOD_NAMES }
 
 export { fmtInt, fmtMoney }
 
-// Supabase devuelve como máximo 1000 filas por consulta; se pagina hasta agotar.
+
 const PAGE_SIZE = 1000
 
 function formatDate(date) {
@@ -37,8 +37,8 @@ function getStartOfWeek() {
   return formatDate(date)
 }
 
-// Ejecuta una consulta por páginas hasta que no queden filas.
-// `buildQuery` debe devolver una consulta NUEVA en cada llamada.
+
+
 async function fetchAllRows(buildQuery) {
   const rows = []
   let offset = 0
@@ -117,7 +117,7 @@ export default function useAdminReports() {
     setError(null)
 
     if (!isSupabaseConfigured || !supabase) {
-      // Sin Supabase no hay datos: no se muestran ceros simulados.
+      
       setReports(emptyReportValues())
       setHasLoaded(false)
       setUnavailable(true)
@@ -126,7 +126,7 @@ export default function useAdminReports() {
     }
 
     try {
-      // Rol del usuario actual (para excluir su propia cuenta si es staff).
+      
       let currentUser = null
       try {
         const { data } = await supabase.auth.getSession()
@@ -149,9 +149,9 @@ export default function useAdminReports() {
         ),
       ])
 
-      // El personal se identifica con `staff_accounts` (recepción/entrenadores),
-      // más la cuenta actual si su gym_role es staff, más los correos que
-      // `current_gym_role()` clasifica como staff por compatibilidad.
+      
+      
+      
       let staffAccounts = []
       let staffLookupFailed = false
       try {
@@ -162,8 +162,8 @@ export default function useAdminReports() {
             .order('user_id', { ascending: true }),
         )
       } catch {
-        // Si no se puede verificar el personal, el total de clientes queda
-        // como "no disponible" en vez de mostrar un número engañoso.
+        
+        
         staffLookupFailed = true
       }
 
@@ -186,9 +186,9 @@ export default function useAdminReports() {
         ...emptyReportValues(),
         payments,
         ...data,
-        // Sin el listado de personal no se puede garantizar que los
-        // indicadores de clientes excluyan a todo el staff: se marcan como
-        // no disponibles en lugar de mostrar cifras posiblemente infladas.
+        
+        
+        
         activas: staffLookupFailed ? null : data.activas,
         vencidas: staffLookupFailed ? null : data.vencidas,
         totalClientes: staffLookupFailed ? null : data.totalClientes,
@@ -196,7 +196,7 @@ export default function useAdminReports() {
       setHasLoaded(true)
       setUnavailable(false)
     } catch (err) {
-      // Un fallo de consulta no es un cero: se limpian los datos y se informa.
+      
       setReports(emptyReportValues())
       setHasLoaded(false)
       setError(err?.message || 'Error al cargar reportes')

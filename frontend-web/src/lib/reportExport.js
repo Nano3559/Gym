@@ -1,5 +1,5 @@
-// Exportación del reporte: filas CSV y documento imprimible (HTML).
-// Todo es puro (devuelve arrays/strings) para poder probarlo sin DOM.
+
+
 
 import { METHOD_KEYS, METHOD_NAMES, fmtInt } from './adminReportMetrics.js'
 

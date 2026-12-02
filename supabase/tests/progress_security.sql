@@ -1,5 +1,5 @@
--- Ejecutar en una base de pruebas con todas las migraciones aplicadas.
--- Transacción revertida; no usa usuarios reales.
+
+
 begin;
 insert into auth.users(id,email) values ('10000000-0000-4000-8000-000000000001','progress-a@example.invalid'),('10000000-0000-4000-8000-000000000002','progress-b@example.invalid');
 set local role authenticated;

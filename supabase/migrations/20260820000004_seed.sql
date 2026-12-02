@@ -1,13 +1,13 @@
--- ============================================================================
--- Módulo 2 — Seed inicial
---
--- * Planes del Módulo 1 (frontend-web/src/data/gymData.js) persistidos en BD.
--- * Función `generar_clases(p_semanas)`: crea las sesiones de las próximas
---   N semanas a partir de la plantilla semanal del Módulo 1 (weeklyClasses).
---   Es idempotente: puede ejecutarse varias veces sin duplicar clases.
---   Para extender el calendario cuando pasen las semanas, volver a ejecutar:
---     select public.generar_clases(6);
--- ============================================================================
+
+
+
+
+
+
+
+
+
+
 
 insert into public.plans (codigo, nombre, descripcion, precio, duracion_dias)
 values
@@ -28,8 +28,8 @@ declare
   v_count integer := 0;
   v_insertados integer;
 begin
-  -- Plantilla semanal (igual a weeklyClasses de gymData.js):
-  -- dow: 0=domingo, 1=lunes ... 6=sábado
+  
+  
   while v_dia < v_fin loop
     insert into public.classes (nombre, entrenador, fecha, hora_inicio, hora_fin, capacidad)
     select
@@ -40,7 +40,7 @@ begin
       t.hora + interval '1 hour',
       t.capacidad
     from (values
-      -- Lunes y miércoles
+      
       ('CrossFit',  'Jorge Ramírez', time '07:00', 16, 1),
       ('Spinning',  'Ana Torres',    time '09:00', 20, 1),
       ('Funcional', 'Carlos Pérez',  time '18:00', 24, 1),
@@ -49,7 +49,7 @@ begin
       ('Spinning',  'Ana Torres',    time '09:00', 20, 3),
       ('Funcional', 'Carlos Pérez',  time '18:00', 24, 3),
       ('Yoga',      'María López',   time '20:00', 18, 3),
-      -- Martes y jueves
+      
       ('Yoga',      'María López',   time '07:00', 18, 2),
       ('Zumba',     'Ana Torres',    time '09:00', 30, 2),
       ('CrossFit',  'Jorge Ramírez', time '18:00', 16, 2),
@@ -58,12 +58,12 @@ begin
       ('Zumba',     'Ana Torres',    time '09:00', 30, 4),
       ('CrossFit',  'Jorge Ramírez', time '18:00', 16, 4),
       ('Spinning',  'Ana Torres',    time '20:00', 20, 4),
-      -- Viernes
+      
       ('Funcional', 'Carlos Pérez',  time '07:00', 24, 5),
       ('Spinning',  'Ana Torres',    time '09:00', 20, 5),
       ('Funcional', 'Carlos Pérez',  time '18:00', 24, 5),
       ('Yoga',      'María López',   time '20:00', 18, 5),
-      -- Sábado
+      
       ('Open Gym',  'Staff',         time '09:00', 40, 6),
       ('Spinning',  'Ana Torres',    time '10:30', 20, 6)
     ) as t(nombre, entrenador, hora, capacidad, dow)
@@ -79,5 +79,5 @@ begin
 end;
 $$;
 
--- Genera el calendario inicial (6 semanas desde hoy).
+
 select public.generar_clases(6);

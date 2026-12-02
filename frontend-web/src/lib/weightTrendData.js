@@ -3,7 +3,7 @@ import { periodDays } from './balanceData.js'
 import { dayRange } from './trackingData.js'
 export const TREND_CONFIG=Object.freeze({version:'daily-median-7d-v1',window:7,minDays:3,comparisonDays:28,energyThreshold:100,weightThreshold:0.2})
 const median=values=>{const sorted=[...values].sort((a,b)=>a-b),i=Math.floor(sorted.length/2);return sorted.length%2?sorted[i]:(sorted[i-1]+sorted[i])/2}
-// Each local day has equal influence, even when several measurements were entered.
+
 export function compareWeightTrend(weights,balance,start,end,timezone,now=Date.now()){
   if(!Number.isFinite(now))throw new Error('No se pudo verificar la fecha de comparación.')
   const days=periodDays(start,end),groups=new Map(),observed=[]

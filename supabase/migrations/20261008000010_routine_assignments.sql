@@ -1,7 +1,7 @@
--- ============================================================================
--- Sprint 3 — Asignación de rutinas a clientes
--- Tabla: routine_assignments
--- ============================================================================
+
+
+
+
 
 create table if not exists public.routine_assignments (
   id uuid primary key default gen_random_uuid(),
@@ -17,19 +17,19 @@ create index if not exists idx_routine_assignments_client on public.routine_assi
 create index if not exists idx_routine_assignments_routine on public.routine_assignments (routine_id);
 create index if not exists idx_routine_assignments_active on public.routine_assignments (client_id) where active;
 
--- ---------------------------------------------------------------------------
--- RLS: routine_assignments
--- ---------------------------------------------------------------------------
+
+
+
 alter table public.routine_assignments enable row level security;
 
--- Los clientes pueden ver sus propias asignaciones.
+
 drop policy if exists "Leer asignaciones propias" on public.routine_assignments;
 create policy "Leer asignaciones propias"
   on public.routine_assignments for select
   to authenticated
   using (client_id = auth.uid());
 
--- Los entrenadores pueden ver asignaciones de sus rutinas.
+
 drop policy if exists "Leer asignaciones de rutinas propias" on public.routine_assignments;
 create policy "Leer asignaciones de rutinas propias"
   on public.routine_assignments for select
@@ -42,7 +42,7 @@ create policy "Leer asignaciones de rutinas propias"
     )
   );
 
--- Solo entrenadores pueden asignar rutinas.
+
 drop policy if exists "Asignar rutinas" on public.routine_assignments;
 create policy "Asignar rutinas"
   on public.routine_assignments for insert
@@ -55,7 +55,7 @@ create policy "Asignar rutinas"
     )
   );
 
--- Solo entrenadores pueden actualizar asignaciones de sus rutinas.
+
 drop policy if exists "Actualizar asignaciones" on public.routine_assignments;
 create policy "Actualizar asignaciones"
   on public.routine_assignments for update
@@ -75,7 +75,7 @@ create policy "Actualizar asignaciones"
     )
   );
 
--- Solo entrenadores pueden eliminar asignaciones de sus rutinas.
+
 drop policy if exists "Eliminar asignaciones" on public.routine_assignments;
 create policy "Eliminar asignaciones"
   on public.routine_assignments for delete

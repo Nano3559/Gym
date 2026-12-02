@@ -12,7 +12,7 @@ export async function getProjection(timezone){
   const fields=['weights','meals','sessions','annotations','statuses','estimates']
   if(!data||!Array.isArray(data.windows)||data.windows.length!==3||!Array.isArray(data.history)||data.windows.some(w=>!w||fields.some(f=>!Array.isArray(w[f]))))throw new Error('La respuesta de proyección está incompleta.')
   const now=Date.now(),asOf=data.asOf
-  // Windows overlap only in their query margins. Deduplicate by primary key.
+  
   const weights=[...new Map(data.windows.flatMap(w=>w.weights).map(w=>[w.id,w])).values()]
   const rows=data.windows.flatMap((w,i)=>calculatePeriodBalance(w,shiftDay(asOf,-83+i*28),shiftDay(asOf,-56+i*28),timezone,now).rows)
   const balance={rows},restartOn=data.restartOn??null,previous=data.history.find(row=>!restartOn||row.as_of>=restartOn)??null

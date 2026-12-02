@@ -1,4 +1,4 @@
--- Hito 4 / sprint 1: perfil personal, metas versionadas y pesajes.
+
 begin;
 create table public.progress_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -67,7 +67,7 @@ grant select, insert, update on public.progress_profiles to authenticated;
 grant select, insert, update, delete on public.weight_logs to authenticated;
 grant select on public.weight_goals to authenticated;
 
--- Única vía de cambiar la meta: preserva historia, es atómica y serializa por usuario.
+
 create function public.set_weight_goal(p_target numeric, p_operation uuid) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare v_user uuid := auth.uid(); v_id uuid;

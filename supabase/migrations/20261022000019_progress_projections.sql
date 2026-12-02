@@ -16,7 +16,7 @@ create policy projection_own on public.progress_projections for select to authen
 revoke all on public.progress_projections from anon,authenticated;
 grant select on public.progress_projections to authenticated;
 
--- All nested STABLE reads share the statement snapshot, including the three 28-day windows.
+
 create function public.get_projection_data(p_timezone text) returns jsonb
 language plpgsql stable security invoker set search_path='' as $$
 declare v_user uuid:=auth.uid(); v_end date;
@@ -30,8 +30,8 @@ begin
     'history',coalesce((select jsonb_agg(h order by h.as_of desc) from (select * from public.progress_projections where user_id=v_user and timezone=p_timezone order by as_of desc limit 12) h),'[]'::jsonb));
 end $$;
 
--- Single authorized write path: own rows, immutable, optimistic predecessor, weekly cadence.
--- Values are client estimates, not server-certified physiological results.
+
+
 create function public.save_progress_projection(p_snapshot jsonb,p_operation uuid,p_previous uuid) returns uuid
 language plpgsql security definer set search_path='' as $$
 declare v_user uuid:=auth.uid(); v_id uuid; v_prev public.progress_projections; v_zone text; v_day date; v_slope numeric; v_correction numeric;

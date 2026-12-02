@@ -1,4 +1,4 @@
--- Sprint 3: authorization and atomic routine creation.
+
 create or replace function public.can_read_training_routine(p_id uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.routines r where r.id = p_id and
@@ -58,7 +58,7 @@ end;
 $$;
 revoke all on function public.create_training_routine(text,text,jsonb) from public;
 grant execute on function public.create_training_routine(text,text,jsonb) to authenticated;
--- Enforce exactly one training target on new writes; preserve existing rows for review.
+
 do $$ begin
   if not exists (select 1 from pg_constraint where conname = 'routine_exercise_one_target') then
     alter table public.routine_exercises add constraint routine_exercise_one_target

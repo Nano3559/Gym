@@ -104,13 +104,13 @@ test('un rol explícito distinto no otorga admin por coincidir con el correo de 
   assert.equal(receptionEmailWithMember.isReception, false)
 })
 
-test('el correo histórico solo se usa cuando no existe rol explícito', () => {
+test('el correo de staff sin gym_role ya no concede acceso', () => {
   const adminByEmail = resolveAccess(sessionUser('admin@ironforge.com', null))
   const receptionByEmail = resolveAccess(sessionUser('recepcion@ironforge.com', null))
 
-  assert.equal(adminByEmail.isAdmin, true)
+  assert.equal(adminByEmail.isAdmin, false)
   assert.equal(adminByEmail.staffRole, 'member')
-  assert.equal(receptionByEmail.isReception, true)
+  assert.equal(receptionByEmail.isReception, false)
   assert.equal(receptionByEmail.staffRole, 'member')
 })
 

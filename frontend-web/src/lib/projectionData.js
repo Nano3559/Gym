@@ -8,7 +8,7 @@ const median=xs=>{const sorted=[...xs].sort((a,b)=>a-b),i=Math.floor(sorted.leng
 const clamp=(x,limit)=>Math.max(-limit,Math.min(limit,x))
 const round=x=>Math.round(x*10000)/10000
 
-// Pure descriptive forecast. Energy is never converted into kg with a fixed coefficient.
+
 export function makeProjection({weights,balance,asOf,timezone,goal=null,previous=null,restartOn=null,now=Date.now()}){
   const start=shiftDay(asOf,-27),comparison=compareWeightTrend(weights,balance,start,asOf,timezone,now)
   const issues=[...comparison.issues]
@@ -44,15 +44,15 @@ export function makeProjection({weights,balance,asOf,timezone,goal=null,previous
   if(!prior){reason=chainReset?'Interrupción superior a 28 días o cambio de versión: nueva cadena con ajuste energético cero y el historial reciente.':'Primera emisión del periodo: ajuste energético cero; se necesita una emisión posterior para modificarlo.'}
   else if(!due){reason='Se conserva el ajuste: aún no pasaron siete días desde la emisión anterior.'}
   else if(comparison.persistent){
-    // Conservative attenuation toward zero, not an inferred physiological expenditure.
+    
     const target=comparison.persistent==='deficit'?Math.min(200,Math.max(0,-mean)):Math.max(-200,Math.min(0,-mean))
     correction=priorCorrection+clamp(target-priorCorrection,PROJECTION_CONFIG.correctionStep)
     reason='Dos intervalos discordantes: atenuación experimental del balance hacia cero, limitada a 25 kcal/día por revisión y 200 en total; no identifica la causa.'
   }
   const anchor=weeks[3].kg,targetDay=shiftDay(asOf,7)
-  // A retained parameter must never amplify a balance of the opposite sign.
+  
   const appliedCorrection=mean<0?Math.max(0,Math.min(correction,-mean)):mean>0?Math.min(0,Math.max(correction,-mean)):0
-  // Scenarios are observed weekly speeds plus the smoothed speed, not confidence bounds.
+  
   const speeds=[...slopes,slope],low=anchor+Math.min(...speeds)*7,high=anchor+Math.max(...speeds)*7
   const projected=anchor+slope*7
   let goalEstimate=null,goalReason='No hay una meta de pérdida de peso activa.'
@@ -71,6 +71,15 @@ export function makeProjection({weights,balance,asOf,timezone,goal=null,previous
     inputs:{weights:comparison.observed.map(p=>({id:p.id,weight_kg:p.kg,measured_at:new Date(p.time).toISOString()})),balance:inputBalance,calculatedAt:new Date(now).toISOString(),restartOn,goal,previousId:previous?.id??null,previousParameters:compatible&&previous?{version:previous.snapshot.version,slope:previous.snapshot.slope,correction:previous.snapshot.correction,asOf:previous.as_of,timezone,id:previous.id}:null,config:PROJECTION_CONFIG}}
 }
 
+
+
+export function maturedOutcome(weights,timezone,emittedMs,startDay,targetDay){
+  const observed=compareWeightTrend(weights.filter(w=>Date.parse(w?.measured_at)>emittedMs),{rows:[]},startDay,targetDay,timezone,Date.parse(dayRange(targetDay,timezone)[1])-1)
+  if(observed.issues.some(issue=>issue.includes('contradictorias')))return{status:'Pesajes posteriores contradictorios'}
+  if(observed.daily.length<3)return{status:'Datos posteriores insuficientes'}
+  return{status:'Evaluada',actual:median(observed.daily.map(p=>p.kg)),days:observed.daily.length}
+}
+
 export function evaluateProjections(history,weights,timezone,asOf){
   return history.filter(p=>p.timezone===timezone).map(row=>{
     const s=row.snapshot
@@ -79,11 +88,10 @@ export function evaluateProjections(history,weights,timezone,asOf){
     const emitted=Date.parse(row.created_at)
     if(!Number.isFinite(emitted))return{id:row.id,asOf:row.as_of,status:'Emisión sin fecha verificable'}
     if(![s.anchor,s.recentSlope,s.projected].every(Number.isFinite))return{id:row.id,asOf:row.as_of,status:'Pronóstico no válido para evaluar'}
-    const observed=compareWeightTrend(weights.filter(w=>Date.parse(w?.measured_at)>emitted),{rows:[]},shiftDay(row.as_of,1),s.targetDay,timezone,Date.parse(dayRange(s.targetDay,timezone)[1])-1)
-    if(observed.issues.some(issue=>issue.includes('contradictorias')))return{id:row.id,asOf:row.as_of,status:'Pesajes posteriores contradictorios'}
-    if(observed.daily.length<3)return{id:row.id,asOf:row.as_of,status:'Datos posteriores insuficientes'}
-    const actual=median(observed.daily.map(p=>p.kg)),constant=s.anchor,recent=s.anchor+s.recentSlope*7
-    return{id:row.id,asOf:row.as_of,status:'Evaluada',actual,forecast:s.projected,error:Math.abs(s.projected-actual),constantError:Math.abs(constant-actual),recentError:Math.abs(recent-actual),signedError:s.projected-actual,weightDays:observed.daily.length,
+    const outcome=maturedOutcome(weights,timezone,emitted,shiftDay(row.as_of,1),s.targetDay)
+    if(outcome.status!=='Evaluada')return{id:row.id,asOf:row.as_of,status:outcome.status}
+    const actual=outcome.actual,constant=s.anchor,recent=s.anchor+s.recentSlope*7
+    return{id:row.id,asOf:row.as_of,status:'Evaluada',actual,forecast:s.projected,error:Math.abs(s.projected-actual),constantError:Math.abs(constant-actual),recentError:Math.abs(recent-actual),signedError:s.projected-actual,weightDays:outcome.days,
       latestAnchorError:Number.isFinite(s.latestAnchorProjected)?Math.abs(s.latestAnchorProjected-actual):null,latestConstantError:Number.isFinite(s.latestWeight)?Math.abs(s.latestWeight-actual):null}
   })
 }

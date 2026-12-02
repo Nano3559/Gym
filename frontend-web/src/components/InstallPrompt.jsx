@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Download, Share, X } from 'lucide-react'
 import useInstallPrompt from '../hooks/useInstallPrompt'
 
-// Aviso para instalar la app. En Chromium usa el diálogo del navegador; en iOS
-// no hay API de instalación, así que se indica el camino manual.
+
+
 
 export default function InstallPrompt({ onNotify }) {
   const { canInstall, needsIosHint, installed, promptInstall } = useInstallPrompt()

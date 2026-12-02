@@ -67,12 +67,12 @@ export default function AdminReports() {
     refresh,
   } = useAdminReports()
 
-  // Auto-refresh on mount
+  
   useEffect(() => {
     refresh()
   }, [refresh])
 
-  // "ready" = hay datos reales cargados. Distingue de cargando / error / cero.
+  
   const ready = hasLoaded && !error
   const showInt = (value) => (ready && value != null ? fmtInt(value) : '—')
   const showMoney = (value) => (ready && value != null ? fmtMoney(value) : '—')
@@ -179,7 +179,7 @@ export default function AdminReports() {
         </div>
       </div>
 
-      {/* Filtros de fecha */}
+      {}
       <div className="rounded-2xl border border-line bg-surface p-5">
         <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted">
           <CalendarRange className="h-4 w-4 text-accent" /> Filtrar por período
@@ -220,7 +220,7 @@ export default function AdminReports() {
         </div>
       </div>
 
-      {/* Reporte de ingresos y pagos por método */}
+      {}
       <div className="rounded-2xl border border-line bg-surface p-6">
         <h3 className="flex items-center gap-2 font-display text-base font-semibold uppercase tracking-wide text-white">
           <Banknote className="h-4 w-4 text-accent" /> Ingresos y Pagos
@@ -250,7 +250,7 @@ export default function AdminReports() {
         </ul>
       </div>
 
-      {/* Ingresos desglosados */}
+      {}
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <div>
           <h4 className="font-semibold text-muted mb-2">Ingresos por Membresías</h4>
@@ -272,8 +272,8 @@ export default function AdminReports() {
           </p>
         </div>
 
-        {/* Resumen comercial: solo ingresos reales. Los egresos no se
-            consultan en Reportes y no deben mostrarse como cero ficticio. */}
+        {
+}
         <div>
           <h4 className="font-display text-base font-semibold uppercase tracking-wide text-white">
             Resumen comercial
@@ -298,9 +298,9 @@ export default function AdminReports() {
         </div>
       </div>
 
-      {/* Reservas de clases: no son asistencias efectivas. Las reservas
-          individuales están protegidas por RLS (cada cliente solo ve las
-          suyas), por lo que el panel no puede agregarlas sin fabricar datos. */}
+      {
+
+}
       <div className="rounded-2xl border border-line bg-surface p-6">
         <h3 className="flex items-center gap-2 font-display text-base font-semibold uppercase tracking-wide text-white">
           <Users className="h-4 w-4 text-accent" /> Reservas de clases
@@ -312,7 +312,7 @@ export default function AdminReports() {
         </p>
       </div>
 
-      {/* Estado de Clientes / Membresías */}
+      {}
       <div className="rounded-2xl border border-line bg-surface p-6">
         <h3 className="flex items-center gap-2 font-display text-base font-semibold uppercase tracking-wide text-white">
           <Users className="h-4 w-4 text-accent" /> Estado de Clientes / Membresías

@@ -1,29 +1,29 @@
 import 'package:flutter/material.dart';
 
-/// Paleta de colores de IronForge Gym.
-/// Colores aproximados extraídos de las capturas de la web (frontend-web).
-/// Si tienes el archivo tailwind.config.js del proyecto React, revisa los
-/// valores exactos ahí y ajústalos aquí para que coincidan al 100%.
+
+
+
+
 class AppColors {
   AppColors._();
 
-  // Fondos
+  
   static const Color background = Color(0xFF0A0A0A);
   static const Color surface = Color(0xFF141414);
   static const Color surfaceVariant = Color(0xFF1E1E1E);
   static const Color border = Color(0xFF2A2A2A);
 
-  // Acentos (marca)
-  static const Color primary = Color(0xFFFF5A1F); // naranja principal
+  
+  static const Color primary = Color(0xFFFF5A1F); 
   static const Color primaryDark = Color(0xFFE8480F);
-  static const Color accentLime = Color(0xFFCFFF04); // verde lima del badge
+  static const Color accentLime = Color(0xFFCFFF04); 
 
-  // Texto
+  
   static const Color textPrimary = Color(0xFFFFFFFF);
   static const Color textSecondary = Color(0xFFA0A0A0);
   static const Color textMuted = Color(0xFF6B6B6B);
 
-  // Estados (útiles para más adelante: membresías activa/por vencer/vencida)
+  
   static const Color success = Color(0xFF22C55E);
   static const Color warning = Color(0xFFFACC15);
   static const Color danger = Color(0xFFEF4444);

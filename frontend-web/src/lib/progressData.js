@@ -33,8 +33,8 @@ export function localDay(instant, timezone) {
   return `${field('year')}-${field('month')}-${field('day')}`
 }
 
-// Offset explícito evita interpretar la hora usando la zona del dispositivo.
-// Las horas inexistentes o ambiguas por cambio de horario se rechazan.
+
+
 export function zonedDateTimeToISO(value, timezone, now = Date.now()) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) throw new Error('Indica fecha y hora del pesaje.')
   const target = Date.parse(`${value}:00Z`)
@@ -42,7 +42,7 @@ export function zonedDateTimeToISO(value, timezone, now = Date.now()) {
   const formatter = new Intl.DateTimeFormat('sv-SE', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
   const render = date => formatter.format(date).replace(' ', 'T')
   const matches = []
-  // Zonas IANA actuales usan desplazamientos en múltiplos de 15 minutos.
+  
   for (let offset = -14 * 60; offset <= 14 * 60; offset += 15) {
     const candidate = target + offset * 60000
     if (render(candidate) === value) matches.push(candidate)

@@ -1,6 +1,6 @@
--- Módulo de recepción: catálogo POS, ventas y gastos operativos.
--- La cuenta de recepción puede vender y registrar gastos; solo admin mantiene
--- el catálogo y el inventario.
+
+
+
 
 create table if not exists public.pos_products (
   id uuid primary key default gen_random_uuid(),

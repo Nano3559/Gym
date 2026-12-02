@@ -51,8 +51,8 @@ class _QrPassScreenState extends State<QrPassScreen>
     }
   }
 
-  /// Construye el payload JSON que se codifica dentro del QR.
-  /// Incluye timestamp Unix para invalidar QRs viejos (> 5 min).
+  
+  
   String _buildQrPayload(UserProfile? profile) {
     if (profile == null) return '';
     final payload = {
@@ -140,7 +140,7 @@ class _QrPassScreenState extends State<QrPassScreen>
       padding: const EdgeInsets.all(24),
       child: Column(
         children: [
-          // ── Tarjeta del pase ──
+          
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
@@ -168,7 +168,7 @@ class _QrPassScreenState extends State<QrPassScreen>
             ),
             child: Column(
               children: [
-                // Header del pase
+                
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
                   child: Row(
@@ -203,7 +203,7 @@ class _QrPassScreenState extends State<QrPassScreen>
 
                 const SizedBox(height: 24),
 
-                // QR con efecto shimmer
+                
                 AnimatedBuilder(
                   animation: _shimmerAnimation,
                   builder: (context, child) {
@@ -254,7 +254,7 @@ class _QrPassScreenState extends State<QrPassScreen>
 
                 const SizedBox(height: 20),
 
-                // Datos del socio
+                
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
@@ -283,7 +283,7 @@ class _QrPassScreenState extends State<QrPassScreen>
 
                 const SizedBox(height: 16),
 
-                // Divider
+                
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Divider(
@@ -293,7 +293,7 @@ class _QrPassScreenState extends State<QrPassScreen>
                 ),
                 const SizedBox(height: 16),
 
-                // Info de membresía
+                
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
                   child: Row(
@@ -343,7 +343,7 @@ class _QrPassScreenState extends State<QrPassScreen>
 
           const SizedBox(height: 20),
 
-          // Aviso de validez del QR
+          
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
@@ -370,7 +370,7 @@ class _QrPassScreenState extends State<QrPassScreen>
 
           const SizedBox(height: 12),
 
-          // Botón regenerar
+          
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(

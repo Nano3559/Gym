@@ -11,7 +11,7 @@ function todayStr() {
   return `${d.getFullYear()}-${m}-${day}`
 }
 
-// Datos locales del Módulo 1 con la misma forma que devuelve el modo Supabase.
+
 const localClassesByDay = Object.fromEntries(
   Object.entries(weeklyClasses).map(([day, list]) => [
     day,
@@ -19,13 +19,13 @@ const localClassesByDay = Object.fromEntries(
   ])
 )
 
-/**
- * Devuelve las clases agrupadas por día.
- * - Con Supabase configurado: sesiones reales de la tabla `classes` con cupos
- *   calculados desde las reservas (columna reservas_count mantenida por triggers)
- *   y actualización en vivo vía Realtime.
- * - Sin Supabase: usa los datos estáticos del Módulo 1 (gymData.weeklyClasses).
- */
+
+
+
+
+
+
+
 export default function useClasses() {
   const [dbClasses, setDbClasses] = useState(null)
   const [loading, setLoading] = useState(isSupabaseConfigured)
@@ -51,12 +51,12 @@ export default function useClasses() {
 
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return undefined
-    // Carga inicial de clases desde Supabase (sincronización con sistema externo).
-    // oxlint-disable-next-line react/set-state-in-effect
+    
+    
     fetchClasses()
 
-    // Realtime: cuando cualquier usuario reserva o cancela, el trigger actualiza
-    // `reservas_count` en la fila de la clase y todos los clientes lo reciben.
+    
+    
     const channel = supabase
       .channel('clases-cupos')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'classes' }, () => {
@@ -89,7 +89,7 @@ export default function useClasses() {
     return result
   }, [dbClasses])
 
-  // Lista plana (modo Supabase) para buscar sesiones de la misma plantilla de clase.
+  
   const allSessions = useMemo(() => Object.values(classesByDay).flat(), [classesByDay])
 
   return { classesByDay, allSessions, loading, usingDatabase: Boolean(dbClasses), refresh: fetchClasses }

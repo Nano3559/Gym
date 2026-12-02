@@ -61,7 +61,7 @@ export function calculatePeriodBalance(data,start,end,timezone,now=Date.now()) {
     const compatible=latest?.method_version===ENERGY_VERSION&&latest?.snapshot?.version===ENERGY_VERSION
     const inputs={day,timezone,profile:data.profile,birthDate:data.birthDate,weight:weights[0],sessions,annotations:data.annotations||[],
       factor:compatible?latest.snapshot.inputs?.factor:null,activityComplete:status?.activity_complete===true}
-    // El total guardado no es una fuente autoritativa: recalcular desde los registros actuales.
+    
     const energy=compatible?estimateEnergy({...inputs,now}):null
     if(energy?.total==null&&compatible)issues.push(...(energy?.issues||['Gasto no disponible.']))
     const eligible=closed&&status?.meals_complete===true&&status?.activity_complete===true&&intake.total!=null&&energy?.total!=null&&energy.complete

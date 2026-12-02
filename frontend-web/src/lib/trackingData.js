@@ -33,7 +33,7 @@ export function mealTotals(rows) {
     .reduce((totals, row) => Object.fromEntries(NUTRIENTS.map(key => [key, Math.round((totals[key] + Number(row[key] || 0)) * 100) / 100])), Object.fromEntries(NUTRIENTS.map(key => [key, 0])))
 }
 
-// Reloj independiente de React: contabiliza transiciones, no ticks de temporizador.
+
 export function createSessionClock(now = Date.now) {
   let last = now(), mode = 'preparation', totals = { active: 0, rest: 0, preparation: 0, paused: 0 }
   const flush = () => { const current = now(); if (mode) totals[mode] += Math.max(0, current - last); last = current }

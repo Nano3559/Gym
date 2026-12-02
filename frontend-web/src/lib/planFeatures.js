@@ -24,8 +24,8 @@ export const DEFAULT_FEATURES = {
   ],
 }
 
-// Devuelve los beneficios de un plan. Usa las características del objeto si
-// existen; en caso contrario aplica el fallback por defecto según el código.
+
+
 export function getPlanFeatures(plan) {
   if (Array.isArray(plan?.features) && plan.features.length) return plan.features
   const code = plan?.id || plan?.code || String(plan?.name || '').toLowerCase()

@@ -29,7 +29,7 @@ export default function VisionModal({ open, onClose }) {
     return () => URL.revokeObjectURL(preview)
   }, [preview])
 
-  // Libera cámara y peticiones en vuelo al desmontar el modal.
+  
   useEffect(() => () => {
     abortRef.current?.abort()
     stop()
@@ -71,7 +71,7 @@ export default function VisionModal({ open, onClose }) {
     setCameraActive(false)
   }
 
-  // Captura UNA sola imagen y la optimiza antes de cualquier análisis.
+  
   const capturePhoto = async () => {
     const video = videoRef.current
     if (!video?.videoWidth || !video.videoHeight) {
@@ -95,7 +95,7 @@ export default function VisionModal({ open, onClose }) {
     setError('')
     closeCamera()
 
-    // El análisis arranca solo con la foto ya capturada, nunca por frame.
+    
     void handleAnalyzeFile(analysisFile)
   }
 
@@ -228,7 +228,7 @@ export default function VisionModal({ open, onClose }) {
         )}
         {!geminiReady && (
           <p className="rounded-xl border border-volt/30 bg-volt/5 px-4 py-3 text-sm text-volt">
-            Falta configurar VITE_GEMINI_API_KEY en frontend-web/.env.local para activar el análisis.
+            El análisis no está disponible: falta configurar Supabase en este entorno.
           </p>
         )}
         {loading && (

@@ -106,7 +106,7 @@ export class BaseAnalyzer {
         this.onLostTracking()
         this.postureState = POSTURE_STATES.IDLE
       } else {
-        // Missing frames cannot satisfy minimum movement/phase durations.
+        
         const gap = Math.max(0, timestamp - this.trackingLostAt)
         for (const key of ['cycleStart', 'topSince', 'phaseSince', 'startedAt', 'extremeAt']) {
           if (typeof this[key] === 'number') this[key] += gap
@@ -143,8 +143,8 @@ export class BaseAnalyzer {
         : leftVisible && !rightVisible ? 'left'
           : this.getAverageVisibility(landmarks, right) > this.getAverageVisibility(landmarks, left) ? 'right' : 'left'
     }
-    // Keep one side for the cycle; an occlusion uses tracking grace instead
-    // of splicing a different arm/leg into an ongoing movement.
+    
+    
     return forSide(this.activeSide)
   }
 

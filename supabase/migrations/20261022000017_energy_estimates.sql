@@ -27,7 +27,7 @@ create policy energy_estimate_own on public.daily_energy_estimates for select to
 create policy energy_estimate_insert on public.daily_energy_estimates for insert to authenticated with check(user_id=auth.uid());
 revoke all on public.daily_energy_estimates from anon,authenticated;
 grant select,insert on public.daily_energy_estimates to authenticated;
--- Instantáneas inmutables de estimaciones del cliente; no son resultados certificados del servidor.
+
 create function public.validate_energy_snapshot() returns trigger language plpgsql set search_path='' as $$
 begin
   if not exists(select 1 from pg_catalog.pg_timezone_names where name=new.timezone) then raise exception 'Zona horaria no válida'; end if;

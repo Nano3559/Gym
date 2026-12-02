@@ -1,5 +1,5 @@
--- Operación diaria: caja, asistencia, historial financiero, pausas, staff,
--- planes promocionales y configuración global.
+
+
 
 create or replace function public.current_gym_role()
 returns text

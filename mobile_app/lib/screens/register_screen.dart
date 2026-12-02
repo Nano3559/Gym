@@ -113,7 +113,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           );
           Navigator.of(context).pop(true);
         } else {
-          // Si Supabase requiere confirmación por email
+          
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               backgroundColor: AppColors.warning,
@@ -236,7 +236,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 24),
 
-                // Nombres y Apellidos
+                
                 Row(
                   children: [
                     Expanded(
@@ -272,7 +272,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Cédula de Identidad (CI) y Teléfono
+                
                 Row(
                   children: [
                     Expanded(
@@ -310,7 +310,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Correo Electrónico
+                
                 _label('Correo Electrónico'),
                 TextFormField(
                   controller: _emailController,
@@ -325,7 +325,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Fecha de Nacimiento
+                
                 _label('Fecha de Nacimiento'),
                 InkWell(
                   onTap: _selectFechaNacimiento,
@@ -360,7 +360,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Dirección
+                
                 _label('Dirección', required: false),
                 TextFormField(
                   controller: _direccionController,
@@ -369,7 +369,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Contacto de Emergencia
+                
                 _label('Contacto de Emergencia'),
                 TextFormField(
                   controller: _emergenciaController,
@@ -379,7 +379,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Contraseña
+                
                 _label('Contraseña'),
                 TextFormField(
                   controller: _passwordController,
@@ -404,7 +404,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Confirmar Contraseña
+                
                 _label('Confirmar Contraseña'),
                 TextFormField(
                   controller: _confirmPasswordController,
@@ -429,7 +429,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 28),
 
-                // Botón de Registro
+                
                 ElevatedButton(
                   onPressed: _isLoading ? null : _handleRegister,
                   style: ElevatedButton.styleFrom(

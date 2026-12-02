@@ -30,10 +30,10 @@ const METODOS = [
 
 const EXPIRACION_SEGUNDOS = 5 * 60
 
-// ---------------------------------------------------------------------------
-// QR SVG estilizado: genera una matriz determinística (pseudo-QR) a partir del
-// payload para no depender de la librería qrcode.react.
-// ---------------------------------------------------------------------------
+
+
+
+
 function PayloadQR({ value, size = 176 }) {
   const matrix = useMemo(() => {
     let seed = 0
@@ -91,9 +91,9 @@ function Spinner() {
   return <Loader2 className="h-5 w-5 animate-spin" />
 }
 
-// ---------------------------------------------------------------------------
-// Utilidades de formato y validación de tarjeta.
-// ---------------------------------------------------------------------------
+
+
+
 function formatCardNumber(value) {
   const digits = value.replace(/\D/g, '').slice(0, 16)
   return digits.replace(/(.{4})/g, '$1 ').trim()
@@ -113,9 +113,9 @@ function isValidExpiry(value) {
   return /^\d{2}\/\d{2}$/.test(value)
 }
 
-// ---------------------------------------------------------------------------
-// Vista previa animada de la tarjeta.
-// ---------------------------------------------------------------------------
+
+
+
 function CardPreview({ number, name, expiry }) {
   const displayNumber = number || '•••• •••• •••• ••••'
   return (
@@ -147,9 +147,9 @@ function CardPreview({ number, name, expiry }) {
   )
 }
 
-// ---------------------------------------------------------------------------
-// Input etiquetado reutilizable para el formulario de tarjeta.
-// ---------------------------------------------------------------------------
+
+
+
 function CardField({ label, ...props }) {
   return (
     <label className="block">
@@ -176,15 +176,15 @@ export default function PaymentModal({ isOpen, onClose, plan, user, onSuccess })
   const status = mvi.status
   const processing = status === PAYMENT_STATUS.PROCESSING
 
-  // Inicia el flujo cuando se abre el modal con un plan seleccionado.
+  
   useEffect(() => {
     if (isOpen && plan && status === PAYMENT_STATUS.IDLE) {
       mvi.initPayment(user, plan)
     }
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [isOpen, plan])
 
-  // Genera el QR y el registro pendiente al entrar a GENERATING_QR.
+  
   useEffect(() => {
     if (status !== PAYMENT_STATUS.GENERATING_QR) return undefined
     let cancelado = false
@@ -212,10 +212,10 @@ export default function PaymentModal({ isOpen, onClose, plan, user, onSuccess })
     return () => {
       cancelado = true
     }
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [status])
 
-  // Cuenta regresiva de expiración mientras se espera el pago.
+  
   useEffect(() => {
     if (status !== PAYMENT_STATUS.AWAITING_PAYMENT) return undefined
     setSegundosRestantes(EXPIRACION_SEGUNDOS)
@@ -230,13 +230,13 @@ export default function PaymentModal({ isOpen, onClose, plan, user, onSuccess })
       })
     }, 1000)
     return () => clearInterval(timer)
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [status])
 
   const mm = Math.floor(segundosRestantes / 60)
   const ss = String(segundosRestantes % 60).padStart(2, '0')
 
-  // Simula el pago: entra a PROCESSING y confirma vía RPC.
+  
   const handleSimular = useCallback(async () => {
     if (status !== PAYMENT_STATUS.AWAITING_PAYMENT) return
     mvi.simulatePaymentSuccess()
@@ -253,7 +253,7 @@ export default function PaymentModal({ isOpen, onClose, plan, user, onSuccess })
     } else {
       mvi.setError(message)
     }
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [status, metodo, user, plan])
 
   const handleRetry = () => {
@@ -295,7 +295,7 @@ export default function PaymentModal({ isOpen, onClose, plan, user, onSuccess })
 
       {status === PAYMENT_STATUS.AWAITING_PAYMENT && (
         <div className="space-y-5">
-          {/* Método de pago */}
+          {}
           <div>
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
               Método de pago
@@ -319,7 +319,7 @@ export default function PaymentModal({ isOpen, onClose, plan, user, onSuccess })
             </div>
           </div>
 
-          {/* Resumen del cobro */}
+          {}
           <div className="rounded-xl border border-line bg-card-2 px-5 py-4">
             <div className="flex items-center justify-between">
               <p className="font-display text-lg font-semibold uppercase text-white">{plan?.name}</p>
@@ -417,7 +417,7 @@ export default function PaymentModal({ isOpen, onClose, plan, user, onSuccess })
             </div>
           )}
 
-          {/* Botón de prueba universitaria */}
+          {}
           <button
             type="button"
             onClick={handleSimular}

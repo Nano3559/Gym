@@ -9,9 +9,9 @@ const here = dirname(fileURLToPath(import.meta.url))
 const WASM_FILES = join(here, 'node_modules', '@mediapipe', 'tasks-vision', 'wasm')
 const WASM_MIME = { '.wasm': 'application/wasm', '.js': 'text/javascript' }
 
-// MediaPipe necesita sus binarios .wasm/.js en runtime. En desarrollo los
-// servimos desde node_modules y en build los copiamos a dist/mediapipe/wasm,
-// así el proyecto no depende de un CDN externo ni versiona binarios en git.
+
+
+
 function mediapipeWasm() {
   const copyToDist = {
     name: 'mediapipe-wasm-copy',
@@ -41,7 +41,7 @@ function mediapipeWasm() {
   return [devServer, copyToDist]
 }
 
-// https://vite.dev/config/
+
 export default defineConfig({
   plugins: [react(), tailwindcss(), mediapipeWasm()],
 })

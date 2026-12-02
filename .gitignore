@@ -10,10 +10,6 @@ dist-ssr/
 .env.local
 .env.*.local
 
-# EjecuciÃ³n local de Grafana (binario y estado)
-grafana/.runtime/
-grafana/*.pid
-
 # Logs
 logs/
 *.log
@@ -48,3 +44,7 @@ mobile_app/.flutter-plugins-dependencies
 *.njsproj
 *.sln
 *.suo
+
+# Ejecución local de Grafana (binario y estado)
+grafana/.runtime/
+grafana/*.pid

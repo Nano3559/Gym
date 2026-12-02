@@ -1,9 +1,9 @@
--- Sprint 6 nuevo: periodo explícito y reinicio sin borrar pronósticos. Requiere hasta 21.
+
 begin;
 alter table public.progress_profiles add column projection_restart_on date;
 alter table public.progress_projections drop constraint progress_projections_method_version_check;
 alter table public.progress_projections add constraint progress_projections_method_version_check check(method_version in ('observed-weekly-v1','observed-weekly-v2'));
--- El inicio de periodo solo se cambia mediante la RPC, no desde un perfil obsoleto.
+
 revoke update on public.progress_profiles from authenticated;
 grant update(user_id,height_cm,activity_level,formula_sex,timezone,estimates_paused) on public.progress_profiles to authenticated;
 create function public.restart_progress_projection() returns date

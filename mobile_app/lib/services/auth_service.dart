@@ -4,16 +4,16 @@ import '../models/user_profile.dart';
 class AuthService {
   static final SupabaseClient _client = Supabase.instance.client;
 
-  /// Usuario autenticado actual de Supabase Auth
+  
   static User? get currentUser => _client.auth.currentUser;
 
-  /// Indica si hay una sesión activa
+  
   static bool get isAuthenticated => _client.auth.currentUser != null;
 
-  /// Stream para escuchar cambios en el estado de autenticación
+  
   static Stream<AuthState> get authStateChanges => _client.auth.onAuthStateChange;
 
-  /// Inicia sesión con correo y contraseña
+  
   static Future<AuthResponse> signIn({
     required String email,
     required String password,
@@ -25,7 +25,7 @@ class AuthService {
     return response;
   }
 
-  /// Registra un nuevo socio con todos sus datos de perfil
+  
   static Future<AuthResponse> signUp({
     required String email,
     required String password,
@@ -56,12 +56,12 @@ class AuthService {
     return response;
   }
 
-  /// Cierra la sesión activa
+  
   static Future<void> signOut() async {
     await _client.auth.signOut();
   }
 
-  /// Obtiene los datos del perfil y la membresía del socio actual
+  
   static Future<UserProfile?> getProfile() async {
     final user = currentUser;
     if (user == null) return null;
@@ -75,7 +75,7 @@ class AuthService {
 
       if (profileData == null) return null;
 
-      // Consultar membresía activa si existe
+      
       Map<String, dynamic>? membershipData;
       try {
         final memRes = await _client
@@ -87,7 +87,7 @@ class AuthService {
             .maybeSingle();
         membershipData = memRes;
       } catch (_) {
-        // En caso de que aún no tenga membresía en la tabla
+        
       }
 
       return UserProfile.fromMap(

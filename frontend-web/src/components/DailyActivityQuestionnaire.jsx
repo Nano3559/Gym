@@ -4,7 +4,7 @@ const control='min-h-12 w-full rounded-xl border border-line bg-card px-3'
 export default function DailyActivityQuestionnaire({onApply,disabled=false}){
   const [answers,setAnswers]=useState({posture:'',walking:''})
   let result=null
-  try{result=assessDailyActivity(answers)}catch{/* Todavía falta responder. */}
+  try{result=assessDailyActivity(answers)}catch{}
   return <fieldset disabled={disabled} className="space-y-3 rounded-xl border border-line p-4">
     <legend className="px-2 font-bold">¿Cómo es tu actividad diaria normal?</legend>
     <p className="text-sm text-muted">Piensa en trabajo, estudio, tareas y desplazamientos. No incluyas gimnasio, deportes ni entrenamientos: se registran por separado.</p>

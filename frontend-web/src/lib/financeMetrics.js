@@ -1,10 +1,10 @@
-// Lógica pura del módulo de Finanzas.
-//
-// No depende de React ni de Supabase. Trabaja con los campos reales que
-// devuelven las tablas `payments`, `pos_sales` y `operating_expenses`.
-//
-// Los importes se normalizan a centavos (enteros) para evitar errores de coma
-// flotante al sumar. No se modifican los valores almacenados en la base.
+
+
+
+
+
+
+
 
 export const PAYMENT_METHODS = [
   { key: 'efectivo', label: 'Efectivo' },
@@ -37,7 +37,7 @@ export const FINANCE_CSV_HEADER = [
   'Identificador',
 ]
 
-// Bolivia no aplica horario de verano: UTC-4 todo el año.
+
 export const GYM_UTC_OFFSET = '-04:00'
 const GYM_OFFSET_MS = -4 * 60 * 60 * 1000
 const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/
@@ -66,7 +66,7 @@ export function formatCsvAmount(cents) {
   return Number.isFinite(cents) ? (cents / 100).toFixed(2) : ''
 }
 
-// Fecha local del gimnasio (YYYY-MM-DD) a partir de un timestamp.
+
 export function dateKey(value) {
   if (value == null || value === '') return ''
   if (typeof value === 'string' && DATE_KEY_RE.test(value)) return value
@@ -89,7 +89,7 @@ export function addDays(dateString, days) {
   return date.toISOString().slice(0, 10)
 }
 
-// Período del mes calendario actual en fecha local del gimnasio.
+
 export function currentMonthBounds(now = new Date()) {
   const today = dateKey(now)
   if (!today) return { from: '', to: '' }
@@ -100,7 +100,7 @@ export function currentMonthBounds(now = new Date()) {
   return { from, to: addDays(`${nextYear}-${nextMonth}-01`, -1) }
 }
 
-// Límites ISO para consultar Supabase con el rango local inclusivo.
+
 export function periodQueryBounds(from, to) {
   if (!DATE_KEY_RE.test(from || '') || !DATE_KEY_RE.test(to || '') || from > to) {
     return null
@@ -204,9 +204,9 @@ function movementTime(value) {
   return Number.isNaN(time) ? 0 : time
 }
 
-// Normaliza, deduplica por identificador fiable y ordena de más reciente a
-// más antiguo. Nunca deduplica por monto/fecha: dos movimientos legítimos con
-// el mismo importe y fecha deben conservarse.
+
+
+
 export function buildMovements({ payments = [], posSales = [], expenses = [] } = {}) {
   const normalized = [
     ...(payments || []).map(normalizePayment),
@@ -284,10 +284,10 @@ export function buildFinanceCsvRows(movements = []) {
   ]
 }
 
-// Decide el origen de datos sin mezclar modos:
-// - Sin Supabase configurado: modo local explícito.
-// - Con Supabase y sin sesión: no se leen datos locales.
-// - Con Supabase y sesión: datos remotos.
+
+
+
+
 export function resolveFinanceMode({ configured, hasSession }) {
   if (!configured) return 'local'
   return hasSession ? 'remote' : 'auth-required'

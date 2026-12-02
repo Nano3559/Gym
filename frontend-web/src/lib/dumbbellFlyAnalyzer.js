@@ -2,7 +2,7 @@ import { AngleRepAnalyzer } from './AngleRepAnalyzer.js'
 import { angleAt } from './geometry.js'
 
 export const DUMBBELL_FLY_CONFIG = {
-  // Angle BETWEEN the two upper arms, not the angle inside either elbow.
+  
   upThreshold: 50,
   downThreshold: 140,
   hysteresis: 5,
@@ -32,7 +32,7 @@ export class DumbbellFlyAnalyzer extends AngleRepAnalyzer {
     if (!leftLength || !rightLength || !width) return null
     const leftOut = -(left.x * shoulders.x + left.y * shoulders.y) / (leftLength * width)
     const rightOut = (right.x * shoulders.x + right.y * shoulders.y) / (rightLength * width)
-    // Require BOTH arms to open. One moving arm must not complete a fly.
+    
     this.armsOpen = leftOut >= this.config.minOutwardProjection && rightOut >= this.config.minOutwardProjection
     this.armsClosed = Math.abs(leftOut) <= this.config.maxClosedProjection && Math.abs(rightOut) <= this.config.maxClosedProjection
     return angleAt(left, { x: 0, y: 0 }, right)

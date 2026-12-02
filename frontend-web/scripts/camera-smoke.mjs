@@ -155,14 +155,14 @@ try {
     `(async () => {
       const shot = [...document.querySelectorAll('button')].find((b) => /Capturar foto/i.test(b.textContent));
       if (!shot) return { error: 'boton Capturar foto no encontrado' };
-      const before = performance.getEntriesByType('resource').filter((e) => /generativelanguage/.test(e.name)).length;
+      const before = performance.getEntriesByType('resource').filter((e) => /gemini-analyze|generativelanguage/.test(e.name)).length;
       shot.click();
       await new Promise((r) => setTimeout(r, 1500));
       const dialog = document.querySelector('[role="dialog"]');
       const text = dialog ? dialog.innerText : '';
       const img = dialog?.querySelector('img');
       await new Promise((r) => setTimeout(r, 2500));
-      const after = performance.getEntriesByType('resource').filter((e) => /generativelanguage/.test(e.name)).length;
+      const after = performance.getEntriesByType('resource').filter((e) => /gemini-analyze|generativelanguage/.test(e.name)).length;
       return {
         hasPreview: Boolean(img),
         previewWidth: img ? img.naturalWidth : 0,

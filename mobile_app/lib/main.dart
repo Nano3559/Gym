@@ -14,7 +14,7 @@ import 'screens/login_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Carga las variables desde el archivo .env (ver instrucciones abajo)
+  
   await dotenv.load(fileName: '.env');
 
   await Supabase.initialize(
@@ -39,8 +39,8 @@ class IronForgeApp extends StatelessWidget {
   }
 }
 
-/// Contenedor con la barra de navegación inferior que cambia
-/// entre Home, Planes y Horarios.
+
+
 class RootShell extends StatefulWidget {
   const RootShell({super.key});
 
@@ -56,7 +56,7 @@ class _RootShellState extends State<RootShell> {
   }
 
   Future<void> _abrirPaseQR() async {
-    // Si no está autenticado, redirige a login
+    
     if (!AuthService.isAuthenticated) {
       final loggedIn = await Navigator.of(context).push<bool>(
         MaterialPageRoute(builder: (_) => const LoginScreen()),

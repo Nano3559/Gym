@@ -1,4 +1,4 @@
--- Hito 4 / sprint 2. Requiere migración 15. No convierte análisis antiguos en consumo confirmado.
+
 begin;
 alter table public.meal_logs
   add column consumed_at timestamptz,
@@ -44,7 +44,7 @@ for each row execute function public.validate_meal_tracking();
 create policy meal_update_own on public.meal_logs for update to authenticated
 using(user_id=auth.uid()) with check(user_id=auth.uid());
 grant update on public.meal_logs to authenticated;
--- Anular conserva la entrada y evita sumar correcciones como una segunda comida.
+
 
 alter table public.routine_sessions
   add column operation_id uuid,
@@ -106,7 +106,7 @@ begin
 end $$;
 create trigger tracking_day_validation before insert or update on public.daily_tracking_status
 for each row execute function public.validate_tracking_day();
--- Cualquier cambio del diario invalida la confirmación de completitud del día afectado.
+
 create function public.invalidate_tracking_completeness() returns trigger language plpgsql set search_path = '' as $$
 begin
   if tg_table_name = 'meal_logs' then

@@ -1,4 +1,4 @@
--- Prueba transaccional; ejecutar en base de pruebas con migraciones 1–16 aplicadas.
+
 begin;
 insert into auth.users(id,email) values('11000000-0000-4000-8000-000000000001','diary-a@example.invalid'),('11000000-0000-4000-8000-000000000002','diary-b@example.invalid');
 set local role authenticated;

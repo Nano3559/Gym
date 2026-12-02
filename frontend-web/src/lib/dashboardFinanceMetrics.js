@@ -1,13 +1,13 @@
-// Lógica pura de los indicadores financieros del Dashboard.
-//
-// No depende de React ni de Supabase. Reutiliza las reglas ya probadas del
-// módulo de Finanzas (`financeMetrics.js`) y solo añade lo necesario para
-// comparar el mes actual con el anterior:
-//
-// - `previousMonthBounds` calcula el mes anterior con la zona del gimnasio.
-// - `summarizeFinancePeriod` normaliza, deduplica, filtra y suma un período.
-// - `buildDashboardFinanceSnapshot` devuelve centavos y montos, usando `null`
-//   cuando no existe un resultado válido (nunca convierte un error en cero).
+
+
+
+
+
+
+
+
+
+
 
 import {
   addDays,
@@ -18,8 +18,8 @@ import {
   summarizeMovements,
 } from './financeMetrics.js'
 
-// Rango inclusivo (YYYY-MM-DD) del mes anterior al indicado por `now`.
-// `currentMonthBounds` ya aplica la zona fija de Bolivia (-04:00).
+
+
 export function previousMonthBounds(now = new Date()) {
   const current = currentMonthBounds(now)
   if (!current.from) return { from: '', to: '' }
@@ -29,8 +29,8 @@ export function previousMonthBounds(now = new Date()) {
   return { from: `${year}-${month}-01`, to: lastDay }
 }
 
-// Resumen de un período con los mismos criterios que la pantalla de Finanzas:
-// pagos completados + ventas POS como ingresos, egresos separados y neto.
+
+
 export function summarizeFinancePeriod({
   payments = [],
   posSales = [],
@@ -67,9 +67,9 @@ function amountOrNull(summary, key) {
   return cents == null ? null : centsToAmount(cents)
 }
 
-// Instantánea para el contrato del Dashboard. Si falta un período (error o
-// consulta fallida), sus valores quedan en `null`; un período válido sin
-// movimientos produce ceros reales.
+
+
+
 export function buildDashboardFinanceSnapshot({ current = null, previous = null } = {}) {
   return {
     currentIncomeCents: centsOrNull(current, 'incomeCents'),

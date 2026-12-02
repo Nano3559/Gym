@@ -50,7 +50,7 @@ export function AuthProvider({ children }) {
         setProfile(null)
         profileCache.current.clear()
       } else if (sessionUser) {
-        // El perfil se recarga al iniciar sesión o al registrarse.
+        
         profileCache.current.delete(sessionUser.id)
         fetchProfile(sessionUser.id, sessionUser.email).then((p) => {
           if (mounted) setProfile(p)
@@ -81,16 +81,16 @@ export function AuthProvider({ children }) {
     return { ok: true }
   }, [])
 
-  /**
-   * Registro con Supabase Auth + creación del perfil en la tabla profiles.
-   * formData usa las claves del formulario del Módulo 1 (RegisterModal).
-   */
+  
+
+
+
   const signUp = useCallback(async (formData) => {
     if (!isSupabaseConfigured || !supabase) {
       return { ok: false, message: 'Supabase no está configurado en este entorno.' }
     }
 
-    // Resuelve el plan seleccionado (código del Módulo 1 -> id en la tabla plans).
+    
     let planId = null
     if (formData.plan) {
       try {
@@ -130,12 +130,12 @@ export function AuthProvider({ children }) {
     }
 
     if (!data.user) {
-      // Supabase oculta si el correo ya existía cuando hay confirmación activada.
+      
       return { ok: true, needsConfirmation: true }
     }
 
-    // Asegura el perfil con todos los datos del formulario (el trigger de BD
-    // ya crea una fila base desde user_metadata; aquí se completa/actualiza).
+    
+    
     let photoPath = null
     if (formData.foto && data.session) {
       const photoBlob = await (await fetch(formData.foto)).blob()
@@ -195,7 +195,7 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
-// oxlint-disable-next-line react/only-export-components -- hook del contexto de autenticación
+
 export function useAuth() {
   const ctx = useContext(AuthContext)
   if (!ctx) throw new Error('useAuth debe usarse dentro de <AuthProvider>')

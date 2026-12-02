@@ -6,7 +6,7 @@ const statusStyle = {
   Cancelada: 'bg-red-500/15 text-red-400',
 }
 
-// Módulo 2: formatea la fecha en que se creó la reserva.
+
 function formatCreatedAt(iso) {
   if (!iso) return null
   const d = new Date(iso)

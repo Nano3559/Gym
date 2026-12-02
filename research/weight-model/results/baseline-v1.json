@@ -1,0 +1,3940 @@
+{
+ "version": "baseline-v1",
+ "seed": 20261126,
+ "users": 1500,
+ "days": 196,
+ "startDate": "2026-01-05",
+ "horizons": [
+  7,
+  28
+ ],
+ "methods": [
+  "constant-anchor",
+  "constant-last",
+  "observed-weekly-v2",
+  "balance-7700",
+  "oracle"
+ ],
+ "origins": {
+  "first": 27,
+  "stepDays": 7
+ },
+ "constants": {
+  "total": 50,
+  "unverified": 50,
+  "unverifiedLiterature": [
+   "rhoF",
+   "rhoL",
+   "gammaF",
+   "gammaL",
+   "etaF",
+   "etaL",
+   "betaTEF",
+   "betaAT",
+   "tauAT",
+   "deltaRef",
+   "forbesC",
+   "mifflinWithin",
+   "mifflinBand",
+   "rmrSigma"
+  ]
+ },
+ "scenarios": {
+  "baja": {
+   "label": "Participación baja",
+   "mix": {
+    "constante": 0.08,
+    "regular": 0.32,
+    "esporadico": 0.6
+   },
+   "simulator": {
+    "users": 1500,
+    "weighedDayFraction": 0.2543639455782313,
+    "mealsCompleteDayFraction": 0.3006496598639456,
+    "eligibleDayFraction": 0.26029931972789117,
+    "appExpenditureRelativeError": {
+     "mean": 0.031710892170365795,
+     "sd": 0.12214176962227238
+    },
+    "loggedIntakeRelativeError": {
+     "mean": -0.14722891344755393,
+     "sd": 0.15886220060449271
+    },
+    "scaleMinusTrueWeightRelative": {
+     "mean": 0.0006242622925913005,
+     "sd": 0.009218067806057538
+    },
+    "byGoal": {
+     "gain": {
+      "users": 208,
+      "meanChangeKg": 1.9032637658902547,
+      "sdChangeKg": 1.1180854476335735,
+      "meanAbsWeeklyChangeKg": 0.14400024370736225
+     },
+     "lose": {
+      "users": 900,
+      "meanChangeKg": -3.789726577927652,
+      "sdChangeKg": 1.8957648267033256,
+      "meanAbsWeeklyChangeKg": 0.18670075530939767
+     },
+     "maintain": {
+      "users": 392,
+      "meanChangeKg": 0.03035797259486376,
+      "sdChangeKg": 0.7039214606529706,
+      "meanAbsWeeklyChangeKg": 0.12315112495465855
+     }
+    },
+    "byArchetype": {
+     "constante": {
+      "users": 114,
+      "weighedDayFraction": 0.7060508413891873,
+      "eligibleDayFraction": 0.76812567132116
+     },
+     "esporadico": {
+      "users": 910,
+      "weighedDayFraction": 0.13782238169993272,
+      "eligibleDayFraction": 0.11461089930477686
+     },
+     "regular": {
+      "users": 476,
+      "weighedDayFraction": 0.3689868804664723,
+      "eligibleDayFraction": 0.41719902246612933
+     }
+    }
+   },
+   "v2NotReadyReasons": {
+    "En FECHA a FECHA hay N de N días energéticos evaluables.": 60252,
+    "En FECHA a FECHA faltan pesajes: se requieren N días distintos en cada mitad de N días (hay N y N).": 51563,
+    "Falta un pesaje de los últimos N días del periodo.": 19952,
+    "Los cambios semanales superan el límite inicial de N kg por semana para esta proyección.": 3607
+   },
+   "horizons": {
+    "7": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 9809,
+       "emissionRate": 0.3113968253968254,
+       "evaluable": 5583,
+       "vsObserved": {
+        "n": 5583,
+        "mae": 0.5149471610245389,
+        "rmse": 0.6605761330173013,
+        "bias": 0.062484327422532425,
+        "medianAe": 0.4000000000000057,
+        "p90Ae": 1.0999999999999943
+       },
+       "vsTruth": {
+        "n": 9809,
+        "mae": 0.3945294603274666,
+        "rmse": 0.5053415255685585,
+        "bias": 0.037278659201333796,
+        "medianAe": 0.321166207490009,
+        "p90Ae": 0.8302769014443925
+       }
+      },
+      "constant-last": {
+       "emitted": 15782,
+       "emissionRate": 0.501015873015873,
+       "evaluable": 7733,
+       "vsObserved": {
+        "n": 7733,
+        "mae": 0.6507435665330389,
+        "rmse": 0.8337786645763089,
+        "bias": 0.20678908573645433,
+        "medianAe": 0.5,
+        "p90Ae": 1.3500000000000014
+       },
+       "vsTruth": {
+        "n": 15782,
+        "mae": 0.5739814553585741,
+        "rmse": 0.7372176685514982,
+        "bias": 0.13559581675387758,
+        "medianAe": 0.46988335953371774,
+        "p90Ae": 1.1974566062054919
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 137,
+       "emissionRate": 0.004349206349206349,
+       "evaluable": 124,
+       "vsObserved": {
+        "n": 124,
+        "mae": 0.4860491935483876,
+        "rmse": 0.6084400818035917,
+        "bias": 0.05058790322580668,
+        "medianAe": 0.40000000000000213,
+        "p90Ae": 0.9000000000000057
+       },
+       "vsTruth": {
+        "n": 137,
+        "mae": 0.35028121354843506,
+        "rmse": 0.44720416843305955,
+        "bias": -0.021372287942466674,
+        "medianAe": 0.28014479205030796,
+        "p90Ae": 0.7336522655615028
+       }
+      },
+      "balance-7700": {
+       "emitted": 4725,
+       "emissionRate": 0.15,
+       "evaluable": 3402,
+       "vsObserved": {
+        "n": 3402,
+        "mae": 0.648959038819088,
+        "rmse": 0.8176257469164993,
+        "bias": -0.39005263468504836,
+        "medianAe": 0.5418122786304558,
+        "p90Ae": 1.3486531986531958
+       },
+       "vsTruth": {
+        "n": 4725,
+        "mae": 0.5526308986918448,
+        "rmse": 0.6911020588037857,
+        "bias": -0.3873324643017483,
+        "medianAe": 0.46803020047155997,
+        "p90Ae": 1.1318020044779047
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 9664,
+       "vsObserved": {
+        "n": 9664,
+        "mae": 0.37264429132031557,
+        "rmse": 0.4813361317230303,
+        "bias": 0.03520939938846305,
+        "medianAe": 0.29950758837522784,
+        "p90Ae": 0.7928184118543555
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 5583,
+      "users": 991,
+      "methods": {
+       "constant-anchor": {
+        "n": 5583,
+        "vsObserved": {
+         "n": 5583,
+         "mae": 0.5149471610245389,
+         "rmse": 0.6605761330173013,
+         "bias": 0.062484327422532425,
+         "medianAe": 0.4000000000000057,
+         "p90Ae": 1.0999999999999943
+        }
+       },
+       "constant-last": {
+        "n": 5583,
+        "vsObserved": {
+         "n": 5583,
+         "mae": 0.6427458355722752,
+         "rmse": 0.8245203882736004,
+         "bias": 0.22010567795092223,
+         "medianAe": 0.5,
+         "p90Ae": 1.3000000000000114
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.4860491935483876,
+         "rmse": 0.6084400818035917,
+         "bias": 0.05058790322580668,
+         "medianAe": 0.40000000000000213,
+         "p90Ae": 0.9000000000000057
+        }
+       },
+       "balance-7700": {
+        "n": 3402,
+        "vsObserved": {
+         "n": 3402,
+         "mae": 0.648959038819088,
+         "rmse": 0.8176257469164993,
+         "bias": -0.39005263468504836,
+         "medianAe": 0.5418122786304558,
+         "p90Ae": 1.3486531986531958
+        }
+       },
+       "oracle": {
+        "n": 5583,
+        "vsObserved": {
+         "n": 5583,
+         "mae": 0.36146978281499464,
+         "rmse": 0.4663224427196503,
+         "bias": 0.009339149896231167,
+         "medianAe": 0.29382416454387794,
+         "p90Ae": 0.7647833415168463
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 3402,
+       "users": 535,
+       "mean": 0.1320425191247912,
+       "lo": 0.11371435197351572,
+       "hi": 0.15020490307989504
+      },
+      "constantLastMinusConstantMae": {
+       "n": 5583,
+       "users": 991,
+       "mean": 0.12779867454773447,
+       "lo": 0.11434454959691522,
+       "hi": 0.14242888008642388
+      },
+      "floorMae": 0.36146978281499464,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.5149471610245389,
+       "requiredMae": 0.31494716102453885,
+       "requiredGainKg": 0.2,
+       "floorMae": 0.36146978281499464,
+       "reachable": false
+      }
+     },
+     "common": {
+      "n": 124,
+      "users": 47,
+      "methods": {
+       "constant-anchor": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.43709677419354825,
+         "rmse": 0.551902866629218,
+         "bias": 0.15483870967741886,
+         "medianAe": 0.3999999999999915,
+         "p90Ae": 0.8000000000000114
+        }
+       },
+       "constant-last": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.6181451612903232,
+         "rmse": 0.8293385432709858,
+         "bias": 0.29717741935483877,
+         "medianAe": 0.5,
+         "p90Ae": 1.3999999999999915
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.4860491935483876,
+         "rmse": 0.6084400818035917,
+         "bias": 0.05058790322580668,
+         "medianAe": 0.40000000000000213,
+         "p90Ae": 0.9000000000000057
+        }
+       },
+       "balance-7700": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.5635195852534568,
+         "rmse": 0.7043576756261464,
+         "bias": -0.3827833054042737,
+         "medianAe": 0.4766396103896149,
+         "p90Ae": 1.0929870129870238
+        }
+       },
+       "oracle": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.3134951380567393,
+         "rmse": 0.3968472682575486,
+         "bias": 0.06557231361063158,
+         "medianAe": 0.25563653775036244,
+         "p90Ae": 0.6671813889905565
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 124,
+       "users": 47,
+       "mean": 0.04895241935483937,
+       "lo": 0.009738461538463134,
+       "hi": 0.08718737864077662
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.43709677419354825,
+      "requiredMae": 0.23709677419354824,
+      "requiredGainKg": 0.2,
+      "floorMae": 0.3134951380567393,
+      "reachable": false
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 2704,
+       "testRows": 2879,
+       "conformalHalfWidth": 1.0999999999999943,
+       "conformal": {
+        "n": 2879,
+        "coverage": 0.9034386939909691,
+        "width": 2.199999999999887
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 50,
+       "testRows": 74,
+       "conformalHalfWidth": 0.9500000000000028,
+       "conformal": {
+        "n": 74,
+        "coverage": 0.918918918918919,
+        "width": 1.9000000000000057
+       },
+       "native": {
+        "n": 74,
+        "coverage": 0.44594594594594594,
+        "width": 0.6955310810810812
+       }
+      }
+     },
+     "strata": {
+      "goal:maintain": {
+       "origins": 8232,
+       "constantEmission": 0.3132896015549077,
+       "v2Emission": 0.0024295432458697765,
+       "constantMae": 0.5200350877192979,
+       "commonN": 17,
+       "commonConstantMae": 0.44411764705882334,
+       "commonV2Mae": 0.5188176470588246
+      },
+      "goal:lose": {
+       "origins": 18900,
+       "constantEmission": 0.31312169312169313,
+       "v2Emission": 0.004708994708994709,
+       "constantMae": 0.5099202834366715,
+       "commonN": 81,
+       "commonConstantMae": 0.42283950617283944,
+       "commonV2Mae": 0.4699987654320996
+      },
+      "goal:gain": {
+       "origins": 4368,
+       "constantEmission": 0.30036630036630035,
+       "v2Emission": 0.00641025641025641,
+       "constantMae": 0.5276264591439691,
+       "commonN": 26,
+       "commonConstantMae": 0.4769230769230766,
+       "commonV2Mae": 0.5146269230769221
+      },
+      "arch:constante": {
+       "origins": 2394,
+       "constantEmission": 0.8170426065162907,
+       "v2Emission": 0.05555555555555555,
+       "constantMae": 0.5214326647564478,
+       "commonN": 120,
+       "commonConstantMae": 0.43958333333333305,
+       "commonV2Mae": 0.48975083333333375
+      },
+      "arch:regular": {
+       "origins": 9996,
+       "constantEmission": 0.4698879551820728,
+       "v2Emission": 0.00040016006402561027,
+       "constantMae": 0.512807625649913,
+       "commonN": 4,
+       "commonConstantMae": 0.36250000000000426,
+       "commonV2Mae": 0.37500000000000355
+      },
+      "arch:esporadico": {
+       "origins": 19110,
+       "constantEmission": 0.165149136577708,
+       "v2Emission": 0,
+       "constantMae": 0.5095487932843648,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      }
+     }
+    },
+    "28": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 9809,
+       "emissionRate": 0.3113968253968254,
+       "evaluable": 4928,
+       "vsObserved": {
+        "n": 4928,
+        "mae": 0.6679484577922076,
+        "rmse": 0.846218730838593,
+        "bias": 0.26143465909090957,
+        "medianAe": 0.5499999999999972,
+        "p90Ae": 1.3999999999999986
+       },
+       "vsTruth": {
+        "n": 9809,
+        "mae": 0.5526255623051483,
+        "rmse": 0.7047998432844148,
+        "bias": 0.22204478843341183,
+        "medianAe": 0.45595658878927736,
+        "p90Ae": 1.1545303408996261
+       }
+      },
+      "constant-last": {
+       "emitted": 15782,
+       "emissionRate": 0.501015873015873,
+       "evaluable": 6860,
+       "vsObserved": {
+        "n": 6860,
+        "mae": 0.8083819241982514,
+        "rmse": 1.018036683055502,
+        "bias": 0.38030612244897877,
+        "medianAe": 0.6999999999999957,
+        "p90Ae": 1.6499999999999915
+       },
+       "vsTruth": {
+        "n": 15782,
+        "mae": 0.7045055234141906,
+        "rmse": 0.8994855865243147,
+        "bias": 0.32080829422726664,
+        "medianAe": 0.5772810671813957,
+        "p90Ae": 1.4759478026712003
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 137,
+       "emissionRate": 0.004349206349206349,
+       "evaluable": 124,
+       "vsObserved": {
+        "n": 124,
+        "mae": 0.8723129032258065,
+        "rmse": 1.1264748182400854,
+        "bias": -0.11789354838709803,
+        "medianAe": 0.7510000000000048,
+        "p90Ae": 1.7988
+       },
+       "vsTruth": {
+        "n": 137,
+        "mae": 0.8228307265780073,
+        "rmse": 1.0260274499808433,
+        "bias": -0.11298761499626662,
+        "medianAe": 0.7595370923482818,
+        "p90Ae": 1.8102744673016957
+       }
+      },
+      "balance-7700": {
+       "emitted": 4725,
+       "emissionRate": 0.15,
+       "evaluable": 3155,
+       "vsObserved": {
+        "n": 3155,
+        "mae": 1.7800657994347322,
+        "rmse": 2.124868400485389,
+        "bias": -1.564398786671668,
+        "medianAe": 1.6264171122994497,
+        "p90Ae": 3.3800000000000097
+       },
+       "vsTruth": {
+        "n": 4725,
+        "mae": 1.7354314037296306,
+        "rmse": 2.0603352436108953,
+        "bias": -1.5513280999388483,
+        "medianAe": 1.6075431454426337,
+        "p90Ae": 3.235122489892504
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 9338,
+       "vsObserved": {
+        "n": 9338,
+        "mae": 0.3722288996359345,
+        "rmse": 0.4800091718563889,
+        "bias": 0.033603533503095494,
+        "medianAe": 0.3002785534408403,
+        "p90Ae": 0.7938507341856678
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 4928,
+      "users": 874,
+      "methods": {
+       "constant-anchor": {
+        "n": 4928,
+        "vsObserved": {
+         "n": 4928,
+         "mae": 0.6679484577922076,
+         "rmse": 0.846218730838593,
+         "bias": 0.26143465909090957,
+         "medianAe": 0.5499999999999972,
+         "p90Ae": 1.3999999999999986
+        }
+       },
+       "constant-last": {
+        "n": 4928,
+        "vsObserved": {
+         "n": 4928,
+         "mae": 0.8029626623376639,
+         "rmse": 1.0109275106644315,
+         "bias": 0.39176136363636266,
+         "medianAe": 0.6999999999999957,
+         "p90Ae": 1.6500000000000057
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.8723129032258065,
+         "rmse": 1.1264748182400854,
+         "bias": -0.11789354838709803,
+         "medianAe": 0.7510000000000048,
+         "p90Ae": 1.7988
+        }
+       },
+       "balance-7700": {
+        "n": 3155,
+        "vsObserved": {
+         "n": 3155,
+         "mae": 1.7800657994347322,
+         "rmse": 2.124868400485389,
+         "bias": -1.564398786671668,
+         "medianAe": 1.6264171122994497,
+         "p90Ae": 3.3800000000000097
+        }
+       },
+       "oracle": {
+        "n": 4928,
+        "vsObserved": {
+         "n": 4928,
+         "mae": 0.3636670178856105,
+         "rmse": 0.46625903408493924,
+         "bias": 0.018543673862426634,
+         "medianAe": 0.2963357957098225,
+         "p90Ae": 0.7748192286703102
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 3155,
+       "users": 507,
+       "mean": 1.1074509024458274,
+       "lo": 0.9973996931595629,
+       "hi": 1.2183109123266023
+      },
+      "constantLastMinusConstantMae": {
+       "n": 4928,
+       "users": 874,
+       "mean": 0.13501420454545396,
+       "lo": 0.12036032545524997,
+       "hi": 0.15009380863039415
+      },
+      "floorMae": 0.3636670178856105,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.6679484577922076,
+       "requiredMae": 0.46794845779220756,
+       "requiredGainKg": 0.2,
+       "floorMae": 0.3636670178856105,
+       "reachable": true
+      }
+     },
+     "common": {
+      "n": 124,
+      "users": 47,
+      "methods": {
+       "constant-anchor": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.6116935483870969,
+         "rmse": 0.7706694827310234,
+         "bias": 0.3133064516129026,
+         "medianAe": 0.5,
+         "p90Ae": 1.2499999999999858
+        }
+       },
+       "constant-last": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.799596774193549,
+         "rmse": 1.0193392072096716,
+         "bias": 0.43588709677419346,
+         "medianAe": 0.6999999999999922,
+         "p90Ae": 1.5999999999999943
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.8723129032258065,
+         "rmse": 1.1264748182400854,
+         "bias": -0.11789354838709803,
+         "medianAe": 0.7510000000000048,
+         "p90Ae": 1.7988
+        }
+       },
+       "balance-7700": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 1.8987431922915803,
+         "rmse": 2.2475232521825066,
+         "bias": -1.8571721826560559,
+         "medianAe": 1.7027272727272766,
+         "p90Ae": 3.1876623376623456
+        }
+       },
+       "oracle": {
+        "n": 124,
+        "vsObserved": {
+         "n": 124,
+         "mae": 0.3302632912008775,
+         "rmse": 0.4179163067890227,
+         "bias": 0.009052337589353391,
+         "medianAe": 0.26959490782965645,
+         "p90Ae": 0.723230965516791
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 124,
+       "users": 47,
+       "mean": 0.2606193548387096,
+       "lo": 0.06457196261682295,
+       "hi": 0.44873103448275775
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.6116935483870969,
+      "requiredMae": 0.4116935483870969,
+      "requiredGainKg": 0.2,
+      "floorMae": 0.3302632912008775,
+      "reachable": true
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 2353,
+       "testRows": 2575,
+       "conformalHalfWidth": 1.3999999999999915,
+       "conformal": {
+        "n": 2575,
+        "coverage": 0.8974757281553398,
+        "width": 2.8000000000001184
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 51,
+       "testRows": 73,
+       "conformalHalfWidth": 1.7804000000000144,
+       "conformal": {
+        "n": 73,
+        "coverage": 0.8767123287671232,
+        "width": 3.560800000000029
+       },
+       "native": {
+        "n": 73,
+        "coverage": 0.8082191780821918,
+        "width": 2.8093972602739727
+       }
+      }
+     },
+     "strata": {
+      "goal:maintain": {
+       "origins": 8232,
+       "constantEmission": 0.3132896015549077,
+       "v2Emission": 0.0024295432458697765,
+       "constantMae": 0.5750000000000008,
+       "commonN": 16,
+       "commonConstantMae": 0.5343750000000007,
+       "commonV2Mae": 0.8507500000000006
+      },
+      "goal:lose": {
+       "origins": 18900,
+       "constantEmission": 0.31312169312169313,
+       "v2Emission": 0.004708994708994709,
+       "constantMae": 0.7172718187874756,
+       "commonN": 82,
+       "commonConstantMae": 0.69390243902439,
+       "commonV2Mae": 0.8619414634146335
+      },
+      "goal:gain": {
+       "origins": 4368,
+       "constantEmission": 0.30036630036630035,
+       "v2Emission": 0.00641025641025641,
+       "constantMae": 0.6211940298507458,
+       "commonN": 26,
+       "commonConstantMae": 0.40000000000000074,
+       "commonV2Mae": 0.9182923076923093
+      },
+      "arch:constante": {
+       "origins": 2394,
+       "constantEmission": 0.8170426065162907,
+       "v2Emission": 0.05555555555555555,
+       "constantMae": 0.6867935752528268,
+       "commonN": 121,
+       "commonConstantMae": 0.5938016528925619,
+       "commonV2Mae": 0.8691438016528926
+      },
+      "arch:regular": {
+       "origins": 9996,
+       "constantEmission": 0.4698879551820728,
+       "v2Emission": 0.00040016006402561027,
+       "constantMae": 0.6533775868801265,
+       "commonN": 3,
+       "commonConstantMae": 1.3333333333333381,
+       "commonV2Mae": 1.000133333333333
+      },
+      "arch:esporadico": {
+       "origins": 19110,
+       "constantEmission": 0.165149136577708,
+       "v2Emission": 0,
+       "constantMae": 0.6761661807580169,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      }
+     }
+    }
+   }
+  },
+  "base": {
+   "label": "Participación base",
+   "mix": {
+    "constante": 0.2,
+    "regular": 0.4,
+    "esporadico": 0.4
+   },
+   "simulator": {
+    "users": 1500,
+    "weighedDayFraction": 0.34081972789115644,
+    "mealsCompleteDayFraction": 0.40785374149659864,
+    "eligibleDayFraction": 0.36829591836734693,
+    "appExpenditureRelativeError": {
+     "mean": 0.031081362774590494,
+     "sd": 0.12112279640150828
+    },
+    "loggedIntakeRelativeError": {
+     "mean": -0.1457083505632056,
+     "sd": 0.16247489852522495
+    },
+    "scaleMinusTrueWeightRelative": {
+     "mean": 0.0005717592819157355,
+     "sd": 0.009228084630024357
+    },
+    "byGoal": {
+     "gain": {
+      "users": 220,
+      "meanChangeKg": 1.7365283689174031,
+      "sdChangeKg": 1.007905667694371,
+      "meanAbsWeeklyChangeKg": 0.1393104131141953
+     },
+     "lose": {
+      "users": 880,
+      "meanChangeKg": -3.718034164734396,
+      "sdChangeKg": 1.9066773608472587,
+      "meanAbsWeeklyChangeKg": 0.18504841565424063
+     },
+     "maintain": {
+      "users": 400,
+      "meanChangeKg": 0.031015738966492668,
+      "sdChangeKg": 0.7593857669289031,
+      "meanAbsWeeklyChangeKg": 0.12341113296360055
+     }
+    },
+    "byArchetype": {
+     "constante": {
+      "users": 269,
+      "weighedDayFraction": 0.7378802822244139,
+      "eligibleDayFraction": 0.8050413473939761
+     },
+     "esporadico": {
+      "users": 612,
+      "weighedDayFraction": 0.1325530212084834,
+      "eligibleDayFraction": 0.1120531545951714
+     },
+     "regular": {
+      "users": 619,
+      "weighedDayFraction": 0.37417988196894264,
+      "eligibleDayFraction": 0.431843658303386
+     }
+    }
+   },
+   "v2NotReadyReasons": {
+    "En FECHA a FECHA hay N de N días energéticos evaluables.": 56954,
+    "En FECHA a FECHA faltan pesajes: se requieren N días distintos en cada mitad de N días (hay N y N).": 45130,
+    "Falta un pesaje de los últimos N días del periodo.": 17053,
+    "Los cambios semanales superan el límite inicial de N kg por semana para esta proyección.": 5223
+   },
+   "horizons": {
+    "7": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 13017,
+       "emissionRate": 0.41323809523809524,
+       "evaluable": 8827,
+       "vsObserved": {
+        "n": 8827,
+        "mae": 0.5097371700464466,
+        "rmse": 0.6555609132819015,
+        "bias": 0.0441316415543221,
+        "medianAe": 0.4000000000000057,
+        "p90Ae": 1.0500000000000043
+       },
+       "vsTruth": {
+        "n": 13017,
+        "mae": 0.3920148127080975,
+        "rmse": 0.5082124438903624,
+        "bias": 0.042877017197117104,
+        "medianAe": 0.3165299128048531,
+        "p90Ae": 0.8258325985980548
+       }
+      },
+      "constant-last": {
+       "emitted": 18652,
+       "emissionRate": 0.5921269841269842,
+       "evaluable": 11157,
+       "vsObserved": {
+        "n": 11157,
+        "mae": 0.6539616384332677,
+        "rmse": 0.8425446365335223,
+        "bias": 0.21760777986914182,
+        "medianAe": 0.5,
+        "p90Ae": 1.3999999999999915
+       },
+       "vsTruth": {
+        "n": 18652,
+        "mae": 0.5838564665533138,
+        "rmse": 0.7527867100109015,
+        "bias": 0.16467243587589064,
+        "medianAe": 0.47425543304564144,
+        "p90Ae": 1.2269549994951063
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 445,
+       "emissionRate": 0.014126984126984127,
+       "evaluable": 413,
+       "vsObserved": {
+        "n": 413,
+        "mae": 0.5020520581113792,
+        "rmse": 0.6422457888856915,
+        "bias": 0.04031646489104096,
+        "medianAe": 0.4000000000000057,
+        "p90Ae": 1
+       },
+       "vsTruth": {
+        "n": 445,
+        "mae": 0.3928487595192896,
+        "rmse": 0.4855762009816975,
+        "bias": 0.04408939688154609,
+        "medianAe": 0.3432823638590463,
+        "p90Ae": 0.8035158942648906
+       }
+      },
+      "balance-7700": {
+       "emitted": 8352,
+       "emissionRate": 0.2651428571428571,
+       "evaluable": 6511,
+       "vsObserved": {
+        "n": 6511,
+        "mae": 0.6325078080475743,
+        "rmse": 0.8109281525388984,
+        "bias": -0.38192702599942596,
+        "medianAe": 0.528636363636366,
+        "p90Ae": 1.3110101010101118
+       },
+       "vsTruth": {
+        "n": 8352,
+        "mae": 0.5439458723163944,
+        "rmse": 0.6893834458726233,
+        "bias": -0.38572150784339826,
+        "medianAe": 0.4502660511382004,
+        "p90Ae": 1.1234590260751816
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 12917,
+       "vsObserved": {
+        "n": 12917,
+        "mae": 0.37036253540562863,
+        "rmse": 0.4798045331226907,
+        "bias": 0.021771774010579083,
+        "medianAe": 0.29636253442994587,
+        "p90Ae": 0.7825082867051236
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 8827,
+      "users": 1121,
+      "methods": {
+       "constant-anchor": {
+        "n": 8827,
+        "vsObserved": {
+         "n": 8827,
+         "mae": 0.5097371700464466,
+         "rmse": 0.6555609132819015,
+         "bias": 0.0441316415543221,
+         "medianAe": 0.4000000000000057,
+         "p90Ae": 1.0500000000000043
+        }
+       },
+       "constant-last": {
+        "n": 8827,
+        "vsObserved": {
+         "n": 8827,
+         "mae": 0.6471791095502428,
+         "rmse": 0.8356789427428648,
+         "bias": 0.22463464370680952,
+         "medianAe": 0.5,
+         "p90Ae": 1.3999999999999915
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 413,
+        "vsObserved": {
+         "n": 413,
+         "mae": 0.5020520581113792,
+         "rmse": 0.6422457888856915,
+         "bias": 0.04031646489104096,
+         "medianAe": 0.4000000000000057,
+         "p90Ae": 1
+        }
+       },
+       "balance-7700": {
+        "n": 6511,
+        "vsObserved": {
+         "n": 6511,
+         "mae": 0.6325078080475743,
+         "rmse": 0.8109281525388984,
+         "bias": -0.38192702599942596,
+         "medianAe": 0.528636363636366,
+         "p90Ae": 1.3110101010101118
+        }
+       },
+       "oracle": {
+        "n": 8827,
+        "vsObserved": {
+         "n": 8827,
+         "mae": 0.3615841713516892,
+         "rmse": 0.46854777600877273,
+         "bias": -0.0017470390767186001,
+         "medianAe": 0.29082377068500875,
+         "p90Ae": 0.7535186544040045
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 6511,
+       "users": 783,
+       "mean": 0.1254581996924829,
+       "lo": 0.11288609164744853,
+       "hi": 0.13802007920147746
+      },
+      "constantLastMinusConstantMae": {
+       "n": 8827,
+       "users": 1121,
+       "mean": 0.1374419395037955,
+       "lo": 0.12636413945766445,
+       "hi": 0.1484207589285712
+      },
+      "floorMae": 0.3615841713516892,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.5097371700464466,
+       "requiredMae": 0.3097371700464466,
+       "requiredGainKg": 0.2,
+       "floorMae": 0.3615841713516892,
+       "reachable": false
+      }
+     },
+     "common": {
+      "n": 413,
+      "users": 146,
+      "methods": {
+       "constant-anchor": {
+        "n": 413,
+        "vsObserved": {
+         "n": 413,
+         "mae": 0.44430992736077446,
+         "rmse": 0.5775773901794372,
+         "bias": 0.07142857142857167,
+         "medianAe": 0.3999999999999915,
+         "p90Ae": 0.8999999999999915
+        }
+       },
+       "constant-last": {
+        "n": 413,
+        "vsObserved": {
+         "n": 413,
+         "mae": 0.6271186440677965,
+         "rmse": 0.800741182079432,
+         "bias": 0.27796610169491515,
+         "medianAe": 0.5,
+         "p90Ae": 1.3000000000000043
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 413,
+        "vsObserved": {
+         "n": 413,
+         "mae": 0.5020520581113792,
+         "rmse": 0.6422457888856915,
+         "bias": 0.04031646489104096,
+         "medianAe": 0.4000000000000057,
+         "p90Ae": 1
+        }
+       },
+       "balance-7700": {
+        "n": 413,
+        "vsObserved": {
+         "n": 413,
+         "mae": 0.5193489984591682,
+         "rmse": 0.6741474363652216,
+         "bias": -0.2717773812144268,
+         "medianAe": 0.42224025974026347,
+         "p90Ae": 1.100422077922076
+        }
+       },
+       "oracle": {
+        "n": 413,
+        "vsObserved": {
+         "n": 413,
+         "mae": 0.34513304715878174,
+         "rmse": 0.4510353060015736,
+         "bias": -0.0027952823277773322,
+         "medianAe": 0.28587792413063795,
+         "p90Ae": 0.7031600897193329
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 413,
+       "users": 146,
+       "mean": 0.0577421307506047,
+       "lo": 0.04085710784313645,
+       "hi": 0.07612348484848445
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.44430992736077446,
+      "requiredMae": 0.24430992736077445,
+      "requiredGainKg": 0.2,
+      "floorMae": 0.34513304715878174,
+      "reachable": false
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 4452,
+       "testRows": 4375,
+       "conformalHalfWidth": 1.0500000000000114,
+       "conformal": {
+        "n": 4375,
+        "coverage": 0.9012571428571429,
+        "width": 2.1000000000001737
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 181,
+       "testRows": 232,
+       "conformalHalfWidth": 1.129800000000003,
+       "conformal": {
+        "n": 232,
+        "coverage": 0.9525862068965517,
+        "width": 2.259599999999992
+       },
+       "native": {
+        "n": 232,
+        "coverage": 0.44396551724137934,
+        "width": 0.6503047413793103
+       }
+      }
+     },
+     "strata": {
+      "goal:gain": {
+       "origins": 4620,
+       "constantEmission": 0.4238095238095238,
+       "v2Emission": 0.016017316017316017,
+       "constantMae": 0.5386430678466076,
+       "commonN": 70,
+       "commonConstantMae": 0.4085714285714287,
+       "commonV2Mae": 0.45185285714285656
+      },
+      "goal:lose": {
+       "origins": 18480,
+       "constantEmission": 0.4099025974025974,
+       "v2Emission": 0.012878787878787878,
+       "constantMae": 0.5038740682620669,
+       "commonN": 217,
+       "commonConstantMae": 0.42880184331797216,
+       "commonV2Mae": 0.4944691244239623
+      },
+      "goal:maintain": {
+       "origins": 8400,
+       "constantEmission": 0.4147619047619048,
+       "v2Emission": 0.015833333333333335,
+       "constantMae": 0.5058154235145402,
+       "commonN": 126,
+       "commonConstantMae": 0.49087301587301607,
+       "commonV2Mae": 0.5429999999999996
+      },
+      "arch:constante": {
+       "origins": 5649,
+       "constantEmission": 0.8537794299876085,
+       "v2Emission": 0.07753584705257567,
+       "constantMae": 0.48992425981179816,
+       "commonN": 408,
+       "commonConstantMae": 0.44509803921568597,
+       "commonV2Mae": 0.5023223039215676
+      },
+      "arch:regular": {
+       "origins": 12999,
+       "constantEmission": 0.4756519732287099,
+       "v2Emission": 0.0005385029617662897,
+       "constantMae": 0.5263704858404791,
+       "commonN": 5,
+       "commonConstantMae": 0.37999999999999545,
+       "commonV2Mae": 0.4799999999999969
+      },
+      "arch:esporadico": {
+       "origins": 12852,
+       "constantEmission": 0.15647370059134766,
+       "v2Emission": 0,
+       "constantMae": 0.5456521739130425,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      }
+     }
+    },
+    "28": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 13017,
+       "emissionRate": 0.41323809523809524,
+       "evaluable": 8047,
+       "vsObserved": {
+        "n": 8047,
+        "mae": 0.6468870386479459,
+        "rmse": 0.8241934046306192,
+        "bias": 0.22664346961600612,
+        "medianAe": 0.5000000000000142,
+        "p90Ae": 1.3499999999999943
+       },
+       "vsTruth": {
+        "n": 13017,
+        "mae": 0.5446354026748078,
+        "rmse": 0.6990808620901329,
+        "bias": 0.21429475036738935,
+        "medianAe": 0.4446784486618043,
+        "p90Ae": 1.1404852437776611
+       }
+      },
+      "constant-last": {
+       "emitted": 18652,
+       "emissionRate": 0.5921269841269842,
+       "evaluable": 10307,
+       "vsObserved": {
+        "n": 10307,
+        "mae": 0.8046764334918046,
+        "rmse": 1.0266066050673301,
+        "bias": 0.3714659939846718,
+        "medianAe": 0.6999999999999886,
+        "p90Ae": 1.7000000000000028
+       },
+       "vsTruth": {
+        "n": 18652,
+        "mae": 0.7115226735624627,
+        "rmse": 0.9119668506656752,
+        "bias": 0.3358589976252997,
+        "medianAe": 0.5826733246067732,
+        "p90Ae": 1.4982972778666692
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 445,
+       "emissionRate": 0.014126984126984127,
+       "evaluable": 402,
+       "vsObserved": {
+        "n": 402,
+        "mae": 0.8581751243781095,
+        "rmse": 1.0915402793724738,
+        "bias": 0.04936915422885571,
+        "medianAe": 0.6988000000000056,
+        "p90Ae": 1.9200000000000017
+       },
+       "vsTruth": {
+        "n": 445,
+        "mae": 0.8437668426092482,
+        "rmse": 1.055674989102622,
+        "bias": 0.06497731436922032,
+        "medianAe": 0.7461237212258212,
+        "p90Ae": 1.790760360566992
+       }
+      },
+      "balance-7700": {
+       "emitted": 8352,
+       "emissionRate": 0.2651428571428571,
+       "evaluable": 6086,
+       "vsObserved": {
+        "n": 6086,
+        "mae": 1.7122048875921485,
+        "rmse": 2.0762739849462966,
+        "bias": -1.5139607378472542,
+        "medianAe": 1.5498051948051952,
+        "p90Ae": 3.3703636363636207
+       },
+       "vsTruth": {
+        "n": 8352,
+        "mae": 1.6934015912497549,
+        "rmse": 2.0381639706324894,
+        "bias": -1.5259067520174245,
+        "medianAe": 1.5503585424564967,
+        "p90Ae": 3.282167752190702
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 12595,
+       "vsObserved": {
+        "n": 12595,
+        "mae": 0.36909935501615165,
+        "rmse": 0.47678268051002304,
+        "bias": 0.019936955359123924,
+        "medianAe": 0.2970485266554448,
+        "p90Ae": 0.7809746458418232
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 8047,
+      "users": 1040,
+      "methods": {
+       "constant-anchor": {
+        "n": 8047,
+        "vsObserved": {
+         "n": 8047,
+         "mae": 0.6468870386479459,
+         "rmse": 0.8241934046306192,
+         "bias": 0.22664346961600612,
+         "medianAe": 0.5000000000000142,
+         "p90Ae": 1.3499999999999943
+        }
+       },
+       "constant-last": {
+        "n": 8047,
+        "vsObserved": {
+         "n": 8047,
+         "mae": 0.8055113706971581,
+         "rmse": 1.0266089797318483,
+         "bias": 0.38183795203181436,
+         "medianAe": 0.6999999999999886,
+         "p90Ae": 1.7000000000000028
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 402,
+        "vsObserved": {
+         "n": 402,
+         "mae": 0.8581751243781095,
+         "rmse": 1.0915402793724738,
+         "bias": 0.04936915422885571,
+         "medianAe": 0.6988000000000056,
+         "p90Ae": 1.9200000000000017
+        }
+       },
+       "balance-7700": {
+        "n": 6086,
+        "vsObserved": {
+         "n": 6086,
+         "mae": 1.7122048875921485,
+         "rmse": 2.0762739849462966,
+         "bias": -1.5139607378472542,
+         "medianAe": 1.5498051948051952,
+         "p90Ae": 3.3703636363636207
+        }
+       },
+       "oracle": {
+        "n": 8047,
+        "vsObserved": {
+         "n": 8047,
+         "mae": 0.3631169265616048,
+         "rmse": 0.4687472693141952,
+         "bias": 0.00938567630738124,
+         "medianAe": 0.29254761220039427,
+         "p90Ae": 0.7647175249000355
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 6086,
+       "users": 762,
+       "mean": 1.080270940829087,
+       "lo": 1.003953522353794,
+       "hi": 1.1624793032684047
+      },
+      "constantLastMinusConstantMae": {
+       "n": 8047,
+       "users": 1040,
+       "mean": 0.15862433204921172,
+       "lo": 0.14620914229540447,
+       "hi": 0.17130311962662742
+      },
+      "floorMae": 0.3631169265616048,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.6468870386479459,
+       "requiredMae": 0.44688703864794593,
+       "requiredGainKg": 0.2,
+       "floorMae": 0.3631169265616048,
+       "reachable": true
+      }
+     },
+     "common": {
+      "n": 402,
+      "users": 148,
+      "methods": {
+       "constant-anchor": {
+        "n": 402,
+        "vsObserved": {
+         "n": 402,
+         "mae": 0.5323383084577117,
+         "rmse": 0.6750806106279243,
+         "bias": 0.15845771144278598,
+         "medianAe": 0.4499999999999993,
+         "p90Ae": 1.0999999999999943
+        }
+       },
+       "constant-last": {
+        "n": 402,
+        "vsObserved": {
+         "n": 402,
+         "mae": 0.7390547263681585,
+         "rmse": 0.93763224606224,
+         "bias": 0.36641791044776106,
+         "medianAe": 0.625,
+         "p90Ae": 1.5
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 402,
+        "vsObserved": {
+         "n": 402,
+         "mae": 0.8581751243781095,
+         "rmse": 1.0915402793724738,
+         "bias": 0.04936915422885571,
+         "medianAe": 0.6988000000000056,
+         "p90Ae": 1.9200000000000017
+        }
+       },
+       "balance-7700": {
+        "n": 402,
+        "vsObserved": {
+         "n": 402,
+         "mae": 1.3740489112877177,
+         "rmse": 1.6840511672003018,
+         "bias": -1.2268724559023065,
+         "medianAe": 1.2217532467532521,
+         "p90Ae": 2.7657142857142816
+        }
+       },
+       "oracle": {
+        "n": 402,
+        "vsObserved": {
+         "n": 402,
+         "mae": 0.3038958098841093,
+         "rmse": 0.40061045185463506,
+         "bias": -0.02539292854572697,
+         "medianAe": 0.24387237507312776,
+         "p90Ae": 0.649487518433375
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 402,
+       "users": 148,
+       "mean": 0.3258368159203976,
+       "lo": 0.24573511111111054,
+       "hi": 0.41063578947368423
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.5323383084577117,
+      "requiredMae": 0.3323383084577117,
+      "requiredGainKg": 0.2,
+      "floorMae": 0.3038958098841093,
+      "reachable": true
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 4132,
+       "testRows": 3915,
+       "conformalHalfWidth": 1.3000000000000114,
+       "conformal": {
+        "n": 3915,
+        "coverage": 0.8970625798212005,
+        "width": 2.6000000000001924
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 179,
+       "testRows": 223,
+       "conformalHalfWidth": 1.9487999999999914,
+       "conformal": {
+        "n": 223,
+        "coverage": 0.905829596412556,
+        "width": 3.897600000000002
+       },
+       "native": {
+        "n": 223,
+        "coverage": 0.726457399103139,
+        "width": 2.5475730941704016
+       }
+      }
+     },
+     "strata": {
+      "goal:gain": {
+       "origins": 4620,
+       "constantEmission": 0.4238095238095238,
+       "v2Emission": 0.016017316017316017,
+       "constantMae": 0.6224152191894122,
+       "commonN": 67,
+       "commonConstantMae": 0.4925373134328359,
+       "commonV2Mae": 0.674722388059701
+      },
+      "goal:lose": {
+       "origins": 18480,
+       "constantEmission": 0.4099025974025974,
+       "v2Emission": 0.012878787878787878,
+       "constantMae": 0.6921518447430183,
+       "commonN": 213,
+       "commonConstantMae": 0.5943661971830985,
+       "commonV2Mae": 0.895284507042253
+      },
+      "goal:maintain": {
+       "origins": 8400,
+       "constantEmission": 0.4147619047619048,
+       "v2Emission": 0.015833333333333335,
+       "constantMae": 0.5618892508143313,
+       "commonN": 122,
+       "commonConstantMae": 0.4459016393442636,
+       "commonV2Mae": 0.8941344262295092
+      },
+      "arch:constante": {
+       "origins": 5649,
+       "constantEmission": 0.8537794299876085,
+       "v2Emission": 0.07753584705257567,
+       "constantMae": 0.6261798017932997,
+       "commonN": 397,
+       "commonConstantMae": 0.5351385390428214,
+       "commonV2Mae": 0.8563052896725442
+      },
+      "arch:regular": {
+       "origins": 12999,
+       "constantEmission": 0.4756519732287099,
+       "v2Emission": 0.0005385029617662897,
+       "constantMae": 0.66482748364069,
+       "commonN": 5,
+       "commonConstantMae": 0.31000000000000083,
+       "commonV2Mae": 1.0066400000000015
+      },
+      "arch:esporadico": {
+       "origins": 12852,
+       "constantEmission": 0.15647370059134766,
+       "v2Emission": 0,
+       "constantMae": 0.7082774049216995,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      }
+     }
+    }
+   }
+  },
+  "alta": {
+   "label": "Participación alta",
+   "mix": {
+    "constante": 0.4,
+    "regular": 0.4,
+    "esporadico": 0.2
+   },
+   "simulator": {
+    "users": 1500,
+    "weighedDayFraction": 0.4552108843537415,
+    "mealsCompleteDayFraction": 0.5425714285714286,
+    "eligibleDayFraction": 0.5069625850340136,
+    "appExpenditureRelativeError": {
+     "mean": 0.030735731776545355,
+     "sd": 0.12616471228639942
+    },
+    "loggedIntakeRelativeError": {
+     "mean": -0.1426062042542575,
+     "sd": 0.16114654890511804
+    },
+    "scaleMinusTrueWeightRelative": {
+     "mean": 0.0006479872207710141,
+     "sd": 0.009242736403039218
+    },
+    "byGoal": {
+     "gain": {
+      "users": 233,
+      "meanChangeKg": 1.7536192291960357,
+      "sdChangeKg": 1.131794402224224,
+      "meanAbsWeeklyChangeKg": 0.14247821814181752
+     },
+     "lose": {
+      "users": 926,
+      "meanChangeKg": -3.763684890163205,
+      "sdChangeKg": 1.8769477611578007,
+      "meanAbsWeeklyChangeKg": 0.18646476754197683
+     },
+     "maintain": {
+      "users": 341,
+      "meanChangeKg": 0.0003294480908120508,
+      "sdChangeKg": 0.7142628828513253,
+      "meanAbsWeeklyChangeKg": 0.1257998619965791
+     }
+    },
+    "byArchetype": {
+     "constante": {
+      "users": 556,
+      "weighedDayFraction": 0.7260864777565702,
+      "eligibleDayFraction": 0.8047918807810894
+     },
+     "esporadico": {
+      "users": 319,
+      "weighedDayFraction": 0.13893864755933721,
+      "eligibleDayFraction": 0.11358838206128846
+     },
+     "regular": {
+      "users": 625,
+      "weighedDayFraction": 0.37566530612244897,
+      "eligibleDayFraction": 0.44279183673469386
+     }
+    }
+   },
+   "v2NotReadyReasons": {
+    "En FECHA a FECHA hay N de N días energéticos evaluables.": 51765,
+    "En FECHA a FECHA faltan pesajes: se requieren N días distintos en cada mitad de N días (hay N y N).": 36756,
+    "Falta un pesaje de los últimos N días del periodo.": 13129,
+    "Los cambios semanales superan el límite inicial de N kg por semana para esta proyección.": 7468
+   },
+   "horizons": {
+    "7": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 17131,
+       "emissionRate": 0.5438412698412698,
+       "evaluable": 12979,
+       "vsObserved": {
+        "n": 12979,
+        "mae": 0.5054164419446814,
+        "rmse": 0.6500010371775776,
+        "bias": 0.063903228291856,
+        "medianAe": 0.4000000000000057,
+        "p90Ae": 1.0499999999999972
+       },
+       "vsTruth": {
+        "n": 17131,
+        "mae": 0.3850308344833662,
+        "rmse": 0.4972948552785886,
+        "bias": 0.054288831810463345,
+        "medianAe": 0.31069812026497345,
+        "p90Ae": 0.8105754680774027
+       }
+      },
+      "constant-last": {
+       "emitted": 22311,
+       "emissionRate": 0.7082857142857143,
+       "evaluable": 15442,
+       "vsObserved": {
+        "n": 15442,
+        "mae": 0.6435630099727978,
+        "rmse": 0.8304898818495224,
+        "bias": 0.23733324698873212,
+        "medianAe": 0.5,
+        "p90Ae": 1.3500000000000014
+       },
+       "vsTruth": {
+        "n": 22311,
+        "mae": 0.5826220213168668,
+        "rmse": 0.7522572652054595,
+        "bias": 0.19191064066601946,
+        "medianAe": 0.47620119771734437,
+        "p90Ae": 1.217752646457555
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 819,
+       "emissionRate": 0.026,
+       "evaluable": 755,
+       "vsObserved": {
+        "n": 755,
+        "mae": 0.5011578807947015,
+        "rmse": 0.624365607340074,
+        "bias": -0.016151258278145765,
+        "medianAe": 0.42970000000000397,
+        "p90Ae": 1
+       },
+       "vsTruth": {
+        "n": 819,
+        "mae": 0.36959744506310716,
+        "rmse": 0.4704478270013567,
+        "bias": -0.014360289123916448,
+        "medianAe": 0.30438766686653196,
+        "p90Ae": 0.7581001345611043
+       }
+      },
+      "balance-7700": {
+       "emitted": 13343,
+       "emissionRate": 0.42358730158730157,
+       "evaluable": 10919,
+       "vsObserved": {
+        "n": 10919,
+        "mae": 0.6368302476263865,
+        "rmse": 0.8118777338043197,
+        "bias": -0.37643992144430444,
+        "medianAe": 0.5280681818181847,
+        "p90Ae": 1.3277075098814208
+       },
+       "vsTruth": {
+        "n": 13343,
+        "mae": 0.5502899996068719,
+        "rmse": 0.699032548772884,
+        "bias": -0.381821852509382,
+        "medianAe": 0.4569545583185288,
+        "p90Ae": 1.1337643991409152
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 17012,
+       "vsObserved": {
+        "n": 17012,
+        "mae": 0.3644423312201868,
+        "rmse": 0.47070233350255747,
+        "bias": 0.016178596042895305,
+        "medianAe": 0.29344927795413156,
+        "p90Ae": 0.7625718532281525
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 12979,
+      "users": 1273,
+      "methods": {
+       "constant-anchor": {
+        "n": 12979,
+        "vsObserved": {
+         "n": 12979,
+         "mae": 0.5054164419446814,
+         "rmse": 0.6500010371775776,
+         "bias": 0.063903228291856,
+         "medianAe": 0.4000000000000057,
+         "p90Ae": 1.0499999999999972
+        }
+       },
+       "constant-last": {
+        "n": 12979,
+        "vsObserved": {
+         "n": 12979,
+         "mae": 0.6387934355497373,
+         "rmse": 0.8245919265239926,
+         "bias": 0.23949456814854816,
+         "medianAe": 0.5,
+         "p90Ae": 1.3499999999999943
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 755,
+        "vsObserved": {
+         "n": 755,
+         "mae": 0.5011578807947015,
+         "rmse": 0.624365607340074,
+         "bias": -0.016151258278145765,
+         "medianAe": 0.42970000000000397,
+         "p90Ae": 1
+        }
+       },
+       "balance-7700": {
+        "n": 10919,
+        "vsObserved": {
+         "n": 10919,
+         "mae": 0.6368302476263865,
+         "rmse": 0.8118777338043197,
+         "bias": -0.37643992144430444,
+         "medianAe": 0.5280681818181847,
+         "p90Ae": 1.3277075098814208
+        }
+       },
+       "oracle": {
+        "n": 12979,
+        "vsObserved": {
+         "n": 12979,
+         "mae": 0.36121312583567744,
+         "rmse": 0.46533022373241584,
+         "bias": 0.008481945422617581,
+         "medianAe": 0.2925329481276151,
+         "p90Ae": 0.755199838638589
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 10919,
+       "users": 1070,
+       "mean": 0.13323101692760259,
+       "lo": 0.12143177793542972,
+       "hi": 0.14555519585638932
+      },
+      "constantLastMinusConstantMae": {
+       "n": 12979,
+       "users": 1273,
+       "mean": 0.1333769936050541,
+       "lo": 0.12390928386133179,
+       "hi": 0.14330967101747977
+      },
+      "floorMae": 0.36121312583567744,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.5054164419446814,
+       "requiredMae": 0.30541644194468137,
+       "requiredGainKg": 0.2,
+       "floorMae": 0.36121312583567744,
+       "reachable": false
+      }
+     },
+     "common": {
+      "n": 755,
+      "users": 286,
+      "methods": {
+       "constant-anchor": {
+        "n": 755,
+        "vsObserved": {
+         "n": 755,
+         "mae": 0.43807947019867594,
+         "rmse": 0.5508241868039309,
+         "bias": 0.06377483443708604,
+         "medianAe": 0.3999999999999915,
+         "p90Ae": 0.8999999999999915
+        }
+       },
+       "constant-last": {
+        "n": 755,
+        "vsObserved": {
+         "n": 755,
+         "mae": 0.5952317880794707,
+         "rmse": 0.7508361784619982,
+         "bias": 0.22158940397350976,
+         "medianAe": 0.5,
+         "p90Ae": 1.2000000000000028
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 755,
+        "vsObserved": {
+         "n": 755,
+         "mae": 0.5011578807947015,
+         "rmse": 0.624365607340074,
+         "bias": -0.016151258278145765,
+         "medianAe": 0.42970000000000397,
+         "p90Ae": 1
+        }
+       },
+       "balance-7700": {
+        "n": 755,
+        "vsObserved": {
+         "n": 755,
+         "mae": 0.5798618302227576,
+         "rmse": 0.7249421620667891,
+         "bias": -0.35844254751870663,
+         "medianAe": 0.4920779220779252,
+         "p90Ae": 1.1592532467532521
+        }
+       },
+       "oracle": {
+        "n": 755,
+        "vsObserved": {
+         "n": 755,
+         "mae": 0.33132337001498213,
+         "rmse": 0.4209279287579838,
+         "bias": -0.0053463230952389435,
+         "medianAe": 0.28215092660147434,
+         "p90Ae": 0.6846152903161595
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 755,
+       "users": 286,
+       "mean": 0.06307841059602645,
+       "lo": 0.049632981530343206,
+       "hi": 0.07752446808510655
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.43807947019867594,
+      "requiredMae": 0.23807947019867592,
+      "requiredGainKg": 0.2,
+      "floorMae": 0.33132337001498213,
+      "reachable": false
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 6254,
+       "testRows": 6725,
+       "conformalHalfWidth": 1.049999999999983,
+       "conformal": {
+        "n": 6725,
+        "coverage": 0.8939776951672862,
+        "width": 2.100000000000234
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 375,
+       "testRows": 380,
+       "conformalHalfWidth": 1.0000999999999962,
+       "conformal": {
+        "n": 380,
+        "coverage": 0.9026315789473685,
+        "width": 2.000199999999981
+       },
+       "native": {
+        "n": 380,
+        "coverage": 0.4605263157894737,
+        "width": 0.6728715789473687
+       }
+      }
+     },
+     "strata": {
+      "goal:lose": {
+       "origins": 19446,
+       "constantEmission": 0.5374884294970688,
+       "v2Emission": 0.026277897768178547,
+       "constantMae": 0.5049923973644228,
+       "commonN": 472,
+       "commonConstantMae": 0.43463983050847466,
+       "commonV2Mae": 0.49784067796610193
+      },
+      "goal:maintain": {
+       "origins": 7161,
+       "constantEmission": 0.5599776567518503,
+       "v2Emission": 0.02625331657589722,
+       "constantMae": 0.5058613989637298,
+       "commonN": 174,
+       "commonConstantMae": 0.4456896551724143,
+       "commonV2Mae": 0.5013339080459775
+      },
+      "goal:gain": {
+       "origins": 4893,
+       "constantEmission": 0.5454731248722665,
+       "v2Emission": 0.024524831391784182,
+       "constantMae": 0.5064032016007992,
+       "commonN": 109,
+       "commonConstantMae": 0.44082568807339484,
+       "commonV2Mae": 0.5152412844036695
+      },
+      "arch:regular": {
+       "origins": 13125,
+       "constantEmission": 0.4684952380952381,
+       "v2Emission": 0.00022857142857142857,
+       "constantMae": 0.5111374407582944,
+       "commonN": 1,
+       "commonConstantMae": 0.5499999999999972,
+       "commonV2Mae": 0.6499999999999915
+      },
+      "arch:constante": {
+       "origins": 11676,
+       "constantEmission": 0.8461801986981843,
+       "v2Emission": 0.0698869475847893,
+       "constantMae": 0.5023936170212753,
+       "commonN": 754,
+       "commonConstantMae": 0.4379310344827591,
+       "commonV2Mae": 0.5009604774535804
+      },
+      "arch:esporadico": {
+       "origins": 6699,
+       "constantEmission": 0.1645021645021645,
+       "v2Emission": 0,
+       "constantMae": 0.5198550724637682,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      }
+     }
+    },
+    "28": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 17131,
+       "emissionRate": 0.5438412698412698,
+       "evaluable": 12211,
+       "vsObserved": {
+        "n": 12211,
+        "mae": 0.6536892965359111,
+        "rmse": 0.8412882673226528,
+        "bias": 0.24783392023585263,
+        "medianAe": 0.5,
+        "p90Ae": 1.3999999999999915
+       },
+       "vsTruth": {
+        "n": 17131,
+        "mae": 0.5517108223256622,
+        "rmse": 0.7066922226252822,
+        "bias": 0.23802910811708694,
+        "medianAe": 0.44975298977064426,
+        "p90Ae": 1.1495521897411152
+       }
+      },
+      "constant-last": {
+       "emitted": 22311,
+       "emissionRate": 0.7082857142857143,
+       "evaluable": 14658,
+       "vsObserved": {
+        "n": 14658,
+        "mae": 0.8075965343157393,
+        "rmse": 1.0354620095408398,
+        "bias": 0.4062798471824244,
+        "medianAe": 0.6999999999999886,
+        "p90Ae": 1.7000000000000028
+       },
+       "vsTruth": {
+        "n": 22311,
+        "mae": 0.7228318643716584,
+        "rmse": 0.926661053925886,
+        "bias": 0.3760650385796149,
+        "medianAe": 0.5919893575972921,
+        "p90Ae": 1.5121576166354629
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 819,
+       "emissionRate": 0.026,
+       "evaluable": 737,
+       "vsObserved": {
+        "n": 737,
+        "mae": 0.8924189959294448,
+        "rmse": 1.1281080233503156,
+        "bias": -0.10506919945725934,
+        "medianAe": 0.7507999999999981,
+        "p90Ae": 1.8804000000000087
+       },
+       "vsTruth": {
+        "n": 819,
+        "mae": 0.8590676225982661,
+        "rmse": 1.0775436964237557,
+        "bias": -0.11385645611943403,
+        "medianAe": 0.71979494939049,
+        "p90Ae": 1.7511677358209852
+       }
+      },
+      "balance-7700": {
+       "emitted": 13343,
+       "emissionRate": 0.42358730158730157,
+       "evaluable": 10379,
+       "vsObserved": {
+        "n": 10379,
+        "mae": 1.7373659485405666,
+        "rmse": 2.1371449412963006,
+        "bias": -1.5232946373544367,
+        "medianAe": 1.5301010101010135,
+        "p90Ae": 3.441818181818192
+       },
+       "vsTruth": {
+        "n": 13343,
+        "mae": 1.7181289088307552,
+        "rmse": 2.100788281230496,
+        "bias": -1.528733061515155,
+        "medianAe": 1.5351524026540204,
+        "p90Ae": 3.355801317846371
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 16703,
+       "vsObserved": {
+        "n": 16703,
+        "mae": 0.36143907842454936,
+        "rmse": 0.46759386634146627,
+        "bias": 0.015543426826020027,
+        "medianAe": 0.29025745572830886,
+        "p90Ae": 0.758970931112799
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 12211,
+      "users": 1200,
+      "methods": {
+       "constant-anchor": {
+        "n": 12211,
+        "vsObserved": {
+         "n": 12211,
+         "mae": 0.6536892965359111,
+         "rmse": 0.8412882673226528,
+         "bias": 0.24783392023585263,
+         "medianAe": 0.5,
+         "p90Ae": 1.3999999999999915
+        }
+       },
+       "constant-last": {
+        "n": 12211,
+        "vsObserved": {
+         "n": 12211,
+         "mae": 0.8056383588567774,
+         "rmse": 1.0320934127829022,
+         "bias": 0.4080542134141341,
+         "medianAe": 0.6999999999999886,
+         "p90Ae": 1.7000000000000028
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 737,
+        "vsObserved": {
+         "n": 737,
+         "mae": 0.8924189959294448,
+         "rmse": 1.1281080233503156,
+         "bias": -0.10506919945725934,
+         "medianAe": 0.7507999999999981,
+         "p90Ae": 1.8804000000000087
+        }
+       },
+       "balance-7700": {
+        "n": 10379,
+        "vsObserved": {
+         "n": 10379,
+         "mae": 1.7373659485405666,
+         "rmse": 2.1371449412963006,
+         "bias": -1.5232946373544367,
+         "medianAe": 1.5301010101010135,
+         "p90Ae": 3.441818181818192
+        }
+       },
+       "oracle": {
+        "n": 12211,
+        "vsObserved": {
+         "n": 12211,
+         "mae": 0.3562123654211861,
+         "rmse": 0.4605206630767937,
+         "bias": 0.007085422701742575,
+         "medianAe": 0.2868311905112222,
+         "p90Ae": 0.7491871351315069
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 10379,
+       "users": 1042,
+       "mean": 1.0831699759035098,
+       "lo": 1.0080794899204257,
+       "hi": 1.154149185003181
+      },
+      "constantLastMinusConstantMae": {
+       "n": 12211,
+       "users": 1200,
+       "mean": 0.151949062320858,
+       "lo": 0.14197722991235964,
+       "hi": 0.1614405010438411
+      },
+      "floorMae": 0.3562123654211861,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.6536892965359111,
+       "requiredMae": 0.4536892965359111,
+       "requiredGainKg": 0.2,
+       "floorMae": 0.3562123654211861,
+       "reachable": true
+      }
+     },
+     "common": {
+      "n": 737,
+      "users": 291,
+      "methods": {
+       "constant-anchor": {
+        "n": 737,
+        "vsObserved": {
+         "n": 737,
+         "mae": 0.5737449118046135,
+         "rmse": 0.7289585701635766,
+         "bias": 0.21404341926729928,
+         "medianAe": 0.5,
+         "p90Ae": 1.1999999999999957
+        }
+       },
+       "constant-last": {
+        "n": 737,
+        "vsObserved": {
+         "n": 737,
+         "mae": 0.7381953867028491,
+         "rmse": 0.92980754052395,
+         "bias": 0.3706241519674349,
+         "medianAe": 0.6000000000000014,
+         "p90Ae": 1.500000000000007
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 737,
+        "vsObserved": {
+         "n": 737,
+         "mae": 0.8924189959294448,
+         "rmse": 1.1281080233503156,
+         "bias": -0.10506919945725934,
+         "medianAe": 0.7507999999999981,
+         "p90Ae": 1.8804000000000087
+        }
+       },
+       "balance-7700": {
+        "n": 737,
+        "vsObserved": {
+         "n": 737,
+         "mae": 1.6262240744330307,
+         "rmse": 2.0029197902379,
+         "bias": -1.4558675923804851,
+         "medianAe": 1.490519480519481,
+         "p90Ae": 3.1509090909090958
+        }
+       },
+       "oracle": {
+        "n": 737,
+        "vsObserved": {
+         "n": 737,
+         "mae": 0.3344580225031798,
+         "rmse": 0.4267209642426367,
+         "bias": 0.00683321507960969,
+         "medianAe": 0.2698007355529839,
+         "p90Ae": 0.6630477524209937
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 737,
+       "users": 291,
+       "mean": 0.3186740841248303,
+       "lo": 0.26293988764044957,
+       "hi": 0.38082781641168306
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.5737449118046135,
+      "requiredMae": 0.3737449118046135,
+      "requiredGainKg": 0.2,
+      "floorMae": 0.3344580225031798,
+      "reachable": true
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 5855,
+       "testRows": 6356,
+       "conformalHalfWidth": 1.3000000000000114,
+       "conformal": {
+        "n": 6356,
+        "coverage": 0.8857772183763373,
+        "width": 2.6000000000002426
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 365,
+       "testRows": 372,
+       "conformalHalfWidth": 1.8996000000000066,
+       "conformal": {
+        "n": 372,
+        "coverage": 0.9112903225806451,
+        "width": 3.799200000000005
+       },
+       "native": {
+        "n": 372,
+        "coverage": 0.7419354838709677,
+        "width": 2.7154956989247228
+       }
+      }
+     },
+     "strata": {
+      "goal:lose": {
+       "origins": 19446,
+       "constantEmission": 0.5374884294970688,
+       "v2Emission": 0.026277897768178547,
+       "constantMae": 0.6979649595687293,
+       "commonN": 456,
+       "commonConstantMae": 0.606578947368421,
+       "commonV2Mae": 0.9237921052631585
+      },
+      "goal:maintain": {
+       "origins": 7161,
+       "constantEmission": 0.5599776567518503,
+       "v2Emission": 0.02625331657589722,
+       "constantMae": 0.5705712342740554,
+       "commonN": 172,
+       "commonConstantMae": 0.4970930232558146,
+       "commonV2Mae": 0.807355813953489
+      },
+      "goal:gain": {
+       "origins": 4893,
+       "constantEmission": 0.5454731248722665,
+       "v2Emission": 0.024524831391784182,
+       "constantMae": 0.6082432432432439,
+       "commonN": 109,
+       "commonConstantMae": 0.5573394495412839,
+       "commonV2Mae": 0.8953981651376145
+      },
+      "arch:regular": {
+       "origins": 13125,
+       "constantEmission": 0.4684952380952381,
+       "v2Emission": 0.00022857142857142857,
+       "constantMae": 0.6591787439613522,
+       "commonN": 3,
+       "commonConstantMae": 0.9000000000000034,
+       "commonV2Mae": 0.9668000000000015
+      },
+      "arch:constante": {
+       "origins": 11676,
+       "constantEmission": 0.8461801986981843,
+       "v2Emission": 0.0698869475847893,
+       "constantMae": 0.6519012944983812,
+       "commonN": 734,
+       "commonConstantMae": 0.5724114441416897,
+       "commonV2Mae": 0.8921149863760226
+      },
+      "arch:esporadico": {
+       "origins": 6699,
+       "constantEmission": 0.1645021645021645,
+       "v2Emission": 0,
+       "constantMae": 0.6427125506072877,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      }
+     }
+    }
+   }
+  },
+  "aguaBaja": {
+   "label": "Participación base, ruido de agua ×0,5",
+   "mix": {
+    "constante": 0.2,
+    "regular": 0.4,
+    "esporadico": 0.4
+   },
+   "simulator": {
+    "users": 1500,
+    "weighedDayFraction": 0.369469387755102,
+    "mealsCompleteDayFraction": 0.4261326530612245,
+    "eligibleDayFraction": 0.3898707482993197,
+    "appExpenditureRelativeError": {
+     "mean": 0.023160210899164143,
+     "sd": 0.11688440411222713
+    },
+    "loggedIntakeRelativeError": {
+     "mean": -0.14285065652951426,
+     "sd": 0.16341079922109444
+    },
+    "scaleMinusTrueWeightRelative": {
+     "mean": 0.00030499162366648066,
+     "sd": 0.004609357078064898
+    },
+    "byGoal": {
+     "gain": {
+      "users": 253,
+      "meanChangeKg": 1.8275951451496422,
+      "sdChangeKg": 0.8989473293412328,
+      "meanAbsWeeklyChangeKg": 0.14234759984543177
+     },
+     "lose": {
+      "users": 887,
+      "meanChangeKg": -3.6047060045936825,
+      "sdChangeKg": 1.7476620452349247,
+      "meanAbsWeeklyChangeKg": 0.1823983992126513
+     },
+     "maintain": {
+      "users": 360,
+      "meanChangeKg": 0.018792503879019724,
+      "sdChangeKg": 0.7648995305774909,
+      "meanAbsWeeklyChangeKg": 0.12840125945329622
+     }
+    },
+    "byArchetype": {
+     "constante": {
+      "users": 313,
+      "weighedDayFraction": 0.7571558975027711,
+      "eligibleDayFraction": 0.8167177414096629
+     },
+     "esporadico": {
+      "users": 621,
+      "weighedDayFraction": 0.14421275756679483,
+      "eligibleDayFraction": 0.11853002070393374
+     },
+     "regular": {
+      "users": 566,
+      "weighedDayFraction": 0.40222290329559385,
+      "eligibleDayFraction": 0.45153061224489793
+     }
+    }
+   },
+   "v2NotReadyReasons": {
+    "En FECHA a FECHA hay N de N días energéticos evaluables.": 55896,
+    "En FECHA a FECHA faltan pesajes: se requieren N días distintos en cada mitad de N días (hay N y N).": 43234,
+    "Falta un pesaje de los últimos N días del periodo.": 16180,
+    "Los cambios semanales superan el límite inicial de N kg por semana para esta proyección.": 1456
+   },
+   "horizons": {
+    "7": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 13959,
+       "emissionRate": 0.4431428571428571,
+       "evaluable": 9773,
+       "vsObserved": {
+        "n": 9773,
+        "mae": 0.2871380333572054,
+        "rmse": 0.3690933745883896,
+        "bias": 0.05713701012994974,
+        "medianAe": 0.20000000000001705,
+        "p90Ae": 0.6000000000000014
+       },
+       "vsTruth": {
+        "n": 13959,
+        "mae": 0.23568239996554954,
+        "rmse": 0.30032247096003106,
+        "bias": 0.06355619089190541,
+        "medianAe": 0.19487867408794557,
+        "p90Ae": 0.48402185067106984
+       }
+      },
+      "constant-last": {
+       "emitted": 19578,
+       "emissionRate": 0.6215238095238095,
+       "evaluable": 12125,
+       "vsObserved": {
+        "n": 12125,
+        "mae": 0.3552701030927831,
+        "rmse": 0.45544110260070403,
+        "bias": 0.13135257731958663,
+        "medianAe": 0.29999999999999716,
+        "p90Ae": 0.7000000000000028
+       },
+       "vsTruth": {
+        "n": 19578,
+        "mae": 0.32549762664871,
+        "rmse": 0.4161144941545237,
+        "bias": 0.1174990693187518,
+        "medianAe": 0.26620228939362534,
+        "p90Ae": 0.6812066246843358
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 900,
+       "emissionRate": 0.02857142857142857,
+       "evaluable": 820,
+       "vsObserved": {
+        "n": 820,
+        "mae": 0.3124106097560975,
+        "rmse": 0.4029649423866591,
+        "bias": -0.006465975609756032,
+        "medianAe": 0.25,
+        "p90Ae": 0.6500000000000057
+       },
+       "vsTruth": {
+        "n": 900,
+        "mae": 0.25359714913442727,
+        "rmse": 0.32238835913492947,
+        "bias": 0.006199356311561246,
+        "medianAe": 0.20880489609798758,
+        "p90Ae": 0.5325160278036662
+       }
+      },
+      "balance-7700": {
+       "emitted": 9257,
+       "emissionRate": 0.2938730158730159,
+       "evaluable": 7411,
+       "vsObserved": {
+        "n": 7411,
+        "mae": 0.47333244419574694,
+        "rmse": 0.5970971790241072,
+        "bias": -0.3664274887914817,
+        "medianAe": 0.4014935064935088,
+        "p90Ae": 0.9783838383838344
+       },
+       "vsTruth": {
+        "n": 9257,
+        "mae": 0.43788253465740784,
+        "rmse": 0.5481589316506187,
+        "bias": -0.35397744528109343,
+        "medianAe": 0.37351560686258267,
+        "p90Ae": 0.8966221828656273
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 13837,
+       "vsObserved": {
+        "n": 13837,
+        "mae": 0.1904092705489142,
+        "rmse": 0.24444904169204623,
+        "bias": -0.0033136338300989274,
+        "medianAe": 0.15374518216486877,
+        "p90Ae": 0.39854113134089886
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 9773,
+      "users": 1168,
+      "methods": {
+       "constant-anchor": {
+        "n": 9773,
+        "vsObserved": {
+         "n": 9773,
+         "mae": 0.2871380333572054,
+         "rmse": 0.3690933745883896,
+         "bias": 0.05713701012994974,
+         "medianAe": 0.20000000000001705,
+         "p90Ae": 0.6000000000000014
+        }
+       },
+       "constant-last": {
+        "n": 9773,
+        "vsObserved": {
+         "n": 9773,
+         "mae": 0.350716259081137,
+         "rmse": 0.4497054415280894,
+         "bias": 0.13192980661004747,
+         "medianAe": 0.29999999999999716,
+         "p90Ae": 0.7000000000000028
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 820,
+        "vsObserved": {
+         "n": 820,
+         "mae": 0.3124106097560975,
+         "rmse": 0.4029649423866591,
+         "bias": -0.006465975609756032,
+         "medianAe": 0.25,
+         "p90Ae": 0.6500000000000057
+        }
+       },
+       "balance-7700": {
+        "n": 7411,
+        "vsObserved": {
+         "n": 7411,
+         "mae": 0.47333244419574694,
+         "rmse": 0.5970971790241072,
+         "bias": -0.3664274887914817,
+         "medianAe": 0.4014935064935088,
+         "p90Ae": 0.9783838383838344
+        }
+       },
+       "oracle": {
+        "n": 9773,
+        "vsObserved": {
+         "n": 9773,
+         "mae": 0.18763264861422504,
+         "rmse": 0.24176551352747344,
+         "bias": -0.011013922466278843,
+         "medianAe": 0.15163285490685752,
+         "p90Ae": 0.3940457664154593
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 7411,
+       "users": 805,
+       "mean": 0.18810777815877336,
+       "lo": 0.17136079425809334,
+       "hi": 0.20640392829018944
+      },
+      "constantLastMinusConstantMae": {
+       "n": 9773,
+       "users": 1168,
+       "mean": 0.06357822572393344,
+       "lo": 0.058122799751501454,
+       "hi": 0.06927374301675997
+      },
+      "floorMae": 0.18763264861422504,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.2871380333572054,
+       "requiredMae": 0.08713803335720538,
+       "requiredGainKg": 0.2,
+       "floorMae": 0.18763264861422504,
+       "reachable": false
+      }
+     },
+     "common": {
+      "n": 820,
+      "users": 233,
+      "methods": {
+       "constant-anchor": {
+        "n": 820,
+        "vsObserved": {
+         "n": 820,
+         "mae": 0.27646341463414636,
+         "rmse": 0.3572592144948315,
+         "bias": 0.05536585365853657,
+         "medianAe": 0.20000000000000284,
+         "p90Ae": 0.5500000000000114
+        }
+       },
+       "constant-last": {
+        "n": 820,
+        "vsObserved": {
+         "n": 820,
+         "mae": 0.3460365853658543,
+         "rmse": 0.44064462203325483,
+         "bias": 0.14164634146341445,
+         "medianAe": 0.29999999999999716,
+         "p90Ae": 0.7000000000000028
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 820,
+        "vsObserved": {
+         "n": 820,
+         "mae": 0.3124106097560975,
+         "rmse": 0.4029649423866591,
+         "bias": -0.006465975609756032,
+         "medianAe": 0.25,
+         "p90Ae": 0.6500000000000057
+        }
+       },
+       "balance-7700": {
+        "n": 820,
+        "vsObserved": {
+         "n": 820,
+         "mae": 0.47351385809312574,
+         "rmse": 0.5913549605758884,
+         "bias": -0.3624935064935062,
+         "medianAe": 0.4165746753246786,
+         "p90Ae": 0.9486688311688312
+        }
+       },
+       "oracle": {
+        "n": 820,
+        "vsObserved": {
+         "n": 820,
+         "mae": 0.18717930973508531,
+         "rmse": 0.239844166303896,
+         "bias": -0.017583994363966668,
+         "medianAe": 0.152001828289265,
+         "p90Ae": 0.39301955649153797
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 820,
+       "users": 233,
+       "mean": 0.03594719512195115,
+       "lo": 0.025116727716727783,
+       "hi": 0.04780255164034054
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.27646341463414636,
+      "requiredMae": 0.07646341463414635,
+      "requiredGainKg": 0.2,
+      "floorMae": 0.18717930973508531,
+      "reachable": false
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 4765,
+       "testRows": 5008,
+       "conformalHalfWidth": 0.5999999999999943,
+       "conformal": {
+        "n": 5008,
+        "coverage": 0.893370607028754,
+        "width": 1.1999999999998907
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 401,
+       "testRows": 419,
+       "conformalHalfWidth": 0.6500000000000057,
+       "conformal": {
+        "n": 419,
+        "coverage": 0.9069212410501193,
+        "width": 1.3000000000000087
+       },
+       "native": {
+        "n": 419,
+        "coverage": 0.5393794749403341,
+        "width": 0.5530560859188542
+       }
+      }
+     },
+     "strata": {
+      "goal:lose": {
+       "origins": 18627,
+       "constantEmission": 0.43206098673967896,
+       "v2Emission": 0.026789069630106833,
+       "constantMae": 0.29397188682645037,
+       "commonN": 445,
+       "commonConstantMae": 0.28651685393258436,
+       "commonV2Mae": 0.3139761797752809
+      },
+      "goal:maintain": {
+       "origins": 7560,
+       "constantEmission": 0.46005291005291005,
+       "v2Emission": 0.031746031746031744,
+       "constantMae": 0.2780144694533765,
+       "commonN": 227,
+       "commonConstantMae": 0.26387665198237875,
+       "commonV2Mae": 0.303785462555066
+      },
+      "goal:gain": {
+       "origins": 5313,
+       "constantEmission": 0.4579333709768492,
+       "v2Emission": 0.030303030303030304,
+       "constantMae": 0.27836981566820374,
+       "commonN": 148,
+       "commonConstantMae": 0.26554054054054027,
+       "commonV2Mae": 0.32093243243243225
+      },
+      "arch:constante": {
+       "origins": 6573,
+       "constantEmission": 0.865814696485623,
+       "v2Emission": 0.13464171611136466,
+       "constantMae": 0.2779868114817659,
+       "commonN": 808,
+       "commonConstantMae": 0.2768564356435644,
+       "commonV2Mae": 0.3135851485148515
+      },
+      "arch:esporadico": {
+       "origins": 13041,
+       "constantEmission": 0.17161260639521508,
+       "v2Emission": 0,
+       "constantMae": 0.30704514363885116,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      },
+      "arch:regular": {
+       "origins": 11886,
+       "constantEmission": 0.5073195355880868,
+       "v2Emission": 0.0012619888944977284,
+       "constantMae": 0.2955352547606795,
+       "commonN": 12,
+       "commonConstantMae": 0.24999999999999942,
+       "commonV2Mae": 0.23332500000000125
+      }
+     }
+    },
+    "28": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 13959,
+       "emissionRate": 0.4431428571428571,
+       "evaluable": 8984,
+       "vsObserved": {
+        "n": 8984,
+        "mae": 0.4808158949243045,
+        "rmse": 0.6126620580855592,
+        "bias": 0.21119211932324175,
+        "medianAe": 0.3999999999999986,
+        "p90Ae": 1
+       },
+       "vsTruth": {
+        "n": 13959,
+        "mae": 0.4487443379319127,
+        "rmse": 0.5720748464192905,
+        "bias": 0.2200854877342915,
+        "medianAe": 0.36804165437730774,
+        "p90Ae": 0.9449617068171392
+       }
+      },
+      "constant-last": {
+       "emitted": 19578,
+       "emissionRate": 0.6215238095238095,
+       "evaluable": 11306,
+       "vsObserved": {
+        "n": 11306,
+        "mae": 0.5391429329559503,
+        "rmse": 0.6832083253146404,
+        "bias": 0.28002388112506627,
+        "medianAe": 0.45000000000000284,
+        "p90Ae": 1.1000000000000085
+       },
+       "vsTruth": {
+        "n": 19578,
+        "mae": 0.5079559361871205,
+        "rmse": 0.643754180204431,
+        "bias": 0.2762045370403085,
+        "medianAe": 0.41760822802831754,
+        "p90Ae": 1.058719800261784
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 900,
+       "emissionRate": 0.02857142857142857,
+       "evaluable": 792,
+       "vsObserved": {
+        "n": 792,
+        "mae": 0.6385176767676768,
+        "rmse": 0.8194075523008538,
+        "bias": -0.10460151515151488,
+        "medianAe": 0.5203999999999951,
+        "p90Ae": 1.3012000000000086
+       },
+       "vsTruth": {
+        "n": 900,
+        "mae": 0.6163140211884701,
+        "rmse": 0.7905681170890336,
+        "bias": -0.06885708240092966,
+        "medianAe": 0.5070957823129234,
+        "p90Ae": 1.2752290686823642
+       }
+      },
+      "balance-7700": {
+       "emitted": 9257,
+       "emissionRate": 0.2938730158730159,
+       "evaluable": 7001,
+       "vsObserved": {
+        "n": 7001,
+        "mae": 1.6467807742041116,
+        "rmse": 1.9981685755356282,
+        "bias": -1.4722170773176375,
+        "medianAe": 1.4927272727272651,
+        "p90Ae": 3.175454545454542
+       },
+       "vsTruth": {
+        "n": 9257,
+        "mae": 1.6372653174279017,
+        "rmse": 1.9845503616533509,
+        "bias": -1.4648314185054703,
+        "medianAe": 1.483740631792429,
+        "p90Ae": 3.137813812781417
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 13535,
+       "vsObserved": {
+        "n": 13535,
+        "mae": 0.19042315695963644,
+        "rmse": 0.24460065613102241,
+        "bias": -0.0033728452337651125,
+        "medianAe": 0.1538197184058987,
+        "p90Ae": 0.3979081136503595
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 8984,
+      "users": 1047,
+      "methods": {
+       "constant-anchor": {
+        "n": 8984,
+        "vsObserved": {
+         "n": 8984,
+         "mae": 0.4808158949243045,
+         "rmse": 0.6126620580855592,
+         "bias": 0.21119211932324175,
+         "medianAe": 0.3999999999999986,
+         "p90Ae": 1
+        }
+       },
+       "constant-last": {
+        "n": 8984,
+        "vsObserved": {
+         "n": 8984,
+         "mae": 0.5323018699910883,
+         "rmse": 0.6748276551854048,
+         "bias": 0.27859528049866417,
+         "medianAe": 0.44999999999999574,
+         "p90Ae": 1.1000000000000014
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 792,
+        "vsObserved": {
+         "n": 792,
+         "mae": 0.6385176767676768,
+         "rmse": 0.8194075523008538,
+         "bias": -0.10460151515151488,
+         "medianAe": 0.5203999999999951,
+         "p90Ae": 1.3012000000000086
+        }
+       },
+       "balance-7700": {
+        "n": 7001,
+        "vsObserved": {
+         "n": 7001,
+         "mae": 1.6467807742041116,
+         "rmse": 1.9981685755356282,
+         "bias": -1.4722170773176375,
+         "medianAe": 1.4927272727272651,
+         "p90Ae": 3.175454545454542
+        }
+       },
+       "oracle": {
+        "n": 8984,
+        "vsObserved": {
+         "n": 8984,
+         "mae": 0.18743849557084136,
+         "rmse": 0.24026651648027292,
+         "bias": -0.0062845096023116465,
+         "medianAe": 0.15197580417445167,
+         "p90Ae": 0.3906793614622899
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 7001,
+       "users": 789,
+       "mean": 1.17294132269718,
+       "lo": 1.0883404789729887,
+       "hi": 1.2582239934416477
+      },
+      "constantLastMinusConstantMae": {
+       "n": 8984,
+       "users": 1047,
+       "mean": 0.05148597506678518,
+       "lo": 0.045177975528364674,
+       "hi": 0.0582897809407317
+      },
+      "floorMae": 0.18743849557084136,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.4808158949243045,
+       "requiredMae": 0.2808158949243045,
+       "requiredGainKg": 0.2,
+       "floorMae": 0.18743849557084136,
+       "reachable": true
+      }
+     },
+     "common": {
+      "n": 792,
+      "users": 231,
+      "methods": {
+       "constant-anchor": {
+        "n": 792,
+        "vsObserved": {
+         "n": 792,
+         "mae": 0.43825757575757596,
+         "rmse": 0.5625519055737399,
+         "bias": 0.16628787878787876,
+         "medianAe": 0.3499999999999943,
+         "p90Ae": 0.9000000000000057
+        }
+       },
+       "constant-last": {
+        "n": 792,
+        "vsObserved": {
+         "n": 792,
+         "mae": 0.5019570707070704,
+         "rmse": 0.6347546849775978,
+         "bias": 0.25208333333333327,
+         "medianAe": 0.4000000000000057,
+         "p90Ae": 1
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 792,
+        "vsObserved": {
+         "n": 792,
+         "mae": 0.6385176767676768,
+         "rmse": 0.8194075523008538,
+         "bias": -0.10460151515151488,
+         "medianAe": 0.5203999999999951,
+         "p90Ae": 1.3012000000000086
+        }
+       },
+       "balance-7700": {
+        "n": 792,
+        "vsObserved": {
+         "n": 792,
+         "mae": 1.6583021776203595,
+         "rmse": 1.9850009336879155,
+         "bias": -1.5100524727797453,
+         "medianAe": 1.5520779220779204,
+         "p90Ae": 3.0972727272727383
+        }
+       },
+       "oracle": {
+        "n": 792,
+        "vsObserved": {
+         "n": 792,
+         "mae": 0.17983837929483823,
+         "rmse": 0.22847267907502006,
+         "bias": -0.01662932534770207,
+         "medianAe": 0.14804495000807805,
+         "p90Ae": 0.3766399569230572
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 792,
+       "users": 231,
+       "mean": 0.2002601010101007,
+       "lo": 0.14510955710955664,
+       "hi": 0.2536128700128698
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.43825757575757596,
+      "requiredMae": 0.23825757575757595,
+      "requiredGainKg": 0.2,
+      "floorMae": 0.17983837929483823,
+      "reachable": true
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 4396,
+       "testRows": 4588,
+       "conformalHalfWidth": 1,
+       "conformal": {
+        "n": 4588,
+        "coverage": 0.9102005231037489,
+        "width": 2
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 388,
+       "testRows": 404,
+       "conformalHalfWidth": 1.3003999999999962,
+       "conformal": {
+        "n": 404,
+        "coverage": 0.8787128712871287,
+        "width": 2.600799999999965
+       },
+       "native": {
+        "n": 404,
+        "coverage": 0.8168316831683168,
+        "width": 2.1845613861386046
+       }
+      }
+     },
+     "strata": {
+      "goal:lose": {
+       "origins": 18627,
+       "constantEmission": 0.43206098673967896,
+       "v2Emission": 0.026789069630106833,
+       "constantMae": 0.5607312252964439,
+       "commonN": 431,
+       "commonConstantMae": 0.5266821345707653,
+       "commonV2Mae": 0.6758487238979113
+      },
+      "goal:maintain": {
+       "origins": 7560,
+       "constantEmission": 0.46005291005291005,
+       "v2Emission": 0.031746031746031744,
+       "constantMae": 0.3561001712328778,
+       "commonN": 215,
+       "commonConstantMae": 0.3018604651162792,
+       "commonV2Mae": 0.5737953488372087
+      },
+      "goal:gain": {
+       "origins": 5313,
+       "constantEmission": 0.4579333709768492,
+       "v2Emission": 0.030303030303030304,
+       "constantMae": 0.40963476070529004,
+       "commonN": 146,
+       "commonConstantMae": 0.37808219178082175,
+       "commonV2Mae": 0.6236246575342461
+      },
+      "arch:constante": {
+       "origins": 6573,
+       "constantEmission": 0.865814696485623,
+       "v2Emission": 0.13464171611136466,
+       "constantMae": 0.4727344992050931,
+       "commonN": 782,
+       "commonConstantMae": 0.4375319693094632,
+       "commonV2Mae": 0.6417038363171355
+      },
+      "arch:esporadico": {
+       "origins": 13041,
+       "constantEmission": 0.17161260639521508,
+       "v2Emission": 0,
+       "constantMae": 0.5409782608695659,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      },
+      "arch:regular": {
+       "origins": 11886,
+       "constantEmission": 0.5073195355880868,
+       "v2Emission": 0.0012619888944977284,
+       "constantMae": 0.4845360824742275,
+       "commonN": 10,
+       "commonConstantMae": 0.4950000000000003,
+       "commonV2Mae": 0.38936000000000204
+      }
+     }
+    }
+   }
+  },
+  "aguaAlta": {
+   "label": "Participación base, ruido de agua ×1,5",
+   "mix": {
+    "constante": 0.2,
+    "regular": 0.4,
+    "esporadico": 0.4
+   },
+   "simulator": {
+    "users": 1500,
+    "weighedDayFraction": 0.3257244897959184,
+    "mealsCompleteDayFraction": 0.40676190476190477,
+    "eligibleDayFraction": 0.3668061224489796,
+    "appExpenditureRelativeError": {
+     "mean": 0.025918248096745877,
+     "sd": 0.12046792070532625
+    },
+    "loggedIntakeRelativeError": {
+     "mean": -0.14569124638075914,
+     "sd": 0.16066372129568016
+    },
+    "scaleMinusTrueWeightRelative": {
+     "mean": 0.0008819603027353587,
+     "sd": 0.013828546422328312
+    },
+    "byGoal": {
+     "gain": {
+      "users": 218,
+      "meanChangeKg": 1.968105774790356,
+      "sdChangeKg": 1.1618688271870188,
+      "meanAbsWeeklyChangeKg": 0.14752442727393192
+     },
+     "lose": {
+      "users": 896,
+      "meanChangeKg": -3.6811333793777345,
+      "sdChangeKg": 1.8810760452413016,
+      "meanAbsWeeklyChangeKg": 0.18456622903233408
+     },
+     "maintain": {
+      "users": 386,
+      "meanChangeKg": -0.004017339212506685,
+      "sdChangeKg": 0.7580308897559291,
+      "meanAbsWeeklyChangeKg": 0.12661128241690722
+     }
+    },
+    "byArchetype": {
+     "constante": {
+      "users": 279,
+      "weighedDayFraction": 0.6997659278765269,
+      "eligibleDayFraction": 0.7990088508521688
+     },
+     "esporadico": {
+      "users": 607,
+      "weighedDayFraction": 0.12483609588810812,
+      "eligibleDayFraction": 0.11168174024140134
+     },
+     "regular": {
+      "users": 614,
+      "weighedDayFraction": 0.35435917037824904,
+      "eligibleDayFraction": 0.42263012696935454
+     }
+    }
+   },
+   "v2NotReadyReasons": {
+    "En FECHA a FECHA hay N de N días energéticos evaluables.": 56876,
+    "En FECHA a FECHA faltan pesajes: se requieren N días distintos en cada mitad de N días (hay N y N).": 46118,
+    "Falta un pesaje de los últimos N días del periodo.": 17464,
+    "Los cambios semanales superan el límite inicial de N kg por semana para esta proyección.": 7813
+   },
+   "horizons": {
+    "7": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 12563,
+       "emissionRate": 0.3988253968253968,
+       "evaluable": 8316,
+       "vsObserved": {
+        "n": 8316,
+        "mae": 0.7601911976911944,
+        "rmse": 0.9834786927561467,
+        "bias": 0.038413900913900956,
+        "medianAe": 0.6000000000000014,
+        "p90Ae": 1.5999999999999943
+       },
+       "vsTruth": {
+        "n": 12563,
+        "mae": 0.5652047694322473,
+        "rmse": 0.7319974068249688,
+        "bias": 0.001448210600613328,
+        "medianAe": 0.45700135707743783,
+        "p90Ae": 1.1888373599848876
+       }
+      },
+      "constant-last": {
+       "emitted": 18226,
+       "emissionRate": 0.5786031746031746,
+       "evaluable": 10638,
+       "vsObserved": {
+        "n": 10638,
+        "mae": 0.9548035344989614,
+        "rmse": 1.2362053266755806,
+        "bias": 0.287948862568151,
+        "medianAe": 0.7999999999999972,
+        "p90Ae": 2
+       },
+       "vsTruth": {
+        "n": 18226,
+        "mae": 0.8367872602690027,
+        "rmse": 1.0888614388912679,
+        "bias": 0.18106349763779345,
+        "medianAe": 0.6711158151827661,
+        "p90Ae": 1.7696054711672815
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 203,
+       "emissionRate": 0.0064444444444444445,
+       "evaluable": 180,
+       "vsObserved": {
+        "n": 180,
+        "mae": 0.6376733333333333,
+        "rmse": 0.8052315377165336,
+        "bias": 0.03123111111110997,
+        "medianAe": 0.5349499999999985,
+        "p90Ae": 1.2999999999999972
+       },
+       "vsTruth": {
+        "n": 203,
+        "mae": 0.4776567779074964,
+        "rmse": 0.6008730406006241,
+        "bias": 0.05545021209268613,
+        "medianAe": 0.41380466447524356,
+        "p90Ae": 0.9264607951274542
+       }
+      },
+      "balance-7700": {
+       "emitted": 8142,
+       "emissionRate": 0.25847619047619047,
+       "evaluable": 6184,
+       "vsObserved": {
+        "n": 6184,
+        "mae": 0.8587355676994204,
+        "rmse": 1.104533620299389,
+        "bias": -0.41443078916256804,
+        "medianAe": 0.6961856060606166,
+        "p90Ae": 1.7991958041958043
+       },
+       "vsTruth": {
+        "n": 8142,
+        "mae": 0.704626852881071,
+        "rmse": 0.9028050589467354,
+        "bias": -0.4310569160680203,
+        "medianAe": 0.5750024086830514,
+        "p90Ae": 1.4757477353439867
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 12421,
+       "vsObserved": {
+        "n": 12421,
+        "mae": 0.5568066095156382,
+        "rmse": 0.7215719611677727,
+        "bias": 0.06508988269880553,
+        "medianAe": 0.4502694600867301,
+        "p90Ae": 1.1733362478186677
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 8316,
+      "users": 1116,
+      "methods": {
+       "constant-anchor": {
+        "n": 8316,
+        "vsObserved": {
+         "n": 8316,
+         "mae": 0.7601911976911944,
+         "rmse": 0.9834786927561467,
+         "bias": 0.038413900913900956,
+         "medianAe": 0.6000000000000014,
+         "p90Ae": 1.5999999999999943
+        }
+       },
+       "constant-last": {
+        "n": 8316,
+        "vsObserved": {
+         "n": 8316,
+         "mae": 0.9483104858104894,
+         "rmse": 1.2281281535018098,
+         "bias": 0.2947510822510815,
+         "medianAe": 0.7999999999999972,
+         "p90Ae": 2
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 180,
+        "vsObserved": {
+         "n": 180,
+         "mae": 0.6376733333333333,
+         "rmse": 0.8052315377165336,
+         "bias": 0.03123111111110997,
+         "medianAe": 0.5349499999999985,
+         "p90Ae": 1.2999999999999972
+        }
+       },
+       "balance-7700": {
+        "n": 6184,
+        "vsObserved": {
+         "n": 6184,
+         "mae": 0.8587355676994204,
+         "rmse": 1.104533620299389,
+         "bias": -0.41443078916256804,
+         "medianAe": 0.6961856060606166,
+         "p90Ae": 1.7991958041958043
+        }
+       },
+       "oracle": {
+        "n": 8316,
+        "vsObserved": {
+         "n": 8316,
+         "mae": 0.5477541358084177,
+         "rmse": 0.7136617926818921,
+         "bias": 0.03307572447058461,
+         "medianAe": 0.4399262161623625,
+         "p90Ae": 1.1666194018553284
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 6184,
+       "users": 777,
+       "mean": 0.10252599460757099,
+       "lo": 0.09005248655507599,
+       "hi": 0.11538974079692889
+      },
+      "constantLastMinusConstantMae": {
+       "n": 8316,
+       "users": 1116,
+       "mean": 0.18811928811928796,
+       "lo": 0.17230926841026864,
+       "hi": 0.20529653339775306
+      },
+      "floorMae": 0.5477541358084177,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.7601911976911944,
+       "requiredMae": 0.5601911976911944,
+       "requiredGainKg": 0.19999999999999996,
+       "floorMae": 0.5477541358084177,
+       "reachable": true
+      }
+     },
+     "common": {
+      "n": 180,
+      "users": 85,
+      "methods": {
+       "constant-anchor": {
+        "n": 180,
+        "vsObserved": {
+         "n": 180,
+         "mae": 0.6044444444444448,
+         "rmse": 0.7614496408532587,
+         "bias": 0.11833333333333312,
+         "medianAe": 0.5249999999999986,
+         "p90Ae": 1.2000000000000028
+        }
+       },
+       "constant-last": {
+        "n": 180,
+        "vsObserved": {
+         "n": 180,
+         "mae": 0.8602777777777769,
+         "rmse": 1.0896801263571692,
+         "bias": 0.3458333333333326,
+         "medianAe": 0.7000000000000028,
+         "p90Ae": 1.8500000000000014
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 180,
+        "vsObserved": {
+         "n": 180,
+         "mae": 0.6376733333333333,
+         "rmse": 0.8052315377165336,
+         "bias": 0.03123111111110997,
+         "medianAe": 0.5349499999999985,
+         "p90Ae": 1.2999999999999972
+        }
+       },
+       "balance-7700": {
+        "n": 180,
+        "vsObserved": {
+         "n": 180,
+         "mae": 0.6401865079365087,
+         "rmse": 0.844146077643581,
+         "bias": -0.2734025974025974,
+         "medianAe": 0.5114610389610448,
+         "p90Ae": 1.2586688311688192
+        }
+       },
+       "oracle": {
+        "n": 180,
+        "vsObserved": {
+         "n": 180,
+         "mae": 0.4492559427093933,
+         "rmse": 0.5847016287627504,
+         "bias": -0.019202958209428782,
+         "medianAe": 0.3510421469923273,
+         "p90Ae": 0.92927666526937
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 180,
+       "users": 85,
+       "mean": 0.0332288888888885,
+       "lo": -0.000737433155080794,
+       "hi": 0.06744593023255815
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.6044444444444448,
+      "requiredMae": 0.4044444444444448,
+      "requiredGainKg": 0.2,
+      "floorMae": 0.4492559427093933,
+      "reachable": false
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 4166,
+       "testRows": 4150,
+       "conformalHalfWidth": 1.6000000000000085,
+       "conformal": {
+        "n": 4150,
+        "coverage": 0.9089156626506024,
+        "width": 3.200000000000201
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 96,
+       "testRows": 84,
+       "conformalHalfWidth": 1.4401999999999973,
+       "conformal": {
+        "n": 84,
+        "coverage": 0.9642857142857143,
+        "width": 2.8803999999999967
+       },
+       "native": {
+        "n": 84,
+        "coverage": 0.39285714285714285,
+        "width": 0.7559523809523808
+       }
+      }
+     },
+     "strata": {
+      "goal:lose": {
+       "origins": 18816,
+       "constantEmission": 0.40481505102040816,
+       "v2Emission": 0.0073873299319727895,
+       "constantMae": 0.7526768075859361,
+       "commonN": 124,
+       "commonConstantMae": 0.5754032258064522,
+       "commonV2Mae": 0.5936322580645161
+      },
+      "goal:gain": {
+       "origins": 4578,
+       "constantEmission": 0.3977719528178244,
+       "v2Emission": 0.0061162079510703364,
+       "constantMae": 0.789687756778964,
+       "commonN": 26,
+       "commonConstantMae": 0.6865384615384619,
+       "commonV2Mae": 0.7565769230769239
+      },
+      "goal:maintain": {
+       "origins": 8106,
+       "constantEmission": 0.3855169010609425,
+       "v2Emission": 0.0044411547002220575,
+       "constantMae": 0.7612420225822297,
+       "commonN": 30,
+       "commonConstantMae": 0.6533333333333329,
+       "commonV2Mae": 0.7166599999999995
+      },
+      "arch:regular": {
+       "origins": 12894,
+       "constantEmission": 0.45587094772762526,
+       "v2Emission": 0.00023266635644485808,
+       "constantMae": 0.7671941226335134,
+       "commonN": 1,
+       "commonConstantMae": 0.6000000000000014,
+       "commonV2Mae": 0.6000000000000014
+      },
+      "arch:constante": {
+       "origins": 5859,
+       "constantEmission": 0.8221539511862093,
+       "v2Emission": 0.034135518006485746,
+       "constantMae": 0.7482248520710073,
+       "commonN": 179,
+       "commonConstantMae": 0.6044692737430171,
+       "commonV2Mae": 0.6378837988826815
+      },
+      "arch:esporadico": {
+       "origins": 12747,
+       "constantEmission": 0.1465442849297874,
+       "v2Emission": 0,
+       "constantMae": 0.8068840579710133,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      }
+     }
+    },
+    "28": {
+     "origins": 31500,
+     "methods": {
+      "constant-anchor": {
+       "emitted": 12563,
+       "emissionRate": 0.3988253968253968,
+       "evaluable": 7559,
+       "vsObserved": {
+        "n": 7559,
+        "mae": 0.8943048022225207,
+        "rmse": 1.148180975652754,
+        "bias": 0.24181108612250315,
+        "medianAe": 0.7000000000000028,
+        "p90Ae": 1.8999999999999915
+       },
+       "vsTruth": {
+        "n": 12563,
+        "mae": 0.6817537549565487,
+        "rmse": 0.8760711794840551,
+        "bias": 0.18084838385861804,
+        "medianAe": 0.5556733419502109,
+        "p90Ae": 1.426565061457623
+       }
+      },
+      "constant-last": {
+       "emitted": 18226,
+       "emissionRate": 0.5786031746031746,
+       "evaluable": 9752,
+       "vsObserved": {
+        "n": 9752,
+        "mae": 1.120975184577518,
+        "rmse": 1.4387584551010262,
+        "bias": 0.45855721903199254,
+        "medianAe": 0.9000000000000057,
+        "p90Ae": 2.3499999999999943
+       },
+       "vsTruth": {
+        "n": 18226,
+        "mae": 0.9396526996291534,
+        "rmse": 1.213674568848004,
+        "bias": 0.36198386428905893,
+        "medianAe": 0.758831526668807,
+        "p90Ae": 1.9833335823865639
+       }
+      },
+      "observed-weekly-v2": {
+       "emitted": 203,
+       "emissionRate": 0.0064444444444444445,
+       "evaluable": 178,
+       "vsObserved": {
+        "n": 178,
+        "mae": 1.1361797752808989,
+        "rmse": 1.4635869030984634,
+        "bias": -0.04585168539325791,
+        "medianAe": 0.8654000000000046,
+        "p90Ae": 2.4004000000000048
+       },
+       "vsTruth": {
+        "n": 203,
+        "mae": 1.0121456526996921,
+        "rmse": 1.274030922630145,
+        "bias": -0.026211265040027777,
+        "medianAe": 0.8934924116868217,
+        "p90Ae": 2.092928893663718
+       }
+      },
+      "balance-7700": {
+       "emitted": 8142,
+       "emissionRate": 0.25847619047619047,
+       "evaluable": 5822,
+       "vsObserved": {
+        "n": 5822,
+        "mae": 1.8614366457996427,
+        "rmse": 2.319653894253666,
+        "bias": -1.5964092666351613,
+        "medianAe": 1.5803069657615154,
+        "p90Ae": 3.7966060606060665
+       },
+       "vsTruth": {
+        "n": 8142,
+        "mae": 1.817715602488555,
+        "rmse": 2.223286550282831,
+        "bias": -1.616100042409886,
+        "medianAe": 1.5910802678487954,
+        "p90Ae": 3.6083088254061124
+       }
+      },
+      "oracle": {
+       "emitted": 31500,
+       "emissionRate": 1,
+       "evaluable": 12017,
+       "vsObserved": {
+        "n": 12017,
+        "mae": 0.553096135717469,
+        "rmse": 0.7190057694709214,
+        "bias": 0.06688410876666179,
+        "medianAe": 0.44523837610554295,
+        "p90Ae": 1.1672900987092447
+       },
+       "vsTruth": {
+        "n": 31500,
+        "mae": 0,
+        "rmse": 0,
+        "bias": 0,
+        "medianAe": 0,
+        "p90Ae": 0
+       }
+      }
+     },
+     "wide": {
+      "n": 7559,
+      "users": 994,
+      "methods": {
+       "constant-anchor": {
+        "n": 7559,
+        "vsObserved": {
+         "n": 7559,
+         "mae": 0.8943048022225207,
+         "rmse": 1.148180975652754,
+         "bias": 0.24181108612250315,
+         "medianAe": 0.7000000000000028,
+         "p90Ae": 1.8999999999999915
+        }
+       },
+       "constant-last": {
+        "n": 7559,
+        "vsObserved": {
+         "n": 7559,
+         "mae": 1.1258235216298433,
+         "rmse": 1.444426955139636,
+         "bias": 0.46865987564492695,
+         "medianAe": 0.9000000000000057,
+         "p90Ae": 2.3999999999999915
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 178,
+        "vsObserved": {
+         "n": 178,
+         "mae": 1.1361797752808989,
+         "rmse": 1.4635869030984634,
+         "bias": -0.04585168539325791,
+         "medianAe": 0.8654000000000046,
+         "p90Ae": 2.4004000000000048
+        }
+       },
+       "balance-7700": {
+        "n": 5822,
+        "vsObserved": {
+         "n": 5822,
+         "mae": 1.8614366457996427,
+         "rmse": 2.319653894253666,
+         "bias": -1.5964092666351613,
+         "medianAe": 1.5803069657615154,
+         "p90Ae": 3.7966060606060665
+        }
+       },
+       "oracle": {
+        "n": 7559,
+        "vsObserved": {
+         "n": 7559,
+         "mae": 0.5464593522023229,
+         "rmse": 0.7100239077362689,
+         "bias": 0.050788021863724934,
+         "medianAe": 0.439566711535214,
+         "p90Ae": 1.1586127539297308
+        }
+       }
+      },
+      "balance7700MinusConstantMae": {
+       "n": 5822,
+       "users": 750,
+       "mean": 0.9673624444942532,
+       "lo": 0.8787437917215322,
+       "hi": 1.050920557953164
+      },
+      "constantLastMinusConstantMae": {
+       "n": 7559,
+       "users": 994,
+       "mean": 0.2315187194073285,
+       "lo": 0.213037177063642,
+       "hi": 0.25075748090647326
+      },
+      "floorMae": 0.5464593522023229,
+      "toBeat": {
+       "reference": "constant-anchor",
+       "referenceMae": 0.8943048022225207,
+       "requiredMae": 0.6943048022225207,
+       "requiredGainKg": 0.20000000000000007,
+       "floorMae": 0.5464593522023229,
+       "reachable": true
+      }
+     },
+     "common": {
+      "n": 178,
+      "users": 89,
+      "methods": {
+       "constant-anchor": {
+        "n": 178,
+        "vsObserved": {
+         "n": 178,
+         "mae": 0.7567415730337085,
+         "rmse": 0.9673896302055419,
+         "bias": 0.2769662921348317,
+         "medianAe": 0.600000000000005,
+         "p90Ae": 1.5999999999999943
+        }
+       },
+       "constant-last": {
+        "n": 178,
+        "vsObserved": {
+         "n": 178,
+         "mae": 1.0188202247191012,
+         "rmse": 1.3246209973108736,
+         "bias": 0.5446629213483145,
+         "medianAe": 0.8499999999999943,
+         "p90Ae": 2.25
+        }
+       },
+       "observed-weekly-v2": {
+        "n": 178,
+        "vsObserved": {
+         "n": 178,
+         "mae": 1.1361797752808989,
+         "rmse": 1.4635869030984634,
+         "bias": -0.04585168539325791,
+         "medianAe": 0.8654000000000046,
+         "p90Ae": 2.4004000000000048
+        }
+       },
+       "balance-7700": {
+        "n": 178,
+        "vsObserved": {
+         "n": 178,
+         "mae": 1.7188275207938117,
+         "rmse": 2.2078369317407205,
+         "bias": -1.3053648037355896,
+         "medianAe": 1.3449350649350649,
+         "p90Ae": 3.544285714285735
+        }
+       },
+       "oracle": {
+        "n": 178,
+        "vsObserved": {
+         "n": 178,
+         "mae": 0.5324595653333514,
+         "rmse": 0.6973791106368538,
+         "bias": -0.011151814790754368,
+         "medianAe": 0.4049049001761418,
+         "p90Ae": 1.1746733692998674
+        }
+       }
+      },
+      "v2MinusConstantMae": {
+       "n": 178,
+       "users": 89,
+       "mean": 0.3794382022471903,
+       "lo": 0.25706739130434736,
+       "hi": 0.513064
+      }
+     },
+     "toBeat": {
+      "reference": "constant-anchor",
+      "referenceMae": 0.7567415730337085,
+      "requiredMae": 0.5567415730337084,
+      "requiredGainKg": 0.20000000000000007,
+      "floorMae": 0.5324595653333514,
+      "reachable": true
+     },
+     "intervals": {
+      "constant-anchor": {
+       "calibrationRows": 3800,
+       "testRows": 3759,
+       "conformalHalfWidth": 1.8999999999999915,
+       "conformal": {
+        "n": 3759,
+        "coverage": 0.8978451715881883,
+        "width": 3.799999999999762
+       },
+       "native": null
+      },
+      "observed-weekly-v2": {
+       "calibrationRows": 99,
+       "testRows": 79,
+       "conformalHalfWidth": 2.5496000000000123,
+       "conformal": {
+        "n": 79,
+        "coverage": 0.9367088607594937,
+        "width": 5.099200000000015
+       },
+       "native": {
+        "n": 79,
+        "coverage": 0.6962025316455697,
+        "width": 2.94932151898734
+       }
+      }
+     },
+     "strata": {
+      "goal:lose": {
+       "origins": 18816,
+       "constantEmission": 0.40481505102040816,
+       "v2Emission": 0.0073873299319727895,
+       "constantMae": 0.931002381467851,
+       "commonN": 123,
+       "commonConstantMae": 0.7556910569105698,
+       "commonV2Mae": 1.1340097560975615
+      },
+      "goal:gain": {
+       "origins": 4578,
+       "constantEmission": 0.3977719528178244,
+       "v2Emission": 0.0061162079510703364,
+       "constantMae": 0.8333333333333334,
+       "commonN": 25,
+       "commonConstantMae": 0.7840000000000011,
+       "commonV2Mae": 1.2235839999999982
+      },
+      "goal:maintain": {
+       "origins": 8106,
+       "constantEmission": 0.3855169010609425,
+       "v2Emission": 0.0044411547002220575,
+       "constantMae": 0.8385837372105553,
+       "commonN": 30,
+       "commonConstantMae": 0.7383333333333331,
+       "commonV2Mae": 1.0722399999999996
+      },
+      "arch:regular": {
+       "origins": 12894,
+       "constantEmission": 0.45587094772762526,
+       "v2Emission": 0.00023266635644485808,
+       "constantMae": 0.9108766233766233,
+       "commonN": 3,
+       "commonConstantMae": 0.44999999999999574,
+       "commonV2Mae": 0.583466666666664
+      },
+      "arch:constante": {
+       "origins": 5859,
+       "constantEmission": 0.8221539511862093,
+       "v2Emission": 0.034135518006485746,
+       "constantMae": 0.8774697336561773,
+       "commonN": 175,
+       "commonConstantMae": 0.7620000000000008,
+       "commonV2Mae": 1.1456548571428569
+      },
+      "arch:esporadico": {
+       "origins": 12747,
+       "constantEmission": 0.1465442849297874,
+       "v2Emission": 0,
+       "constantMae": 0.947277936962751,
+       "commonN": 0,
+       "commonConstantMae": null,
+       "commonV2Mae": null
+      }
+     }
+    }
+   }
+  }
+ },
+ "paramsHash": "f9edbafe52a277a9"
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getProjection, saveProjection, restartProjectionPeriod } from '../services/projectionService.js'
 import WeeklyResearchPanel from './WeeklyResearchPanel.jsx'
+import ForecastPanel from './ForecastPanel.jsx'
 const button='min-h-12 rounded-xl border border-line px-4 disabled:opacity-50'
 const kg=value=>Number.isFinite(value)?`${value.toFixed(2)} kg`:'No disponible'
 function Evaluation({summary}){
@@ -34,6 +35,7 @@ export default function ProjectionPanel({timezone,refreshToken}){
     {!data?<p role="status">Consultando historial de proyección...</p>:<>
       <ProjectionDetails data={data} busy={busy} onSave={()=>void save()}/>
     </>}
+    <ForecastPanel timezone={timezone} refreshToken={refreshToken}/>
     <WeeklyResearchPanel projectionId={researchIssue??data?.history[0]?.id}/>
   </section>
 }

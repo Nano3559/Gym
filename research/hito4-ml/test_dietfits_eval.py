@@ -35,7 +35,7 @@ def fixture(n=40):
         activity=25+rng.uniform(0,15)
         delta=-4+(cal-2500)*.002-(activity*weight-3000)*.001
         for code,month in d.TIME_MAP.items():
-            # End-of-interval calories deliberately differ from origin features.
+            
             rows.append(dict(study_id=f'p{i}',time=code,weight_gcrc=str(weight+delta*min(month,6)/3),cal=str(cal if month==0 else cal+900),par_kcal_kg_day=str(activity)))
     return pd.DataFrame(rows)
 

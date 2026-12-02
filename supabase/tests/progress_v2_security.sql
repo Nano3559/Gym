@@ -1,4 +1,4 @@
--- Base de pruebas con migraciones hasta 20. Transacción revertida.
+
 begin;
 insert into auth.users(id,email) values
 ('11000000-0000-4000-8000-000000000001','sprint1-a@example.invalid'),
@@ -43,7 +43,7 @@ do $$ begin
   if found then raise exception 'Otro usuario quitó pausa'; end if;
 end $$;
 reset role;
--- Administrador: incluso insert directo a tabla respeta la pausa.
+
 do $$ begin
   begin
     insert into public.progress_projections(user_id,as_of,timezone,method_version,operation_id,snapshot)

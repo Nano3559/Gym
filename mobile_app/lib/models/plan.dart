@@ -1,4 +1,4 @@
-/// Representa una fila de la tabla `planes` en Supabase.
+
 class Plan {
   final String id;
   final String? codigo;
@@ -33,8 +33,8 @@ class Plan {
   String get precioFormateado => 'Bs. ${precio.toStringAsFixed(0)}';
 }
 
-/// Datos de ejemplo para poder ver la pantalla mientras se prueba,
-/// o si Supabase no responde. No se usan si la consulta real funciona.
+
+
 final List<Plan> mockPlanes = [
   Plan(
     id: '1',

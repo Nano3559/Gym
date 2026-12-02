@@ -1,5 +1,5 @@
--- Disposable local PostgreSQL with migrations through 24. Never run on gym data.
--- Integration assertions, not counted by the web runner. All fixtures roll back.
+
+
 begin;
 insert into auth.users(id,email) values
 ('18000000-0000-4000-8000-000000000001','weekly-a@example.invalid'),

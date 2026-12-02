@@ -1,13 +1,13 @@
-// Lógica pura del módulo de Reportes.
-//
-// Se separa del hook para poder probar los cálculos sin React, sin DOM y sin
-// red. El esquema real NO tiene `profiles.role`: el rol funcional vive en
-// `app_metadata.gym_role` (admin | reception | trainer | member) y el personal
-// de recepción/entrenadores se registra en `staff_accounts`.
-//
-// Por eso el total de clientes se calcula como:
-//   perfiles únicos  -  personal conocido (staff_accounts + cuentas de staff
-//   actuales + correos de respaldo que `current_gym_role()` trata como staff).
+
+
+
+
+
+
+
+
+
+
 
 export const METHOD_KEYS = ['efectivo', 'qr', 'transferencia', 'tarjeta', 'yape_plin']
 
@@ -19,17 +19,17 @@ export const METHOD_NAMES = {
   yape_plin: 'Yape/Plin',
 }
 
-// Roles que `public.current_gym_role()` puede devolver para personal.
+
 export const STAFF_ROLES = ['admin', 'reception', 'trainer']
 
-// Correos que la función SQL `current_gym_role()` clasifica como staff aunque
-// el usuario no tenga `app_metadata.gym_role` explícito.
+
+
 export const STAFF_FALLBACK_EMAILS = ['admin@ironforge.com', 'recepcion@ironforge.com']
 
 export const EMPTY_METHOD_VALUES = () =>
   Object.fromEntries(METHOD_KEYS.map((method) => [method, 0]))
 
-// Estado "sin datos": null distingue "no disponible" de un cero válido.
+
 export function emptyReportValues() {
   return {
     payments: [],
@@ -85,10 +85,10 @@ export function aggregateIncomes(payments = [], posSales = []) {
   }
 }
 
-// Calcula indicadores por PERSONA ÚNICA (user_id), no por membresía.
-// - activas: al menos una membresía 'activa' o 'por_vencer'.
-// - vencidas: al menos una 'vencida' y ninguna 'activa'/'por_vencer'.
-// - totalClientes: perfiles únicos que no son personal.
+
+
+
+
 export function computeClientIndicators({
   memberships = [],
   profiles = [],
@@ -110,8 +110,8 @@ export function computeClientIndicators({
 
   const clientIds = new Set(clientProfiles.map((profile) => profile.id))
 
-  // Agrupar TODOS los estados por usuario antes de clasificar. Así la
-  // clasificación no depende del orden en que llegan las membresías.
+  
+  
   const statesByUser = new Map()
   for (const membership of memberships) {
     if (!membership) continue
@@ -129,7 +129,7 @@ export function computeClientIndicators({
   for (const states of statesByUser.values()) {
     const hasActiveOrPending = states.has('activa') || states.has('por_vencer')
     if (hasActiveOrPending) {
-      // Si tiene activas y vencidas, prevalece como activo.
+      
       activas += 1
     } else if (states.has('vencida')) {
       vencidas += 1
@@ -157,7 +157,7 @@ export function buildReportData({
   }
 }
 
-// null representa "no disponible" y NO debe mostrarse como cero.
+
 export function fmtInt(value) {
   if (value == null || Number.isNaN(Number(value))) return '—'
   return String(Math.round(Number(value))).replace(/\B(?=(\d{3})+(?!\d))/g, '.')

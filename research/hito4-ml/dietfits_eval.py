@@ -138,7 +138,7 @@ def conformal_radius(actual, prediction, alpha=.10):
 
 
 def paired_improvement(actual, prediction, baseline, repetitions=2000):
-    # Primary test has exactly one pair per person: bootstrap units are participants.
+    
     errors = np.abs(np.asarray(actual) - np.asarray(baseline)) - np.abs(np.asarray(actual) - np.asarray(prediction))
     if not len(errors) or not np.isfinite(errors).all():
         raise ValueError("No hay errores válidos para comparar.")
@@ -162,7 +162,7 @@ def verify_review(review, source_hash):
 
 
 def fit_candidates(train, validation):
-    # Imported only here: auditing and the core tests need no scikit-learn installation.
+    
     from sklearn.pipeline import Pipeline
     from sklearn.impute import SimpleImputer
     from sklearn.preprocessing import StandardScaler
@@ -186,7 +186,7 @@ def fit_candidates(train, validation):
             fitted = pipeline(HistGradientBoostingRegressor(max_leaf_nodes=leaves, max_iter=100, learning_rate=.05, min_samples_leaf=20, early_stopping=False, random_state=SEED)).fit(train[FEATURES], train.delta_kg)
             error = metrics(validation.delta_kg, fitted.predict(validation[FEATURES]))["mae_kg"]
             candidates.append((error, f"boost-leaves-{leaves}", fitted))
-    # Selection is frozen before any calibration or test labels are inspected.
+    
     selected = min(candidates, key=lambda item: (item[0], item[1]))
     return selected, {"ridge_validation_mae_kg": ridge[0], "boosting_tested": boost_gate,
                       "selection": "validation_only", "candidates": [{"name": name, "validation_mae_kg": error} for error, name, _ in candidates]}

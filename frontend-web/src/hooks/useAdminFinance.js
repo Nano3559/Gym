@@ -15,9 +15,9 @@ import {
   hasFinanceSession,
 } from '../services/financeService'
 
-// Estado inicial honesto: ningún importe ficticio. Mientras `loading` sea
-// verdadero o los indicadores no estén disponibles, los valores permanecen en
-// `null` para que el Dashboard muestre «—» en lugar de un cero engañoso.
+
+
+
 const UNAVAILABLE = {
   currentIncome: null,
   previousIncome: null,
@@ -40,18 +40,18 @@ function errorMessage(error) {
   return error.message || String(error)
 }
 
-/**
- * Indicadores financieros del Dashboard.
- *
- * Reutiliza el servicio y la lógica ya probados de Finanzas:
- * - `fetchFinanceRows` consulta las tres fuentes con paginación y rango.
- * - `fetchAllRows` pagina `profiles`, `memberships` y los pagos necesarios
- *   para conservar la fórmula actual de altas/bajas.
- *
- * Los importes financieros y los indicadores de personas se resuelven por
- * separado: un fallo de personas no oculta los importes, y un fallo
- * financiero invalida todos los importes.
- */
+
+
+
+
+
+
+
+
+
+
+
+
 export default function useAdminFinance({ financeSource = defaultFinanceSource } = {}) {
   const { configured, client } = financeSource || {}
   const [state, setState] = useState({ ...UNAVAILABLE, loading: true })
@@ -61,8 +61,8 @@ export default function useAdminFinance({ financeSource = defaultFinanceSource }
     const requestId = requestRef.current + 1
     requestRef.current = requestId
 
-    // Invalida de inmediato: ninguna cifra anterior puede presentarse como
-    // actual mientras se consulta la nueva información.
+    
+    
     setState((current) => ({ ...current, ...UNAVAILABLE, loading: true }))
 
     const stillCurrent = () => requestId === requestRef.current
@@ -95,7 +95,7 @@ export default function useAdminFinance({ financeSource = defaultFinanceSource }
         throw new Error('No se pudo calcular el período financiero.')
       }
 
-      // --- Fuentes financieras: actual y anterior ---
+      
       let snapshot = null
       let financeAvailable = false
       let financeError = ''
@@ -115,7 +115,7 @@ export default function useAdminFinance({ financeSource = defaultFinanceSource }
         financeError = `No se pudieron cargar los indicadores financieros: ${errorMessage(financeFailure)}`
       }
 
-      // --- Indicadores de personas: independientes de los importes ---
+      
       let people = null
       let peopleAvailable = false
       let peopleError = ''
@@ -133,9 +133,9 @@ export default function useAdminFinance({ financeSource = defaultFinanceSource }
             .gte('fecha_vencimiento', currentQuery.start)
             .lt('fecha_vencimiento', currentQuery.end)
             .order('user_id', { ascending: true })),
-          // Pagos necesarios para conservar la fórmula actual de `churned`:
-          // una membresía vencida cuenta como renovada si el usuario tiene
-          // algún pago completado entre el mes anterior y el actual.
+          
+          
+          
           fetchAllRows(() => client
             .from('payments')
             .select('id, user_id, created_at')
