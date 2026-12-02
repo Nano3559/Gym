@@ -1,0 +1,147 @@
+{
+  "uid": "ironforge-admin",
+  "title": "IronForge · Resumen",
+  "tags": ["ironforge", "gimnasio"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": { "from": "now-30d", "to": "now" },
+  "graphTooltip": 0,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Ingresos por mes (pagos completados)",
+      "description": "Suma de payments con estado completado. No incluye pendientes ni fallidos.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyBs",
+          "custom": { "drawStyle": "bars", "fillOpacity": 35 }
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('month', created_at) AS time, SUM(monto)::double precision AS \"Ingresos\" FROM public.payments WHERE estado_pago = 'completado' AND $__timeFilter(created_at) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Ventas POS por día",
+      "description": "Total de ventas registradas en pos_sales.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyBs",
+          "custom": { "drawStyle": "line", "fillOpacity": 10 }
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('day', created_at) AS time, SUM(total)::double precision AS \"Ventas\" FROM public.pos_sales WHERE $__timeFilter(created_at) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Asistencias por día",
+      "description": "Ingresos permitidos y denegados según gym_attendance.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 },
+      "fieldConfig": {
+        "defaults": { "unit": "short", "custom": { "drawStyle": "bars", "fillOpacity": 40 } },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('day', fecha) AS time, COUNT(*) FILTER (WHERE estado = 'permitido')::double precision AS \"Permitidas\", COUNT(*) FILTER (WHERE estado = 'denegado')::double precision AS \"Denegadas\" FROM public.gym_attendance WHERE $__timeFilter(fecha) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "barchart",
+      "title": "Membresías por estado",
+      "description": "Estado actual de las membresías: activa, por_vencer, vencida o cancelada.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT estado AS \"Estado\", COUNT(*)::bigint AS \"Socios\" FROM public.memberships GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "barchart",
+      "title": "Socios activos por plan",
+      "description": "Cuántos socios con membresía activa tiene cada plan.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT p.nombre AS \"Plan\", COUNT(*)::bigint AS \"Socios\" FROM public.memberships m JOIN public.plans p ON p.id = m.plan_id WHERE m.estado = 'activa' GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Últimos cierres de caja",
+      "description": "Diferencias declaradas al cerrar cada turno.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 24 },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": { "showHeader": true },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT to_char(inicio, 'YYYY-MM-DD HH24:MI') AS \"Inicio\", apertura_efectivo AS \"Apertura\", efectivo_esperado AS \"Esperado\", efectivo_declarado AS \"Declarado\", diferencia AS \"Diferencia\" FROM public.cash_register_sessions WHERE cierre IS NOT NULL AND $__timeFilter(inicio) ORDER BY inicio DESC LIMIT 20"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Productos con stock bajo",
+      "description": "Productos activos cuyo stock está en o por debajo del mínimo.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 24 },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": { "showHeader": true },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT nombre AS \"Producto\", stock AS \"Stock\", stock_minimo AS \"Mínimo\" FROM public.pos_products WHERE activo AND stock <= stock_minimo ORDER BY stock ASC"
+        }
+      ]
+    }
+  ]
+}

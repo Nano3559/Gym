@@ -1,0 +1,30 @@
+{
+  "uid": "ironforge-caja",
+  "title": "IronForge · Caja",
+  "description": "Últimos cierres de turno y diferencias entre esperado y declarado.",
+  "tags": ["ironforge", "caja"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Últimos cierres de caja",
+      "description": "Diferencias declaradas al cerrar cada turno.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 13, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT to_char(inicio, 'YYYY-MM-DD HH24:MI') AS \"Inicio\", apertura_efectivo AS \"Apertura\", efectivo_esperado AS \"Esperado\", efectivo_declarado AS \"Declarado\", diferencia AS \"Diferencia\" FROM public.cash_register_sessions WHERE cierre IS NOT NULL AND $__timeFilter(inicio) ORDER BY inicio DESC LIMIT 20"
+        }
+      ]
+    }
+  ]
+}

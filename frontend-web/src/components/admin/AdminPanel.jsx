@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { buildPanelSections } from '../../lib/panelSections'
+import { grafanaDashboardsForSection } from '../../lib/grafanaSectionMap'
 import {
   ClipboardCheck,
   Dumbbell,
@@ -18,6 +19,8 @@ import useAdminClients from '../../hooks/useAdminClients'
 import useReceptionCommerce from '../../hooks/useReceptionCommerce'
 import AttendanceControl from './AttendanceControl'
 import AdminDashboard from './AdminDashboard'
+import AdminGrafanaPanel from './AdminGrafanaPanel'
+import SectionGrafanaChart from './SectionGrafanaChart'
 import AdminReports from './AdminReports'
 import ClientsManagement from './ClientsManagement'
 import PlanManagement from './PlanManagement'
@@ -27,6 +30,14 @@ import { CashAudit, CashRegister } from './CashRegister'
 import AdminFinanceReports from './AdminFinanceReports'
 import StaffManagement from './StaffManagement'
 import GymSettings from './GymSettings'
+
+// Incrusta en cada sección los dashboards definidos en la tabla compartida.
+// Si Grafana no está configurado, SectionGrafanaChart no renderiza nada.
+function SectionGrafanaCharts({ sectionKey }) {
+  return grafanaDashboardsForSection(sectionKey).map(({ key, title }) => (
+    <SectionGrafanaChart key={key} dashboardKey={key} title={title} />
+  ))
+}
 
 export default function AdminPanel({
   open,
@@ -73,15 +84,15 @@ export default function AdminPanel({
     openCashRegister,
     closeCashRegister,
   } = useReceptionCommerce()
-  
+  // Al abrir/cerrar el panel, restablecer a Dashboard
   useEffect(() => {
     if (open) setTab('dashboard')
   }, [open])
 
-  
+  // Al cambiar de rol, restablecer a Dashboard para evitar estados inconsistentes
   useEffect(() => {
     if (!open) return
-    
+    // Solo restablecer si el nuevo rol cambia las secciones visibles
     const prevVisible = prevVisibleRef.current
     const newVisible = visible.map(s => s.key)
     if (prevVisible && JSON.stringify(prevVisible) !== JSON.stringify(newVisible)) {
@@ -188,77 +199,106 @@ export default function AdminPanel({
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {tab === 'dashboard' ? (
-          <AdminDashboard
-            isAdmin={isAdmin}
-            authUser={authUser}
-            authLoading={authLoading}
-            clients={clients}
-            accessAlerts={accessAlerts}
-            incomeToday={incomeToday}
-            onNewMember={onOpenNewMember}
-            onOpenPos={() => {
-              if (!cashSession) {
-                setTab('cash')
-                onToast('Abre la caja antes de iniciar ventas.', 'error')
-                return
-              }
-              setPosOpen(true)
-            }}
-            onOpenExpense={() => setExpenseOpen(true)}
-            onOpenProducts={() => setTab('products')}
-            onToast={onToast}
-            showReceptionActions={!isTrainer}
-          />
+          <>
+            <SectionGrafanaCharts sectionKey="dashboard" />
+            <AdminDashboard
+              isAdmin={isAdmin}
+              authUser={authUser}
+              authLoading={authLoading}
+              clients={clients}
+              accessAlerts={accessAlerts}
+              incomeToday={incomeToday}
+              onNewMember={onOpenNewMember}
+              onOpenPos={() => {
+                if (!cashSession) {
+                  setTab('cash')
+                  onToast('Abre la caja antes de iniciar ventas.', 'error')
+                  return
+                }
+                setPosOpen(true)
+              }}
+              onOpenExpense={() => setExpenseOpen(true)}
+              onOpenProducts={() => setTab('products')}
+              onToast={onToast}
+              showReceptionActions={!isTrainer}
+            />
+          </>
         ) : tab === 'clients' ? (
-          <ClientsManagement
-            clients={clients}
-            loading={clientsLoading}
-            error={clientsError}
-            onRenewMembership={renewMembership}
-            onToast={onToast}
-            onNewMember={onOpenNewMember}
-            onGetHistory={getClientHistory}
-            onUpdateClient={updateClient}
-            onFreezeMembership={freezeMembership}
-            isAdmin={isAdmin}
-          />
+          <>
+            <SectionGrafanaCharts sectionKey="clients" />
+            <ClientsManagement
+              clients={clients}
+              loading={clientsLoading}
+              error={clientsError}
+              onRenewMembership={renewMembership}
+              onToast={onToast}
+              onNewMember={onOpenNewMember}
+              onGetHistory={getClientHistory}
+              onUpdateClient={updateClient}
+              onFreezeMembership={freezeMembership}
+              isAdmin={isAdmin}
+            />
+          </>
         ) : tab === 'attendance' ? (
-          <AttendanceControl
-            clients={clients}
-            attendance={attendance}
-            onRegisterAttendance={registerAttendance}
-            onToast={onToast}
-            onBlockedAccess={handleBlockedAccess}
-          />
+          <>
+            <SectionGrafanaCharts sectionKey="attendance" />
+            <AttendanceControl
+              clients={clients}
+              attendance={attendance}
+              onRegisterAttendance={registerAttendance}
+              onToast={onToast}
+              onBlockedAccess={handleBlockedAccess}
+            />
+          </>
         ) : tab === 'cash' && !isTrainer ? (
-          <CashRegister
-            session={cashSession}
-            sessions={cashSessions}
-            sales={sales}
-            expenses={expenses}
-            onOpen={openCashRegister}
-            onClose={closeCashRegister}
-            onToast={onToast}
-          />
+          <>
+            <SectionGrafanaCharts sectionKey="cash" />
+            <CashRegister
+              session={cashSession}
+              sessions={cashSessions}
+              sales={sales}
+              expenses={expenses}
+              onOpen={openCashRegister}
+              onClose={closeCashRegister}
+              onToast={onToast}
+            />
+          </>
         ) : tab === 'cashAudit' && isAdmin ? (
-          <CashAudit sessions={cashSessions} />
+          <>
+            <SectionGrafanaCharts sectionKey="cashAudit" />
+            <CashAudit sessions={cashSessions} />
+          </>
         ) : tab === 'staff' && isAdmin ? (
           <StaffManagement onToast={onToast} />
         ) : tab === 'settings' && isAdmin ? (
           <GymSettings onToast={onToast} />
         ) : tab === 'reports' && isAdmin ? (
-          <AdminReports />
+          <>
+            <SectionGrafanaCharts sectionKey="reports" />
+            <AdminReports />
+          </>
         ) : tab === 'finance' && isAdmin ? (
-          <AdminFinanceReports onToast={onToast} />
+          <>
+            <SectionGrafanaCharts sectionKey="finance" />
+            <AdminFinanceReports onToast={onToast} />
+          </>
+        ) : tab === 'metrics' && isAdmin ? (
+          <AdminGrafanaPanel />
         ) : tab === 'plans' && isAdmin ? (
-          <PlanManagement onToast={onToast} />
+          <>
+            <SectionGrafanaCharts sectionKey="plans" />
+            <PlanManagement onToast={onToast} />
+          </>
         ) : tab === 'products' && isAdmin ? (
-          <PosProductsManagement
-            products={products}
-            onSaveProduct={saveProduct}
-            onDeleteProduct={deleteProduct}
-            onToast={onToast}
-          />
+          <>
+            <SectionGrafanaCharts sectionKey="products" />
+            <PosProductsManagement
+              products={products}
+              onSaveProduct={saveProduct}
+              onDeleteProduct={deleteProduct}
+              onToast={onToast}
+            />
+          </>
         ) : null}
       </main>
       <PosModal

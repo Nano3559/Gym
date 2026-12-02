@@ -1,0 +1,36 @@
+{
+  "uid": "ironforge-asistencias",
+  "title": "IronForge · Asistencias",
+  "description": "Ingresos permitidos y denegados por día.",
+  "tags": ["ironforge", "asistencias"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Asistencias por día",
+      "description": "Conteo de gym_attendance según estado.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 13, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "drawStyle": "bars", "fillOpacity": 45 }
+        },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT date_trunc('day', fecha) AS time, COUNT(*) FILTER (WHERE estado = 'permitido')::double precision AS \"Permitidas\", COUNT(*) FILTER (WHERE estado = 'denegado')::double precision AS \"Denegadas\" FROM public.gym_attendance WHERE $__timeFilter(fecha) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    }
+  ]
+}

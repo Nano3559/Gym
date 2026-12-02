@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Activity, Camera, LoaderCircle, RefreshCw, Square } from 'lucide-react'
 import Modal from './ui/Modal'
 import PoseOverlay from './PoseOverlay'
@@ -14,8 +14,8 @@ import { EXERCISE_REGISTRY } from '../lib/exerciseRegistry.js'
 import { ExercisePicker } from './ExercisePicker.jsx'
 const AVAILABLE_EXERCISES = EXERCISE_REGISTRY.map(ex => ({ ...ex, name: ex.nombre, metricKey: 'angle', metricLabel: 'Medición principal', description: cameraDescription(ex, `Cámara ${ex.vistaCamara}. Colócate de cuerpo entero.`), highlight: [11,12,13,14,15,16,23,24,25,26,27,28] }))
 
-
-
+// Entrenador virtual de ejercicios con cámara. Soporta varios ejercicios
+// (sentadillas, flexiones...) cada uno con su propio analizador de pose.
 
 const STATE_STYLES = {
   IDLE: 'border-line text-muted',
@@ -39,11 +39,23 @@ const STATE_STYLES = {
   LOW: 'border-volt/60 text-volt',
 }
 
-export default function SquatCoachModal({ open, onClose }) {
-  const [selectedId, setSelectedId] = useState(() => AVAILABLE_EXERCISES[0].id)
+export default function SquatCoachModal({ open, onClose, initialExerciseId = null }) {
+  const initialId = AVAILABLE_EXERCISES.some((item) => item.id === initialExerciseId)
+    ? initialExerciseId
+    : AVAILABLE_EXERCISES[0].id
+  const [selectedId, setSelectedId] = useState(initialId)
   const [facingMode, setFacingMode] = useState('user')
   const [cameraActive, setCameraActive] = useState(false)
   const canvasRef = useRef(null)
+
+  // Si se abre desde una tarjeta de ejercicio, se muestra ya seleccionado y
+  // se enciende la cámara sin obligar a pulsar «Abrir cámara».
+  useEffect(() => {
+    if (!open || !initialExerciseId) return
+    if (!AVAILABLE_EXERCISES.some((item) => item.id === initialExerciseId)) return
+    setSelectedId(initialExerciseId)
+    setCameraActive(true)
+  }, [open, initialExerciseId])
   const exercise = useMemo(
     () => AVAILABLE_EXERCISES.find((item) => item.id === selectedId) ?? AVAILABLE_EXERCISES[0],
     [selectedId],
@@ -54,8 +66,8 @@ export default function SquatCoachModal({ open, onClose }) {
     active: open && cameraActive,
   })
 
-  
-  
+  // Encuadre 3:4 en vertical para que el cuerpo entero quepa también con el
+  // teléfono en portrait; 16:9 en horizontal.
   const { isPortrait } = useOrientation()
 
   const { poseState, modelStatus, landmarksRef, resetReps } = usePoseDetection({
@@ -101,7 +113,13 @@ export default function SquatCoachModal({ open, onClose }) {
               </button>
             ))}
           </div>
-          <ExercisePicker onSelect={item => setSelectedId(item.id)} />
+          <ExercisePicker
+            selectedId={selectedId}
+            onSelect={(item) => {
+              setSelectedId(item.id)
+              setCameraActive(true)
+            }}
+          />
           <CameraGuidance exercise={exercise} fallback={exercise.description} />
         </div>
 

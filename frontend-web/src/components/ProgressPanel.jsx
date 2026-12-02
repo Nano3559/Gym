@@ -10,7 +10,7 @@ const inputClass = 'min-h-12 w-full rounded-xl border border-line bg-card px-3 t
 const buttonClass = 'min-h-12 rounded-xl border border-line px-4 text-sm font-semibold disabled:opacity-50'
 const emptyData = { profile: null, goals: [], logs: [] }
 
-export default function ProgressPanel({ onClose, onDiary }) {
+export default function ProgressPanel({ onClose, onDiary, onLogout }) {
   const [data, setData] = useState(emptyData)
   const [profile, setProfile] = useState({ height_cm: '', activity_level: '', formula_sex: '', timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' })
   const [weight, setWeight] = useState('')
@@ -137,6 +137,7 @@ export default function ProgressPanel({ onClose, onDiary }) {
       </>}
     </div>}
     {onDiary&&!loadFailed&&<div className="mt-5 space-y-2"><button type="button" className={`${buttonClass} bg-accent`} disabled={busy||!data.profile||!data.logs.length||!data.birthDate} onClick={onDiary}>Continuar a Mi diario</button><p className="text-sm text-muted">Completa fecha de nacimiento, perfil y al menos un pesaje para continuar con el gasto diario.</p></div>}
+    {onLogout&&<div className="mt-5 border-t border-line pt-4"><button type="button" disabled={busy} className={`${buttonClass} w-full`} onClick={() => { onClose(); onLogout() }}>Cerrar sesión</button><p className="mt-2 text-sm text-muted">También puedes salir desde el menú superior.</p></div>}
     {busy && <p role="status" className="mt-3">Guardando cambios...</p>}
   </Modal>
 }

@@ -1,0 +1,30 @@
+{
+  "uid": "ironforge-stock",
+  "title": "IronForge · Stock bajo",
+  "description": "Productos activos del POS en o por debajo de su stock mínimo.",
+  "tags": ["ironforge", "stock", "pos"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Productos con stock bajo",
+      "description": "Reposición pendiente del catálogo del POS.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 13, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": { "showHeader": true, "cellHeight": "sm" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT nombre AS \"Producto\", stock AS \"Stock\", stock_minimo AS \"Mínimo\" FROM public.pos_products WHERE activo AND stock <= stock_minimo ORDER BY stock ASC"
+        }
+      ]
+    }
+  ]
+}

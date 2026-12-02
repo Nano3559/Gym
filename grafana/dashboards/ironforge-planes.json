@@ -1,0 +1,47 @@
+{
+  "uid": "ironforge-planes",
+  "title": "IronForge · Planes activos",
+  "description": "Distribución de socios con membresía activa por plan.",
+  "tags": ["ironforge", "planes"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": { "from": "now-30d", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "barchart",
+      "title": "Socios activos por plan",
+      "description": "Cuántos socios con membresía activa tiene cada plan: Básico, Completo y Premium.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 11, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": {},
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT p.nombre AS \"Plan\", COUNT(*)::bigint AS \"Socios\" FROM public.memberships m JOIN public.plans p ON p.id = m.plan_id WHERE m.estado = 'activa' GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "barchart",
+      "title": "Membresías por plan y estado",
+      "description": "Detalle por plan de todas las membresías: activas, por vencer, vencidas, canceladas y congeladas.",
+      "datasource": { "type": "postgres", "uid": "ironforge-postgres" },
+      "gridPos": { "h": 11, "w": 24, "x": 0, "y": 11 },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT p.nombre AS \"Plan\", COUNT(*) FILTER (WHERE m.estado = 'activa')::bigint AS \"Activas\", COUNT(*) FILTER (WHERE m.estado = 'por_vencer')::bigint AS \"Por vencer\", COUNT(*) FILTER (WHERE m.estado = 'vencida')::bigint AS \"Vencidas\", COUNT(*) FILTER (WHERE m.estado = 'cancelada')::bigint AS \"Canceladas\", COUNT(*) FILTER (WHERE m.estado = 'congelada')::bigint AS \"Congeladas\" FROM public.memberships m JOIN public.plans p ON p.id = m.plan_id GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ]
+    }
+  ]
+}

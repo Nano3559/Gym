@@ -1,0 +1,25 @@
+# Grafana local para el panel administrativo de IronForge Gym.
+# Requiere Docker. Las credenciales se leen de grafana/.env (ignorado por Git).
+services:
+  grafana:
+    image: grafana/grafana:11.6.0
+    container_name: ironforge-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ALLOW_EMBEDDING: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      # Solo para uso local: cualquiera que alcance el puede ver el dashboard.
+      # En producción desactiva anonymous y exige inicio de sesión en Grafana.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Viewer"
+      GRAFANA_DASHBOARDS_PATH: /var/lib/grafana/dashboards
+    env_file:
+      - .env
+    volumes:
+      - ./provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  grafana-data:

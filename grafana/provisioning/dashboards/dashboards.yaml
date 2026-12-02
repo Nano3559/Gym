@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: IronForge
+    orgId: 1
+    folder: IronForge
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+    options:
+      path: ${GRAFANA_DASHBOARDS_PATH}

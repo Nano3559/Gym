@@ -44,3 +44,7 @@ mobile_app/.flutter-plugins-dependencies
 *.njsproj
 *.sln
 *.suo
+
+# Ejecución local de Grafana (binario y estado)
+grafana/.runtime/
+grafana/*.pid

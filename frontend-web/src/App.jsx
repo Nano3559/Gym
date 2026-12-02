@@ -42,7 +42,7 @@ function AppContent() {
   const { user: authUser, profile, signOut, reloadProfile } = useAuth()
   const { plans } = usePlans()
 
-  
+  // Módulo 2: clases desde Supabase (con Realtime) o datos locales del Módulo 1.
   const {
     classesByDay: baseClassesByDay,
     allSessions,
@@ -54,7 +54,7 @@ function AppContent() {
   const [registerPlan, setRegisterPlan] = useState('')
   const [isLoginOpen, setLoginOpen] = useState(false)
 
-  
+  // Módulo 5: pasarela de pagos desde la selección de planes.
   const [paymentPlan, setPaymentPlan] = useState(null)
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false)
 
@@ -70,32 +70,32 @@ function AppContent() {
   const [isVisionOpen, setVisionOpen] = useState(false)
   const [isTrainerOpen, setTrainerOpen] = useState(false)
 
-  
+  // Módulo 6: panel de recepción / administración.
   const [isAdminOpen, setAdminOpen] = useState(false)
 
-  
-  
-  
-  
-  
-  
+  // Usuario autenticado (null si no hay sesión). Conserva la forma que el
+  // Módulo 1 esperaba: { nombre, ... }.
+  // La fuente principal de rol es app_metadata.gym_role (asignado vía Edge
+  // Function manage-staff o manualmente). El rol JWT genérico (user.role,
+  // normalmente 'authenticated') NUNCA debe usarse como sustituto del rol
+  // funcional del gimnasio.
   const currentUser = useMemo(
     () => buildCurrentUser(authUser, profile),
     [authUser, profile],
   )
 
-  
+  // Módulo 2: reservas reales del usuario (Supabase) + locales (fallback/servicios).
   const { bookings: dbBookings, createBooking, cancelBooking } = useBookings(authUser?.id)
   const bookings = useMemo(() => [...dbBookings, ...localBookings], [dbBookings, localBookings])
 
-  
+  // Membresía activa del usuario para planes y acceso a clases.
   const { membership, refresh: refreshMembership } = useMembership(authUser?.id)
 
   const activePlan = useMemo(() => {
     if (!membership?.plans?.codigo) return null
     const plan = plans.find((p) => p.id === membership.plans.codigo)
     const expiry = new Date(membership.fecha_vencimiento)
-    
+    // oxlint-disable-next-line react/purity -- fecha de vencimiento calculada al renderizar
     const daysRemaining = Math.max(0, Math.ceil((expiry - Date.now()) / (1000 * 60 * 60 * 24)))
     return {
       code: membership.plans.codigo,
@@ -126,7 +126,7 @@ function AppContent() {
     return result
   }, [baseClassesByDay, usingDatabase, extraBooked])
 
-  
+  // Sesiones reales disponibles para la clase seleccionada (una por fecha).
   const availableDates = useMemo(() => {
     if (!usingDatabase || !bookingClass || bookingClass.localOnly) return null
     return allSessions
@@ -159,7 +159,7 @@ function AppContent() {
 
   const handleSelectPlan = useCallback(
     (plan) => {
-      
+      // Módulo 5: un usuario autenticado paga directamente; si no, se registra.
       if (usingDatabase && currentUser) {
         setPaymentPlan(plan)
         setPaymentModalOpen(true)
@@ -222,8 +222,8 @@ function AppContent() {
     showToast('Sesión cerrada correctamente.')
   }, [signOut, showToast])
 
-  
-  
+  // Devuelve false y muestra un aviso si la clase no puede reservarse por
+  // límite diario (máx. 5) o por coincidencia de horario (misma fecha y hora).
   const validateReserve = useCallback(
     (item) => {
       if (!item.date) return true
@@ -260,7 +260,7 @@ function AppContent() {
       return
     }
 
-    
+    // Validaciones de límite diario y cruce de horarios antes de reservar.
     if (!validateReserve(item)) return
 
     setBookingClass(item)
@@ -269,15 +269,15 @@ function AppContent() {
   const handleGoRegister = useCallback(() => {
     setPendingBooking(bookingClass)
     setBookingClass(null)
-    
-    
+    // Con Supabase activo primero ofrecemos iniciar sesión (desde ahí se puede
+    // pasar al registro). Sin Supabase se conserva el flujo del Módulo 1.
     if (usingDatabase) setLoginOpen(true)
     else setRegisterOpen(true)
   }, [bookingClass, usingDatabase])
 
   const handleConfirmBooking = useCallback(
     async (booking) => {
-      
+      // Módulo 2: reserva persistente en la tabla bookings vía RPC.
       if (usingDatabase && currentUser && !booking.localOnly) {
         setConfirmingBooking(true)
         const result = await createBooking(booking.classId)
@@ -291,7 +291,7 @@ function AppContent() {
         return true
       }
 
-      
+      // Flujo local del Módulo 1 (sin Supabase o servicios informativos).
       const newBooking = {
         ...booking,
         id: `${booking.classId}-${Date.now()}`,
@@ -335,7 +335,7 @@ function AppContent() {
   )
 
   const handleViewBookings = useCallback(() => {
-    
+    // Las reservas son privadas: con Supabase activo requieren sesión.
     if (usingDatabase && !currentUser) {
       setLoginOpen(true)
       return
@@ -473,7 +473,7 @@ function AppContent() {
       {trainingPanel === 'clients' && <TrainerClients onClose={() => setTrainingPanel(null)} onNotify={showToast} />}
       {trainingPanel === 'nutrition' && <NutritionalScanner open onClose={() => setTrainingPanel(null)} onNotify={showToast} />}
       {trainingPanel === 'diary' && currentUser && <TrackingDiary key={currentUser.id} onClose={() => setTrainingPanel(null)} onProfile={()=>setTrainingPanel('progress')} />}
-      {trainingPanel === 'progress' && currentUser && <ProgressPanel key={currentUser.id} onClose={() => setTrainingPanel(null)} onDiary={()=>setTrainingPanel('diary')} />}
+      {trainingPanel === 'progress' && currentUser && <ProgressPanel key={currentUser.id} onClose={() => setTrainingPanel(null)} onDiary={()=>setTrainingPanel('diary')} onLogout={handleLogout} />}
       </Suspense>
       <InstallPrompt onNotify={showToast} />
 
@@ -481,7 +481,7 @@ function AppContent() {
 
       <SquatCoachModal open={isTrainerOpen} onClose={() => setTrainerOpen(false)} />
 
-      {}
+      {/* Módulo 6: panel de recepción (solo visible para la cuenta autorizada). */}
       <AdminPanel
         open={isAdminOpen}
         onClose={() => setAdminOpen(false)}

@@ -1,0 +1,19 @@
+apiVersion: 1
+
+datasources:
+  - uid: ironforge-postgres
+    name: IronForge Supabase
+    type: postgres
+    access: proxy
+    # Usa el Session pooler de Supabase (puerto 5432) con SSL.
+    url: ${GRAFANA_DB_HOST}:${GRAFANA_DB_PORT}
+    database: ${GRAFANA_DB_NAME}
+    user: ${GRAFANA_DB_USER}
+    isDefault: true
+    editable: false
+    jsonData:
+      sslmode: require
+      postgresVersion: 1500
+      timescaledb: false
+    secureJsonData:
+      password: ${GRAFANA_DB_PASSWORD}
